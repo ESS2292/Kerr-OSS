@@ -1,0 +1,77 @@
+name: Windows preview verification
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-preview-verification.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    env:
+      CI: 'true'
+      NODE_OPTIONS: --max-old-space-size=8192
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm check:kerr
+      - name: Authorization and provider authentication regression tests
+        run: pnpm exec vitest run server/request-auth.test.ts server/drivers/claude-sdk-policy.test.ts server/drivers/chatgpt-plan-auth.test.ts server/drivers/chatgpt-plan-token-bridge.test.ts server/drivers/codex-plan-token.test.ts
+      - run: pnpm eval
+      - run: pnpm test:electron
+      - name: Build unsigned Windows preview (no publishing)
+        run: pnpm package:win
+      - name: Verify packaged browser
+        run: node scripts/smoke-browser-bundle.mjs --resources "${{ github.workspace }}/release/win-unpacked/resources"
+      - name: Verify packaged server
+        env:
+          OMB_SMOKE_DIST: ${{ github.workspace }}/release/win-unpacked/resources/server
+        run: node scripts/smoke-packaged-server.mjs --browser-bundle "${{ github.workspace }}/release/win-unpacked/resources/browser-engine"
+      - name: Record artifact provenance
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem release -File | Where-Object { $_.Extension -in '.exe', '.zip' })
+          if (@($files | Where-Object Extension -eq '.exe').Count -eq 0) { throw 'Missing installer' }
+          if (@($files | Where-Object Extension -eq '.zip').Count -eq 0) { throw 'Missing portable ZIP' }
+          $files | Sort-Object Name | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content release/SHA256SUMS.txt -Encoding ascii
+          [ordered]@{ sourceCommit = (git rev-parse HEAD); workflowRun = $env:GITHUB_RUN_ID; unsigned = $true; artifacts = @($files.Name) } | ConvertTo-Json | Set-Content release/build-provenance.json -Encoding utf8
+          Get-Content release/SHA256SUMS.txt
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kerr-windows-preview-${{ github.sha }}
+          path: |
+            release/*.exe
+            release/*.zip
+            release/SHA256SUMS.txt
+            release/build-provenance.json
+          if-no-files-found: error
+          retention-days: 7
+
+  source-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Redacted candidate scan
+        run: python3 scripts/audit-oss-source.py --ref HEAD --output "$RUNNER_TEMP/kerr-source-review.json"
+      - name: Redacted reachable history scan
+        if: always()
+        run: python3 scripts/audit-oss-source.py --ref HEAD --history --output "$RUNNER_TEMP/kerr-history-review.json"
