@@ -4,7 +4,7 @@
 
 Please **do not open a public issue** for security problems.
 
-Use [Kerr's private vulnerability reporting](https://github.com/ESS2292/kerr/security/advisories/new) when enabled. If private reporting is unavailable, contact the Kerr maintainer privately and request a secure reporting channel without sharing vulnerability details in public. Do not send Kerr reports to the upstream project's maintainers unless the issue is independently confirmed to affect upstream.
+Use [Kerr's private vulnerability reporting](https://github.com/ESS2292/Kerr-OSS/security/advisories/new) when enabled. If private reporting is unavailable, contact the Kerr maintainer privately and request a secure reporting channel without sharing vulnerability details in public. Do not send Kerr reports to the upstream project's maintainers unless the issue is independently confirmed to affect upstream.
 
 Please include the affected version, reproduction steps and impact. Do not include live credentials. Response times are best effort.
 

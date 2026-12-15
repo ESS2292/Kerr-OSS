@@ -46,6 +46,8 @@ jobs:
       - run: pnpm check:contrast
       - run: pnpm check:kerr
       - run: pnpm build
+      - name: Authorization and provider authentication regression tests
+        run: pnpm exec vitest run server/request-auth.test.ts server/drivers/claude-sdk-policy.test.ts server/drivers/chatgpt-plan-auth.test.ts server/drivers/chatgpt-plan-token-bridge.test.ts server/drivers/codex-plan-token.test.ts
       - name: Offline behavior evaluations
         run: pnpm eval
       - name: Electron unit tests

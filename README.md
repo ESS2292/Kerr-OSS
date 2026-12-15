@@ -1,6 +1,6 @@
 # Kerr
 
-Every AI you already pay for, in one place. Agents that keep working while you're away. You approve what matters.
+Local-first AI agent orchestration in one workspace. Connect supported models, keep control of approvals, and inspect the work.
 
 ![Kerr's Brain: every agent at a glance, with what needs you on the right](docs/media/kerr-brain.png)
 
@@ -8,17 +8,14 @@ Every AI you already pay for, in one place. Agents that keep working while you'r
 
 ## Release status
 
-Kerr is currently a private development preview. A public source distribution and independently validated installers are not yet available. The instructions below describe the development workflow; check the exact release and its provenance before installation.
+Kerr-OSS is a public Apache-2.0 source preview, with the original development repository kept private. Linux and macOS passed the [release validation workflow](https://github.com/ESS2292/Kerr-OSS/actions/runs/49529173502) at commit `20c81cb08`. This verifies the listed CI checks, not every feature or native installer.
 
-## Install in 2 minutes
+## Try Kerr
 
-1. Download the latest installer from [Releases](https://github.com/ESS2292/kerr/releases/latest):
-   `Kerr-<version>-setup.exe` on Windows, the `.dmg` on macOS, the `.AppImage` or `.deb` on Linux.
-2. Run it. The Windows installer isn't code-signed yet, so Windows may warn about an unknown publisher: choose
-   **More info**, then **Run anyway**.
-3. Kerr opens on the Brain. Under **Start your team**, pick a team and a model. If [Ollama](https://ollama.com) is
-   installed, its models are listed first and cost nothing. Otherwise configure an explicitly supported provider authentication method in **Settings > AI**. Provider-plan eligibility and charges depend on the provider and integration.
-4. Type a question in the box at the top. Kerr sends it to the right agent.
+- Check [public releases](https://github.com/ESS2292/Kerr-OSS/releases) for available downloads. The first Windows preview is unsigned and remains a draft until the release review is complete. Linux and macOS native installers are not yet offered.
+- Review the release notes, provenance and SHA-256 checksums before running any installer. Do not bypass OS security warnings solely to install a preview.
+- For source evaluation, use the development instructions below. Work in an isolated test profile with non-production data and restrict agent permissions.
+- Configure a supported model in **Settings > AI**. Ollama can run local models without a cloud API fee; provider-plan eligibility and charges depend on the provider and integration.
 
 | Agents | Starter teams | Chats |
 | --- | --- | --- |
@@ -100,7 +97,7 @@ See [KERR.md](KERR.md) for fork notes, OpenCode pin details, and architecture co
 
 Kerr does not sell or share provider subscriptions. Use your own credentials and only the authentication mechanisms authorized for the specific provider and integration. Local model availability does not imply zero cost for cloud providers.
 
-- Claude: Anthropic distinguishes running its unmodified native CLI under the end user's own sign-in from third-party Agent SDK products. The SDK-based integration requires verification of API-key or supported cloud-provider authentication; subscription-backed SDK routing is not cleared for the public release. See [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance).
+- Claude: Anthropic distinguishes running its unmodified native CLI under the end user's own sign-in from third-party Agent SDK products. The SDK-based integration requires verification of API-key or supported cloud-provider authentication; Kerr's default SDK policy rejects unsupported consumer OAuth routing; use an approved API key or supported cloud provider. This is not a provider endorsement. See [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance).
 - OpenAI: the official [Codex app-server Sign in with ChatGPT integration](https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server) provides a supported pathway for eligible open-source apps, subject to its registration, user-consent, security and preview requirements. Kerr's implementation is pending end-to-end verification.
 - Other providers: support and billing vary; do not assume all subscriptions authorize third-party automation.
 

@@ -29,7 +29,7 @@ and logged in. macOS is the primary release platform and Ubuntu 24.04 x64 is the
 the harness server itself is portable Node and the test suite runs on macOS, Linux, and Windows.
 
 ```sh
-git clone https://github.com/ESS2292/kerr && cd kerr
+git clone https://github.com/ESS2292/Kerr-OSS && cd Kerr-OSS
 pnpm install
 
 pnpm dev:server    # harness server → 127.0.0.1:8799
@@ -71,7 +71,7 @@ and produces one release artifact containing:
 
 Before publishing, confirm that `package.json` has the release version and dispatch the workflow against the same
 commit used for the other platforms. Attach all seven Linux files to the matching release in the separate
-[Kerr releases](https://github.com/ESS2292/kerr/releases). Then verify the checksum
+[Kerr releases](https://github.com/ESS2292/Kerr-OSS/releases). Then verify the checksum
 file and install the `.deb` plus launch the AppImage in a clean Ubuntu 24.04 x86_64 GNOME environment. Never combine
 packages built from different commits under one version.
 

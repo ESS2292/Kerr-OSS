@@ -1,0 +1,40 @@
+name: OSS eligibility evidence (OpenSSF)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/oss-eligibility-evidence.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  account:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public GitHub account creation date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api users/ESS2292 --jq '{login,created_at}'
+
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: [Kerr-OSS, skillfoundry]
+    steps:
+      - name: Install official OpenSSF criticality score
+        run: |
+          go version
+          GOBIN="$RUNNER_TEMP/ossf-bin" go install github.com/ossf/criticality_score/v2/cmd/criticality_score@v2.0.4
+      - name: Calculate score using default scoring config
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_REPO: ${{ matrix.repo }}
+        run: |
+          "$RUNNER_TEMP/ossf-bin/criticality_score" -depsdev-disable -format=json "https://github.com/ESS2292/$TARGET_REPO"
