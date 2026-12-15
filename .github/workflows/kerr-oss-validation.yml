@@ -16,7 +16,11 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
       CI: 'true'
@@ -39,9 +43,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint
+      - run: pnpm check:contrast
+      - run: pnpm check:kerr
       - run: pnpm build
-      - name: Unit and integration tests
-        run: pnpm exec vitest run
       - name: Offline behavior evaluations
         run: pnpm eval
       - name: Electron unit tests

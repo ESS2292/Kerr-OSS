@@ -3,10 +3,10 @@
   "private": true,
   "version": "0.1.202-audit.1",
   "description": "Kerr — local-first multi-model AI cockpit: Brain, Agents, 10-mode Chats council, Code crews, and Routines.",
-  "homepage": "https://github.com/ESS2292/kerr",
+  "homepage": "https://github.com/ESS2292/Kerr-OSS",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ESS2292/kerr.git"
+    "url": "https://github.com/ESS2292/Kerr-OSS.git"
   },
   "author": {
     "name": "Emilio Stephan Straubel"

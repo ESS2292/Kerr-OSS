@@ -149,3 +149,11 @@ Inc. @cursor/sdk is proprietary software, not open source, subject to Cursor's
 Terms of Service, https://cursor.com/terms-of-service. Kerr open-source desktop
 distributions exclude proprietary @cursor/sdk runtime binaries by default and
 fail closed unless a user supplies them independently.
+
+The Claude Agent SDK adapter (server/drivers/claude-sdk.ts) uses
+@anthropic-ai/claude-agent-sdk, https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk,
+Copyright Anthropic PBC. All rights reserved; use is subject to Anthropic's
+Legal Agreements at https://code.claude.com/docs/en/legal-and-compliance. Kerr
+excludes bundled native binaries via workspace overrides and enforces supported
+API-key or cloud-provider authentication (failing closed on consumer OAuth
+tokens) by default.
