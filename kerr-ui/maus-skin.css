@@ -1,0 +1,29 @@
+/* MausBot's Midnight skin, recoloured to Kerr: near-black glass, ice-blue accent. MausBot's own screens (agent
+   settings, memory, skills, routines and the rest) read these tokens, so they sit in Kerr without a second look. */
+html.kerr[data-skin="midnight"] {
+  --color-app: #06080b;
+  --color-panel: #0b1016;
+  --color-raised: #111a23;
+  --color-raised-hover: #172331;
+  --color-composer: var(--tint-2);
+  --color-composer-ring: var(--tint-4);
+  --color-card: var(--tint-2);
+  --color-menu: var(--tint-2);
+  --color-menu-hover: #a2e2ff12;
+  --color-menu-active: #a2e2ff1c;
+  --color-inset: #0a0f15;
+  --color-control: #131d27;
+  --color-hairline: var(--tint-4);
+  --color-ink: #edf4fa;
+  --color-ink-secondary: #edf4faa8;
+  --color-ink-tertiary: #8796a6;
+  --color-accent: var(--ice-deep);
+  --color-accent-border: #59a0ff;
+  --color-accent-text: var(--ice);
+  --color-accent-ink: #ffffff;
+  --color-bubble-user: #16324a;
+  --color-success: #7be3b5;
+  --color-danger: #ff8d92;
+  --color-scrollbar: var(--tint-4);
+  --color-edge: #a2e2ff10;
+}

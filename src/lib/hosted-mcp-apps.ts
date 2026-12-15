@@ -1,0 +1,251 @@
+import { Blocks, BookOpen, Bug, CheckSquare, Clapperboard, CreditCard, Database, FolderKanban, ListTodo, Mail, PenTool, PhoneCall, RadioTower, Smartphone, Triangle, Wallet, type LucideIcon } from "lucide-react";
+
+import bubblavLogo from "@/assets/bubblav/logo.png";
+import whopLogo from "@/assets/whop/logo.png";
+import type { LocaleKey } from "@/locales";
+import { POSTIZ_SERVER } from "../../shared/postiz";
+
+export interface HostedMcpApp {
+  /** The card's id (`data-app-tile`) and the name the server is added under (then `-2`, `-3`…): a valid server name. */
+  readonly id: string;
+  /** The service's own name, never translated. */
+  readonly label: string;
+  /** Its official hosted MCP endpoint. A server is this app only at exactly this address, over streamable HTTP. */
+  readonly url: string;
+  /** A service with no browser sign-in takes a key the person pastes, sent as `Authorization: Bearer`; `url` is where
+   * they make one. Without it the card signs in with browser OAuth. */
+  readonly key?: { readonly url: string };
+  /** Its licensed logo, or a neutral lucide glyph when the service publishes none we may ship. */
+  readonly icon: { readonly image: string } | { readonly glyph: LucideIcon };
+  readonly description: LocaleKey;
+  /** What signing in grants, and who owns the service's own approvals. Shown on the card and on the server's row. */
+  readonly notice: LocaleKey;
+  /** Search words besides the label and the description. */
+  readonly keywords: string;
+}
+
+/** The hosted MCP apps with a one-click card in Plugins. Adding one is adding a row: its card, Connect, Disconnect and
+ * Bot access, its row in the MCP list, search, the Connected filter and the count all derive from this table. */
+export const HOSTED_MCP_APPS = [
+  {
+    id: "whop",
+    label: "Whop",
+    url: "https://mcp.whop.com/mcp",
+    icon: { image: whopLogo },
+    description: "whop.description",
+    notice: "whop.notice",
+    keywords: "whop checkout memberships",
+  },
+  {
+    id: "agentcard",
+    label: "Agentcard",
+    url: "https://mcp.agentcard.sh/mcp",
+    // Agentcard's packages are "SEE LICENSE IN LICENSE" and it publishes no logo licence, so a neutral glyph stands in.
+    icon: { glyph: CreditCard },
+    description: "agentcard.description",
+    notice: "agentcard.notice",
+    keywords: "agentcard agent card opencommerce shopping payments buy virtual debit card",
+  },
+  // None of these four publishes a logo licence we have checked, so neutral glyphs stand in.
+  {
+    id: "agentmail",
+    label: "AgentMail",
+    url: "https://mcp.agentmail.to/mcp",
+    icon: { glyph: Mail },
+    description: "agentmail.description",
+    notice: "agentmail.notice",
+    keywords: "agentmail email inbox mail address send reply",
+  },
+  {
+    id: "vapi",
+    label: "Vapi",
+    url: "https://mcp.vapi.ai/mcp",
+    key: { url: "https://dashboard.vapi.ai" },
+    icon: { glyph: PhoneCall },
+    description: "vapi.description",
+    notice: "vapi.notice",
+    keywords: "vapi phone call calls voice dial assistant",
+  },
+  {
+    id: "telnyx",
+    label: "Telnyx",
+    url: "https://api.telnyx.com/v2/mcp",
+    key: { url: "https://portal.telnyx.com/#/api-keys" },
+    icon: { glyph: RadioTower },
+    description: "telnyx.description",
+    notice: "telnyx.notice",
+    keywords: "telnyx phone number numbers sms text call calls international",
+  },
+  {
+    id: "agentphone",
+    label: "AgentPhone",
+    url: "https://mcp.agentphone.ai/mcp",
+    icon: { glyph: Smartphone },
+    description: "agentphone.description",
+    notice: "agentphone.notice",
+    keywords: "agentphone phone number sms text call calls",
+  },
+  {
+    id: "bubblav",
+    label: "BubblaV",
+    url: "https://www.bubblav.com/mcp",
+    icon: { image: bubblavLogo },
+    description: "bubblav.description",
+    notice: "bubblav.notice",
+    keywords: "bubblav chatbot chat widget website customer support service knowledge base conversations leads analytics",
+  },
+  {
+    id: "higgsfield",
+    label: "Higgsfield",
+    url: "https://mcp.higgsfield.ai/mcp",
+    // Higgsfield publishes no logo licence we have checked, so a neutral glyph stands in.
+    icon: { glyph: Clapperboard },
+    description: "higgsfield.description",
+    notice: "higgsfield.notice",
+    keywords: "higgsfield ai image video generate generation picture clip film soul kling seedance",
+  },
+  {
+    id: "composio-connect",
+    label: "Composio Connect",
+    url: "https://connect.composio.dev/mcp",
+    // Composio publishes no logo licence we have checked, so a neutral glyph stands in.
+    icon: { glyph: Blocks },
+    description: "composioConnect.description",
+    notice: "composioConnect.notice",
+    keywords: "composio connect apps mcp oauth google sheets gmail slack github notion trello asana hubspot salesforce",
+  },
+  {
+    id: "notion-mcp",
+    label: "Notion (Direct MCP)",
+    url: "https://mcp.notion.com/mcp",
+    icon: { glyph: BookOpen },
+    description: "notionMcp.description",
+    notice: "notionMcp.notice",
+    keywords: "notion pages databases wiki docs notes mcp oauth direct",
+  },
+  {
+    id: "linear-mcp",
+    label: "Linear (Direct MCP)",
+    url: "https://mcp.linear.app/mcp",
+    icon: { glyph: ListTodo },
+    description: "linearMcp.description",
+    notice: "linearMcp.notice",
+    keywords: "linear issues projects cycles sprints roadmap tickets mcp oauth direct",
+  },
+  {
+    id: "figma-mcp",
+    label: "Figma (Direct MCP)",
+    url: "https://mcp.figma.com/mcp",
+    icon: { glyph: PenTool },
+    description: "figmaMcp.description",
+    notice: "figmaMcp.notice",
+    keywords: "figma design frames components prototypes ui ux mcp oauth direct",
+  },
+  {
+    id: "vercel",
+    label: "Vercel",
+    url: "https://mcp.vercel.com",
+    icon: { glyph: Triangle },
+    description: "vercelMcp.description",
+    notice: "vercelMcp.notice",
+    keywords: "vercel deployments projects logs domains nextjs hosting mcp oauth direct",
+  },
+  {
+    id: "supabase",
+    label: "Supabase",
+    url: "https://mcp.supabase.com/mcp",
+    icon: { glyph: Database },
+    description: "supabaseMcp.description",
+    notice: "supabaseMcp.notice",
+    keywords: "supabase postgres database sql auth storage edge functions mcp oauth direct",
+  },
+  {
+    id: "stripe-mcp",
+    label: "Stripe (Direct MCP)",
+    url: "https://mcp.stripe.com",
+    icon: { glyph: Wallet },
+    description: "stripeMcp.description",
+    notice: "stripeMcp.notice",
+    keywords: "stripe payments billing invoices customers subscriptions mcp oauth direct",
+  },
+  {
+    id: "sentry-mcp",
+    label: "Sentry (Direct MCP)",
+    url: "https://mcp.sentry.dev/mcp",
+    icon: { glyph: Bug },
+    description: "sentryMcp.description",
+    notice: "sentryMcp.notice",
+    keywords: "sentry errors crashes alerts traces monitoring stacktrace mcp oauth direct",
+  },
+  {
+    id: "atlassian",
+    label: "Atlassian (Jira & Confluence)",
+    url: "https://mcp.atlassian.com/v2/mcp",
+    icon: { glyph: FolderKanban },
+    description: "atlassianMcp.description",
+    notice: "atlassianMcp.notice",
+    keywords: "atlassian jira confluence tickets sprints wiki docs bitbucket mcp oauth direct",
+  },
+  {
+    id: "asana-mcp",
+    label: "Asana (Direct MCP)",
+    url: "https://mcp.asana.com/v2/mcp",
+    icon: { glyph: CheckSquare },
+    description: "asanaMcp.description",
+    notice: "asanaMcp.notice",
+    keywords: "asana tasks projects goals work management mcp oauth direct",
+  },
+] as const satisfies readonly HostedMcpApp[];
+
+/** A row of the table, with its own literal id. */
+export type HostedApp = (typeof HOSTED_MCP_APPS)[number];
+export type HostedMcpAppId = HostedApp["id"];
+
+export type HostedConnections = Readonly<Record<HostedMcpAppId, boolean>>;
+
+interface ServerAddress { type?: string; url?: string }
+
+/** The hosted app this server is, by exact address: type "http", https, the app's origin, its path with or without a
+ * trailing slash, no query, hash or userinfo. A look-alike host or a URL carrying a key is never branded. */
+export function hostedMcpApp(server: ServerAddress): HostedApp | undefined {
+  if (server.type !== "http" || !server.url) return undefined;
+  let address: URL;
+  try { address = new URL(server.url); } catch { return undefined; }
+  if (address.search || address.hash || address.username || address.password) return undefined;
+  return HOSTED_MCP_APPS.find((app) => {
+    const own = new URL(app.url);
+    return address.origin === own.origin && (address.pathname === own.pathname || address.pathname === `${own.pathname}/`);
+  });
+}
+
+/** `whop`, then `whop-2`, `whop-3`…: never an existing server's name. */
+export function hostedServerName(app: HostedMcpApp, servers: ReadonlyArray<{ name: string }>): string {
+  const names = new Set(servers.map((server) => server.name));
+  let name: string = app.id;
+  for (let suffix = 2; names.has(name); suffix++) name = `${app.id}-${suffix}`;
+  return name;
+}
+
+export const HOSTED_KEY_HEADER = "Authorization";
+
+/** The one rule for "connected", shared by the cards, the Connected filter and the count: the server is on and signed
+ * in, or for a key app, on and holding its key. */
+export function hostedConnections(
+  servers: ReadonlyArray<ServerAddress & { enabled: boolean; auth?: "signed-in" | "needs-sign-in"; headerKeys?: readonly string[] }>,
+): HostedConnections {
+  const holdsKey = (server: (typeof servers)[number]) => server.headerKeys?.some((name) => name.toLowerCase() === HOSTED_KEY_HEADER.toLowerCase()) === true;
+  return Object.fromEntries(HOSTED_MCP_APPS.map((app) => [
+    app.id,
+    servers.some((server) => hostedMcpApp(server) === app && server.enabled && ("key" in app ? holdsKey(server) : server.auth === "signed-in")),
+  ])) as HostedConnections;
+}
+
+/** A server of the person's own: a hosted app's, and Postiz's, show as their own cards instead. */
+export function ownMcpServer(server: ServerAddress & { name: string }): boolean {
+  return server.url === undefined || !(hostedMcpApp(server) || server.name === POSTIZ_SERVER);
+}
+
+/** The one rule for "connected" for such a server: on, and signed in if it takes a sign-in. */
+export function mcpServerConnected(server: { enabled: boolean; auth?: "signed-in" | "needs-sign-in" }): boolean {
+  return server.enabled && server.auth !== "needs-sign-in";
+}

@@ -1,0 +1,2764 @@
+/* Kerr Craft & Material layer (Upgrades #1–#7):
+   1. Geist + Geist Mono typography, tabular-nums alignment, brushed --metal editorial accents
+   2. Top-lit specular card rims, recessed obsidian code/terminal wells, scroll-fade masks, ultra-thin scrollbars
+   3. Signature Chats Council spread (model-family hairlines + editorial Verdict Seal card)
+   4. Code workspace vertical rail tool-call timeline, floating frosted composer dock, 5-block diff bars & gutters
+   5. Living ambient chrome aura, sliding spring tab pill indicator, staggered card entrances, Brain focus dimming
+   6. Native-grade frosted Phone chrome, recessed iOS segmented control, floating capsule bottom bar & glass alert toast
+   7. Obsidian Mono & Alabaster daylight surface polish (all tokens inherit cleanly from kerr-noir.css) */
+
+/* ==========================================================================
+   1. TYPOGRAPHY, TABULAR NUMERALS & BRUSHED --METAL EDITORIAL HIERARCHY
+   ========================================================================== */
+html.kerr,
+html.kerr body {
+  font-family: var(--sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tabular numerals across every metric, counter, timer, health ring, and diff line number */
+html.kerr .diff-counter,
+html.kerr .diff td.ln,
+html.kerr .mem-stat b,
+html.kerr .health-ring text,
+html.kerr .island-pill b,
+html.kerr .scale-read,
+html.kerr .session-card em,
+html.kerr .mt-foot,
+html.kerr .checkpoint,
+html.kerr .turn-foot,
+html.kerr .tabs-top b,
+html.kerr .kphone-diff-mini,
+html.kerr .kphone-status,
+html.kerr .file-diff-stat,
+html.kerr .council-review-head .quiet,
+html.kerr .brain-eyebrow,
+html.kerr time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial hero greeting with optical tracking & refined italic status emphasis */
+html.kerr .brain-greet h1 {
+  letter-spacing: -0.028em;
+  font-weight: 560;
+}
+html.kerr .brain-greet h1 em {
+  font-style: italic;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+}
+
+/* Make --metal earn its keep on eyebrows, keycaps, section headers, and verdict seals */
+html.kerr .brain-eyebrow,
+html.kerr .eyebrow,
+html.kerr .projects-head,
+html.kerr .org-dept,
+html.kerr .look-tab h3,
+html.kerr .memory-section h4 {
+  color: var(--metal, var(--dim));
+  letter-spacing: 0.14em;
+}
+html.kerr .brain-eyebrow span {
+  color: var(--ice);
+  opacity: 0.85;
+}
+html.kerr kbd {
+  color: var(--metal, var(--dim));
+  border-color: color-mix(in srgb, var(--metal, var(--dim)) 28%, var(--hair-strong));
+  background: color-mix(in srgb, var(--l2) 86%, var(--l3));
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   2. SURFACE DEPTH: SPECULAR RIMS, RECESSED WELLS, SCROLL FADES & SCROLLBARS
+   ========================================================================== */
+
+/* Ultra-thin sleek pill scrollbars */
+html.kerr * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--tint-4) 75%, transparent) transparent;
+}
+html.kerr ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html.kerr ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html.kerr ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--tint-4) 68%, transparent);
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+html.kerr ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--metal, var(--dim)) 55%, var(--tint-4));
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+
+/* Top-lit specular hairline rim on elevated surfaces */
+html.kerr .mission-tile,
+html.kerr .answer-card.pinned,
+html.kerr .council-review-box,
+html.kerr .palette,
+html.kerr .sheet,
+html.kerr .work-panel,
+html.kerr .briefing-card,
+html.kerr .review-card,
+html.kerr .setup-card,
+html.kerr .phone-card,
+html.kerr .kphone-card {
+  background-image:
+    radial-gradient(68% 1px at 50% 0%, rgba(255, 255, 255, 0.2), transparent 80%),
+    linear-gradient(180deg, color-mix(in srgb, var(--l2) 96%, var(--l3)), var(--l1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 10px 28px rgba(0, 0, 0, 0.24),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Recessed obsidian wells for code, diffs, tool output & terminals */
+html.kerr .hunk,
+html.kerr .tool pre,
+html.kerr .memory-reader,
+html.kerr .terminal-host,
+html.kerr .kphone-shell-out,
+html.kerr .kphone-diff-pre {
+  background: var(--l0);
+  border-color: var(--hair);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Frosted sticky headers + gentle scroll-fade separation */
+html.kerr .ws-head,
+html.kerr .changes-head {
+  background: color-mix(in srgb, var(--l0) 84%, transparent);
+  backdrop-filter: blur(14px) saturate(1.25);
+}
+html.kerr .changes-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 10px 12px;
+  margin: -10px -12px 4px;
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .transcript {
+  mask-image: linear-gradient(to bottom, transparent 0px, #000 16px, #000 calc(100% - 14px), #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 16px, #000 calc(100% - 14px), #000 100%);
+}
+
+/* ==========================================================================
+   3. SIGNATURE CHATS COUNCIL SPREAD
+   ========================================================================== */
+html.kerr .answer-card.pinned {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--metal, var(--hair-strong)) 38%, var(--hair-strong));
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+html.kerr .answer-card.pinned::before {
+  content: "";
+  position: absolute;
+  inset: 0 16px auto;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--metal, var(--ice)) 50%, transparent);
+  opacity: 0.72;
+  pointer-events: none;
+}
+html.kerr .verdict-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--metal, var(--dim)) 36%, transparent);
+  background: color-mix(in srgb, var(--metal, var(--dim)) 10%, transparent);
+  color: var(--metal, var(--dim));
+  font: 600 10px/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html.kerr .answer-card.pinned .post-text {
+  max-width: 65ch;
+  line-height: 1.66;
+}
+html.kerr .answer-card.seat-signed {
+  border-left: 2.5px solid var(--seat-color, var(--hair-strong));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--seat-color, transparent) 5%, var(--l1)), var(--l1) 28%);
+}
+html.kerr .chats-delib-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+html.kerr .chats-delib-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--seat-color, var(--hair-strong)) 34%, var(--hair));
+  background: var(--l1);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+html.kerr .chats-delib-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--seat-color, var(--ice));
+  box-shadow: 0 0 8px var(--seat-color, var(--ice));
+}
+html.kerr .chats-delib-pill.live i {
+  animation: kerr-craft-pulse 1.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   4. CODE WORKSPACE: FLOATING COMPOSER DOCK, TOOL RAIL & REFINED DIFFS
+   ========================================================================== */
+
+/* Floating frosted-glass composer dock */
+html.kerr .composer {
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--l0) 94%, transparent) 26%);
+  padding: 14px 4px 18px;
+}
+html.kerr .composer-box,
+html.kerr .ask-box .composer-box {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hair-strong);
+  background: color-mix(in srgb, var(--l2) 88%, transparent);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 14px 36px rgba(0, 0, 0, 0.36);
+  transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+html.kerr .composer-box:focus-within,
+html.kerr .ask-box .composer-box:focus-within {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 3px rgba(var(--accent-rgb), 0.14),
+    0 16px 40px rgba(0, 0, 0, 0.42);
+}
+
+/* Vertical rail tool-call timeline */
+html.kerr .tool.group {
+  border: 0;
+  border-left: 1.5px solid var(--hair-strong);
+  margin: 4px 0 4px 8px;
+  padding: 4px 0 4px 14px;
+  position: relative;
+}
+html.kerr .tool.group > summary {
+  position: relative;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+html.kerr .tool.group > summary:hover {
+  background: var(--hover);
+}
+html.kerr .tool.group > summary .state {
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 3px var(--l0);
+}
+html.kerr .tool.group > summary .state.idle {
+  background: var(--ok);
+}
+html.kerr .tool.group > summary .state.running {
+  background: var(--ice);
+  box-shadow: 0 0 0 3px var(--l0), 0 0 10px var(--ice);
+  animation: kerr-craft-pulse 1.4s ease-in-out infinite;
+}
+html.kerr .tool-list {
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 1px dashed var(--hair);
+  display: grid;
+  gap: 6px;
+}
+
+/* Collapsible Diff file headers + 5-block proportional + / - bar + refined gutters */
+html.kerr .file-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-sm);
+  background: var(--l1);
+  color: var(--ink);
+  text-align: left;
+  font: 500 12.5px var(--mono);
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+html.kerr .file-toggle:hover {
+  border-color: var(--hair-strong);
+  background: var(--l2);
+}
+html.kerr .file-toggle .file-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.kerr .file-diff-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font: 500 11px var(--mono);
+}
+html.kerr .file-diff-stat .add { color: var(--ok); }
+html.kerr .file-diff-stat .del { color: var(--red); }
+html.kerr .diff-pips {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+}
+html.kerr .diff-pips i {
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--l3);
+}
+html.kerr .diff-pips i.add { background: var(--ok); }
+html.kerr .diff-pips i.del { background: var(--red); }
+html.kerr .file-chev {
+  color: var(--dim);
+  font-size: 11px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+html.kerr .file-toggle[aria-expanded="false"] .file-chev {
+  transform: rotate(-90deg);
+}
+html.kerr .diff td.ln {
+  color: var(--t3);
+  border-right: 1px solid var(--hair);
+  user-select: none;
+  opacity: 0.85;
+}
+html.kerr .diff tr:hover td.ln {
+  color: var(--metal, var(--ink-2));
+}
+
+/* ==========================================================================
+   5. LIVING MOTION: AMBIENT STATE AURA, SLIDING SPRING TABS & BRAIN FOCUS
+   ========================================================================== */
+
+/* Whisper-quiet ambient state hairline across top of chrome */
+html.kerr .top {
+  position: relative;
+}
+html.kerr .top-aura {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.5px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+  background: linear-gradient(90deg, transparent 8%, var(--ice) 50%, transparent 92%);
+}
+html.kerr .kerr.is-running .top-aura {
+  opacity: 0.85;
+  animation: kerr-aura-breathe 2.6s ease-in-out infinite;
+}
+html.kerr .kerr.has-alert .top-aura {
+  opacity: 0.95;
+  background: linear-gradient(90deg, transparent 8%, var(--amber) 50%, transparent 92%);
+  animation: kerr-aura-breathe 1.8s ease-in-out infinite;
+}
+@keyframes kerr-aura-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.95; }
+}
+@keyframes kerr-craft-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Elastic liquid-pill indicator inside top nav bar (animated via WAAPI slidePill in motion.ts) */
+html.kerr .tabs-top {
+  position: relative;
+}
+html.kerr .tabs-top-pill {
+  position: absolute;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--tint-2) 86%, rgba(var(--accent-rgb), 0.16));
+  border: 1px solid color-mix(in srgb, var(--hair-strong) 70%, rgba(var(--accent-rgb), 0.36));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 14px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+html.kerr .tabs-top button {
+  position: relative;
+  z-index: 1;
+}
+html.kerr .tabs-top button.on::after,
+html.kerr .tabs-top [aria-selected="true"]::after {
+  left: 14px;
+  right: 14px;
+  height: 2px;
+}
+
+/* Brain node hover focus dimming: dim peers so the focused agent pops calmly */
+html.kerr .brain-labels.has-focus .node-label:not(.is-focused) {
+  opacity: 0.42 !important;
+  filter: saturate(0.7);
+}
+html.kerr .brain-labels.has-focus .mem-node-label {
+  opacity: 0.38 !important;
+}
+/* No backdrop blur: the canvas under a label redraws every frame, so a blur would be recomputed every frame per label. */
+html.kerr .brain-labels .node-label {
+  background: color-mix(in srgb, var(--l1) 93%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: opacity var(--dur-fast) var(--ease-out), border-color var(--dur-fast), box-shadow var(--dur-fast), filter var(--dur-fast);
+}
+html.kerr .brain-labels .node-label.is-focused {
+  border-color: rgba(var(--accent-rgb), 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(var(--accent-deep-rgb), 0.32);
+}
+
+/* Staggered card entrances on Mission Control & Council Findings */
+@keyframes kerr-stagger-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+html.kerr .mission-tile,
+html.kerr .council-finding {
+  animation: kerr-stagger-in var(--dur) var(--ease-out) both;
+}
+html.kerr .mission-tile:nth-child(2), html.kerr .council-finding:nth-child(2) { animation-delay: 24ms; }
+html.kerr .mission-tile:nth-child(3), html.kerr .council-finding:nth-child(3) { animation-delay: 48ms; }
+html.kerr .mission-tile:nth-child(4), html.kerr .council-finding:nth-child(4) { animation-delay: 72ms; }
+html.kerr .mission-tile:nth-child(5), html.kerr .council-finding:nth-child(5) { animation-delay: 96ms; }
+html.kerr .mission-tile:nth-child(6), html.kerr .council-finding:nth-child(6) { animation-delay: 120ms; }
+
+/* ==========================================================================
+   6. NATIVE-GRADE PHONE APP POLISH (#phone)
+   ========================================================================== */
+html.kerr .kphone-top {
+  background: color-mix(in srgb, var(--l0) 82%, transparent);
+  backdrop-filter: blur(12px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .kphone-body {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+/* Floating frosted-glass capsule bottom tab bar */
+html.kerr .kphone-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 5px;
+  border-radius: 22px;
+  border: 1px solid var(--hair-strong);
+  background: color-mix(in srgb, var(--l1) 86%, transparent);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+  z-index: 40;
+}
+html.kerr .kphone-nav button {
+  border-radius: 16px;
+  padding: 7px 4px;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast), transform var(--dur-fast);
+}
+html.kerr .kphone-nav button.on {
+  background: rgba(var(--accent-deep-rgb), 0.24);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.35);
+  color: var(--ink);
+}
+html.kerr .kphone-nav button.on svg {
+  color: var(--ice);
+}
+
+/* Tactile iOS recessed segmented control for mobile Code panes */
+html.kerr .kphone-code-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.38);
+}
+html.kerr .kphone-code-tabs button {
+  border: 0;
+  border-radius: 9px;
+  padding: 7px 6px;
+  background: transparent;
+  color: var(--dim);
+  justify-content: center;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast), box-shadow var(--dur-fast);
+}
+html.kerr .kphone-code-tabs button.on {
+  background: var(--l2);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Floating glassmorphic live phone alert banner */
+html.kerr .kphone-alert-banner {
+  margin: 8px 12px 2px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--l2) 88%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 0, 0, 0.42);
+  animation: kerr-sheet-in var(--dur) var(--ease-spring) both;
+}
+html.kerr .kphone-alert-banner.urgent {
+  border-color: color-mix(in srgb, var(--amber) 58%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 20px color-mix(in srgb, var(--amber) 18%, transparent);
+}
+
+/* ==========================================================================
+   7. ALABASTER DAYLIGHT STUDIO & OBSIDIAN MONO SURFACE POLISH
+   ========================================================================== */
+html.light-theme body {
+  background:
+    radial-gradient(1100px 620px at 14% -8%, rgba(166, 28, 46, 0.045), transparent 60%),
+    radial-gradient(900px 580px at 95% 110%, rgba(122, 92, 40, 0.055), transparent 60%),
+    var(--l0);
+}
+html.light-theme body::after {
+  opacity: 0.018;
+}
+html.light-theme .top {
+  background: rgba(245, 242, 235, 0.84);
+}
+html.light-theme .switcher-panel {
+  background: rgba(250, 248, 244, 0.96);
+  box-shadow: 0 18px 48px rgba(24, 22, 18, 0.14);
+}
+html.light-theme .mission-tile,
+html.light-theme .answer-card.pinned,
+html.light-theme .council-review-box,
+html.light-theme .palette,
+html.light-theme .sheet,
+html.light-theme .work-panel,
+html.light-theme .briefing-card,
+html.light-theme .review-card,
+html.light-theme .setup-card,
+html.light-theme .phone-card,
+html.light-theme .kphone-card {
+  background-image: linear-gradient(180deg, #ffffff, var(--l2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 20px rgba(24, 22, 18, 0.07),
+    0 1px 2px rgba(24, 22, 18, 0.06);
+}
+html.light-theme .hunk,
+html.light-theme .tool pre,
+html.light-theme .memory-reader,
+html.light-theme .terminal-host,
+html.light-theme .kphone-shell-out,
+html.light-theme .kphone-diff-pre {
+  background: var(--l1);
+  box-shadow: inset 0 1px 3px rgba(24, 22, 18, 0.08);
+}
+html.light-theme .composer-box,
+html.light-theme .ask-box .composer-box {
+  background: rgba(250, 248, 244, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 28px rgba(24, 22, 18, 0.09);
+}
+html.light-theme .kphone-nav {
+  background: rgba(250, 248, 244, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px rgba(24, 22, 18, 0.14);
+}
+html.light-theme .kphone-code-tabs {
+  background: var(--l1);
+  box-shadow: inset 0 1px 2px rgba(24, 22, 18, 0.08);
+}
+html.light-theme .kphone-code-tabs button.on {
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(24, 22, 18, 0.1);
+}
+html.light-theme .brain-labels .node-label {
+  background: rgba(250, 248, 244, 0.9);
+  box-shadow: 0 6px 18px rgba(24, 22, 18, 0.1);
+}
+html.light-theme .hunk pre .add,
+html.light-theme .diff tr.add {
+  background: rgba(18, 107, 66, 0.09);
+}
+html.light-theme .hunk pre .del,
+html.light-theme .diff tr.del {
+  background: rgba(181, 31, 36, 0.09);
+}
+html.light-theme .theme-swatch {
+  box-shadow: inset 0 0 0 1px rgba(24, 22, 18, 0.12);
+}
+
+/* Reduced motion: disable every decorative animation cleanly */
+@media (prefers-reduced-motion: reduce) {
+  html.kerr .top-aura,
+  html.kerr .chats-delib-pill.live i,
+  html.kerr .tool.group > summary .state.running,
+  html.kerr .mission-tile,
+  html.kerr .council-finding,
+  html.kerr .kphone-alert-banner {
+    animation: none !important;
+  }
+  html.kerr .tabs-top-pill {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   ROUND 2 CRAFT UPGRADES (#1–#7)
+   ========================================================================== */
+
+/* ---------- R2 #1: Spotlight Command Palette (Ctrl+K) ---------- */
+html.kerr .palette-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 16px;
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .palette-input input {
+  border-bottom: 0;
+  padding: 14px 4px;
+}
+html.kerr .palette-glyph {
+  color: var(--ice);
+  flex: none;
+}
+html.kerr .palette-esc {
+  flex: none;
+  opacity: 0.85;
+}
+html.kerr .palette-scopes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--hair);
+  background: var(--l1);
+}
+html.kerr .palette-scopes button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  color: var(--dim);
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+html.kerr .palette-scopes button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+html.kerr .palette-scopes button.on {
+  color: var(--ink);
+  font-weight: 550;
+  background: rgba(var(--accent-deep-rgb), 0.22);
+  border-color: rgba(var(--accent-rgb), 0.38);
+}
+html.kerr .palette-group {
+  padding: 8px 12px 4px;
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--metal, var(--dim));
+}
+html.kerr .palette li button {
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+}
+html.kerr .palette li button.on {
+  background: color-mix(in srgb, rgba(var(--accent-rgb), 0.14) 70%, var(--tint-2));
+  border-color: rgba(var(--accent-rgb), 0.3);
+}
+html.kerr .palette-row-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+html.kerr .palette-row-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.kerr .palette-kind-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--metal, var(--dim));
+  flex: none;
+  opacity: 0.75;
+}
+html.kerr .palette li button.on .palette-kind-dot {
+  background: var(--ice);
+  opacity: 1;
+}
+html.kerr .palette-hit-ico {
+  color: var(--dim);
+  flex: none;
+}
+html.kerr .palette-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--hair);
+  background: var(--l1);
+  font-size: 11.5px;
+  color: var(--dim);
+}
+html.kerr .palette-foot-count {
+  color: var(--metal, var(--dim));
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- R2 #2: Editorial Code Blocks & Callouts in Transcripts ---------- */
+html.kerr .md [data-look="code-block"],
+html.kerr .chat-code-block {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.34), 0 4px 16px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+html.kerr .chat-code-block > div:first-child {
+  background: var(--l1);
+  border-bottom-color: var(--hair);
+}
+html.kerr .chat-code-block > div:first-child span[title] {
+  color: var(--metal, var(--ink-2));
+  border-color: color-mix(in srgb, var(--metal, var(--hair-strong)) 30%, var(--hair));
+  background: var(--l2);
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+html.kerr .md :not(pre) > code {
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--hair);
+  background: var(--l2);
+  color: var(--metal, var(--ink));
+  font: 450 0.88em var(--mono);
+}
+html.kerr .md blockquote {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border: 1px solid color-mix(in srgb, var(--metal, var(--hair-strong)) 24%, var(--hair));
+  border-left: 3px solid var(--metal, var(--ice));
+  background: color-mix(in srgb, var(--metal, var(--l2)) 7%, var(--l1));
+  color: var(--ink-2);
+}
+html.light-theme .md [data-look="code-block"],
+html.light-theme .chat-code-block {
+  background: var(--l1);
+  box-shadow: inset 0 1px 3px rgba(24, 22, 18, 0.08);
+}
+
+/* ---------- R2 #3: Code Projects & Worktrees Sidebar ---------- */
+html.kerr .projects .side-new {
+  justify-content: space-between;
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  background: color-mix(in srgb, rgba(var(--accent-deep-rgb), 0.24) 70%, var(--l2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-weight: 550;
+}
+html.kerr .projects .side-new:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: color-mix(in srgb, rgba(var(--accent-deep-rgb), 0.34) 75%, var(--l2));
+}
+html.kerr .projects .side-new kbd {
+  margin-left: auto;
+  font-size: 10px;
+}
+html.kerr .projects .project {
+  padding: 7px 6px;
+  margin-bottom: 10px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--l1) 92%, var(--l2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+html.kerr .projects .project-row {
+  padding: 4px 6px 6px;
+}
+html.kerr .projects .project-row .branch {
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  color: var(--metal, var(--ice));
+  font-size: 10.5px;
+}
+html.kerr .projects .job {
+  margin-left: 8px;
+  width: calc(100% - 8px);
+  padding: 6px 8px 6px 10px;
+  border-left: 1px solid var(--hair);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+html.kerr .projects .job.on {
+  border-left-color: var(--ice);
+  background: color-mix(in srgb, rgba(var(--accent-rgb), 0.14) 70%, var(--l2));
+  box-shadow: inset 2px 0 0 var(--ice);
+}
+html.kerr .projects .pr-dot {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font: 600 10px/1.3 var(--mono);
+  font-style: normal;
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+  border: 1px solid color-mix(in srgb, var(--ok) 32%, transparent);
+}
+html.kerr .projects .pr-dot.checks-failed {
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 35%, transparent);
+}
+
+/* ---------- R2 #4: Agents Team Floor & Luminous Crests ---------- */
+html.kerr .crest.running,
+html.kerr .crest.thinking,
+html.kerr .crest.writing {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(var(--accent-rgb), 0.55),
+    0 0 22px rgba(var(--accent-deep-rgb), 0.42);
+}
+html.kerr .crest.needs-you {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px color-mix(in srgb, var(--amber) 60%, transparent),
+    0 0 22px color-mix(in srgb, var(--amber) 34%, transparent);
+}
+html.kerr .floor-dept {
+  background-image:
+    radial-gradient(65% 1px at 50% 0%, rgba(255, 255, 255, 0.18), transparent 80%),
+    linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 26px rgba(0, 0, 0, 0.24);
+}
+html.kerr .floor-dept .fd-name {
+  color: var(--metal, var(--ink-2));
+}
+html.kerr .floor-dept .fd-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--l1);
+  border: 1px solid var(--hair);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+html.kerr .floor-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--l2) 92%, var(--l3)), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html.kerr .fc-text strong em {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--metal, var(--ice)) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--metal, var(--ice)) 34%, transparent);
+  color: var(--metal, var(--ice));
+  font-size: 9.5px;
+  font-weight: 600;
+}
+html.kerr .sparkline .spark-line {
+  stroke-width: 1.75;
+  filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.45));
+}
+html.kerr .sparkline .spark-fill {
+  fill: rgba(var(--accent-rgb), 0.16);
+}
+
+/* ---------- R2 #5: Session Header & Context Telemetry Cockpit ---------- */
+html.kerr .ws-head .crumb {
+  color: var(--metal, var(--dim));
+  letter-spacing: 0.02em;
+}
+html.kerr .context-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--l1);
+  font-size: 11.5px;
+  vertical-align: middle;
+}
+html.kerr .context-meter .ctx-ring {
+  flex: none;
+  transform: rotate(-90deg);
+}
+html.kerr .context-meter .ctx-track {
+  fill: none;
+  stroke: var(--l4);
+  stroke-width: 2.6;
+}
+html.kerr .context-meter .ctx-fill {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--dur-slow) var(--ease-out);
+}
+html.kerr .context-meter.warm .ctx-fill { stroke: var(--amber); }
+html.kerr .context-meter.hot .ctx-fill { stroke: var(--red); }
+html.kerr .context-meter .track { display: none; }
+html.kerr .context-meter b {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+html.kerr .context-meter .ctx-used {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+html.kerr .session-bar .diff-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--l1);
+  font: 600 12px var(--mono);
+}
+html.kerr .session-bar .view-modes {
+  background: var(--l0);
+  border: 1px solid var(--hair);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- R2 #6: High-Trust Approval & Blast-Radius Cards ---------- */
+html.kerr .ask {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--hair-strong));
+  background:
+    radial-gradient(68% 1px at 50% 0%, rgba(255, 255, 255, 0.16), transparent 80%),
+    linear-gradient(180deg, color-mix(in srgb, var(--l2) 96%, var(--l3)), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.34);
+  padding: 14px 16px;
+}
+html.kerr .ask.risky {
+  border-color: color-mix(in srgb, var(--red) 55%, var(--hair-strong));
+}
+html.kerr .ask.done {
+  border-color: var(--hair);
+  opacity: 0.85;
+}
+html.kerr .ask-rail {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--amber), var(--ice));
+}
+html.kerr .ask.risky .ask-rail {
+  background: linear-gradient(90deg, var(--red), var(--amber));
+}
+html.kerr .ask.done .ask-rail {
+  background: var(--ok);
+  opacity: 0.6;
+}
+html.kerr .ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+html.kerr .ask-status {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font: 600 10.5px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  color: var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+}
+html.kerr .ask-status.risky {
+  background: color-mix(in srgb, var(--red) 16%, transparent);
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 42%, transparent);
+}
+html.kerr .ask-status.done {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 32%, transparent);
+}
+html.kerr .ask > pre {
+  margin: 6px 0 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.32);
+  font: 12px/1.5 var(--mono);
+}
+html.kerr .ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+html.kerr .ask-actions .danger-inline {
+  margin-left: auto;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  border-color: color-mix(in srgb, var(--red) 30%, transparent);
+}
+
+/* ---------- R2 #7: Bento Settings & Connect Apps Gallery ---------- */
+html.kerr .direct-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hair);
+  background-image:
+    radial-gradient(65% 1px at 50% 0%, rgba(255, 255, 255, 0.14), transparent 80%),
+    linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.22);
+  padding: 16px 18px;
+}
+html.kerr .direct-light.on {
+  background: var(--ok);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ok) 75%, transparent);
+}
+html.kerr .direct-models li {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  padding: 8px 10px;
+  transition: border-color var(--dur-fast);
+}
+html.kerr .direct-models li:hover {
+  border-color: var(--hair-strong);
+}
+html.kerr .direct-ok {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: 500 11px var(--mono);
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ok) 32%, transparent);
+}
+html.kerr .direct-tag.live {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+html.light-theme .projects .project,
+html.light-theme .ask,
+html.light-theme .direct-card,
+html.light-theme .floor-dept,
+html.light-theme .floor-card {
+  background-image: linear-gradient(180deg, #ffffff, var(--l2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 18px rgba(24, 22, 18, 0.07);
+}
+html.light-theme .ask > pre,
+html.light-theme .direct-models li,
+html.light-theme .session-bar .view-modes {
+  background: var(--l1);
+  box-shadow: inset 0 1px 2px rgba(24, 22, 18, 0.08);
+}
+
+
+/* ==========================================================================
+   UX PASS (#1–#7): INBOX INLINE APPROVALS, DRAFTS/QUEUE, SIDEBAR FILTERS,
+   JUMP-TO-LIVE, UNDO DRAIN BAR, SMART STARTERS & DUAL-AGENT SIDE PEEK
+   ========================================================================== */
+
+/* ---------- UX #1: Inline Approvals in Inbox ---------- */
+html.kerr .inbox-li-inline {
+  display: grid;
+  gap: 6px;
+}
+html.kerr .inbox-inline-ask {
+  margin: 0 4px 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--hair-strong));
+  background: var(--l1);
+  display: grid;
+  gap: 8px;
+}
+html.kerr .inbox-inline-ask.risky {
+  border-color: color-mix(in srgb, var(--red) 55%, var(--hair-strong));
+}
+html.kerr .inbox-inline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+html.kerr .inbox-risk-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font: 600 10px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+  border: 1px solid color-mix(in srgb, var(--ok) 32%, transparent);
+}
+html.kerr .inbox-risk-pill.risky {
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 38%, transparent);
+}
+html.kerr .inbox-inline-cmd {
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  font: 11.5px/1.45 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 92px;
+  overflow: auto;
+}
+html.kerr .inbox-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html.kerr .inbox-inline-actions .danger-inline {
+  margin-left: auto;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  border-color: color-mix(in srgb, var(--red) 30%, transparent);
+}
+
+/* ---------- UX #2 & #6: Persistent Drafts, Editable Queue & Smart Starters ---------- */
+html.kerr .composer-starters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 680px) {
+  html.kerr .composer-starters { grid-template-columns: 1fr; }
+}
+html.kerr .composer-starter-card {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  background: linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color var(--dur-fast), transform var(--dur-fast);
+}
+html.kerr .composer-starter-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  transform: translateY(-1px);
+}
+html.kerr .composer-starter-card strong { font-size: 12.5px; color: var(--ink); }
+html.kerr .composer-starter-card span { font-size: 11.5px; color: var(--dim); }
+
+html.kerr .composer-menu-wrap {
+  margin-bottom: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair-strong);
+  background: var(--l2);
+  box-shadow: var(--float);
+  overflow: hidden;
+}
+html.kerr .composer-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--hair);
+  background: var(--l1);
+  font: 600 10.5px var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--metal, var(--dim));
+}
+html.kerr .composer-menu-wrap .composer-menu {
+  position: static;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+html.kerr .composer-menu-wrap .composer-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+html.kerr .composer-menu-wrap .composer-menu button small { flex: 1; }
+
+html.kerr .queued-box {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--metal, var(--hair-strong)) 34%, var(--hair));
+  background: var(--l1);
+}
+html.kerr .queued-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 10.5px var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--metal, var(--dim));
+}
+html.kerr .queued-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  font-size: 12px;
+}
+html.kerr .queued-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ice);
+  flex: none;
+}
+html.kerr .queued-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+html.kerr .queued-edit { min-height: 22px; padding: 1px 8px; font-size: 11px; }
+html.kerr .queued-del {
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font-size: 14px;
+  padding: 0 4px;
+}
+html.kerr .queued-del:hover { color: var(--red); }
+html.kerr .draft-saved-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
+}
+
+/* ---------- UX #3: Code Sidebar Filters, Search, Pins & Draft Badges ---------- */
+html.kerr .projects-filter-box {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+html.kerr .projects-search {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  color: var(--ink);
+  font-size: 12px;
+}
+html.kerr .projects-search:focus {
+  outline: none;
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+html.kerr .projects-status-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+}
+html.kerr .projects-status-tabs button {
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 4px;
+  background: none;
+  color: var(--dim);
+  font: 500 11px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+html.kerr .projects-status-tabs button.on {
+  background: var(--l2);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html.kerr .projects-status-tabs button.live.on { color: var(--ice); }
+html.kerr .projects-status-tabs button.wait.on { color: var(--amber); }
+html.kerr .project.pinned-group {
+  border-color: color-mix(in srgb, var(--metal, var(--hair-strong)) 36%, var(--hair));
+}
+html.kerr .job-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+html.kerr .job-wrap .job { flex: 1; min-width: 0; padding-right: 44px; }
+html.kerr .job-hover-actions {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+html.kerr .job-wrap:hover .job-hover-actions,
+html.kerr .job-wrap:focus-within .job-hover-actions,
+html.kerr .job-hover-actions:has(.pinned) {
+  opacity: 1;
+}
+html.kerr .job-act {
+  border: 0;
+  border-radius: 5px;
+  background: var(--l2);
+  color: var(--dim);
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  padding: 0;
+}
+html.kerr .job-act:hover { color: var(--ink); background: var(--l3); }
+html.kerr .job-act.pinned { color: var(--metal, var(--amber)); }
+html.kerr .draft-pill {
+  font-style: normal;
+  font-size: 10px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--metal, var(--dim)) 18%, transparent);
+  color: var(--metal, var(--ink-2));
+  flex: none;
+}
+
+/* ---------- UX #4: Floating Jump-to-Live & Turn Scrubber Pill ---------- */
+html.kerr .jump-live-wrap {
+  position: sticky;
+  bottom: 116px;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  margin-top: -42px;
+  margin-bottom: 6px;
+}
+html.kerr .jump-live-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  background: color-mix(in srgb, var(--l2) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.45);
+  animation: kerr-sheet-in var(--dur) var(--ease-spring) both;
+}
+html.kerr .jump-turn-btn {
+  border: 0;
+  border-radius: 999px;
+  background: var(--l3);
+  color: var(--ink-2);
+  padding: 4px 9px;
+  font-size: 11.5px;
+}
+html.kerr .jump-turn-btn:hover { color: var(--ink); background: var(--l4); }
+html.kerr .jump-bottom-btn {
+  border-radius: 999px;
+  min-height: 26px;
+  padding: 3px 12px;
+  font-size: 11.5px;
+}
+
+/* ---------- UX #5: Undo Countdown Drain Bar & Restore 2-Step Confirm ---------- */
+html.kerr .toast {
+  position: relative;
+  overflow: hidden;
+}
+html.kerr .toast-undo-btn {
+  min-height: 24px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+}
+@keyframes kerr-toast-drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+html.kerr .toast-drain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--metal, var(--ice)), var(--ice));
+  animation: kerr-toast-drain linear forwards;
+}
+html.kerr .toast:hover .toast-drain {
+  animation-play-state: paused;
+}
+html.kerr .restore-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--red) 45%, transparent);
+  background: color-mix(in srgb, var(--red) 10%, var(--l1));
+  font-size: 12.5px;
+}
+html.kerr .restore-confirm span { color: var(--red); font-weight: 500; margin-right: auto; }
+
+/* ---------- UX #7: Dual-Agent Side Peek ---------- */
+html.kerr .side-peek {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 360px;
+}
+html.kerr .side-peek-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html.kerr .side-peek-bar select {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair-strong);
+  background: var(--l0);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+html.kerr .side-peek-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+html.kerr .side-peek-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--l1);
+  border: 1px solid var(--hair);
+  text-transform: capitalize;
+}
+html.kerr .side-peek-meta .danger-inline { margin-left: auto; }
+html.kerr .side-peek-log {
+  flex: 1;
+  min-height: 180px;
+  max-height: 55vh;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+html.kerr .peek-msg {
+  display: grid;
+  gap: 3px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+html.kerr .peek-msg b { font-size: 11px; color: var(--metal, var(--dim)); text-transform: uppercase; letter-spacing: 0.08em; }
+html.kerr .peek-msg.user b { color: var(--ice); }
+html.kerr .peek-msg p { margin: 0; white-space: pre-wrap; color: var(--ink-2); }
+html.kerr .peek-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--l1);
+  border: 1px solid var(--hair);
+  font-size: 11.5px;
+}
+html.kerr .peek-tool code { color: var(--metal, var(--ink)); font-family: var(--mono); }
+html.kerr .peek-tool span { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.kerr .side-peek-form {
+  display: flex;
+  gap: 6px;
+}
+html.kerr .side-peek-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair-strong);
+  background: var(--l0);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+html.light-theme .inbox-inline-cmd,
+html.light-theme .queued-pill,
+html.light-theme .projects-search,
+html.light-theme .projects-status-tabs,
+html.light-theme .side-peek-log,
+html.light-theme .side-peek-form input,
+html.light-theme .side-peek-bar select {
+  background: var(--l1);
+  box-shadow: inset 0 1px 2px rgba(24, 22, 18, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.kerr .toast-drain,
+  html.kerr .jump-live-pill {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   UI PASS (#1–#7): MODEL SWITCHER, USAGE BENTO, FILES EXPLORER, STUDIO
+   TERMINAL, WORK PANEL DRAWER, MISSION CONTROL & CATEGORIZED SHORTCUTS
+   ========================================================================== */
+
+/* ---------- UI #1: Model Switcher Studio Popover ---------- */
+html.kerr .switcher-panel {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hair-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--float);
+}
+html.kerr .switcher-list h5 {
+  color: var(--metal, var(--dim));
+  letter-spacing: 0.12em;
+}
+html.kerr .switcher-row .name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+html.kerr .switcher-sig {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 8px currentColor;
+}
+html.kerr .switcher-row em.cur {
+  color: var(--metal, var(--ice));
+  border-color: color-mix(in srgb, var(--metal, var(--ice)) 36%, transparent);
+}
+html.kerr .switcher-row em.access.subscription {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 32%, transparent);
+  background: color-mix(in srgb, var(--ok) 11%, transparent);
+}
+html.kerr .switcher-preview {
+  background: linear-gradient(180deg, var(--l1), var(--l0));
+}
+html.kerr .switcher-prev-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+html.kerr .fit-ok { color: var(--ok); font-weight: 600; }
+html.kerr .fit-near { color: var(--amber); font-weight: 600; }
+html.kerr .fit-over { color: var(--red); font-weight: 600; }
+
+/* ---------- UI #2: Usage & Telemetry Bento Dashboard ---------- */
+html.kerr .usage-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width: 520px) {
+  html.kerr .usage-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+html.kerr .usage-kpi {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  background: linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html.kerr .usage-kpi b {
+  font: 600 15px var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+html.kerr .usage-kpi b.ok { color: var(--ok); }
+html.kerr .usage-kpi b.metal { color: var(--metal, var(--ice)); }
+html.kerr .usage-kpi span { font-size: 11px; color: var(--dim); }
+html.kerr .usage-mix {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  background: linear-gradient(180deg, var(--l2), var(--l1));
+}
+html.kerr .usage-mix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+html.kerr .usage-mix-head .eyebrow { margin: 0; }
+html.kerr .usage-mix-bar {
+  display: flex;
+  height: 9px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--l3);
+}
+html.kerr .usage-mix-bar i { display: block; height: 100%; }
+html.kerr .um-cache { background: var(--ok); }
+html.kerr .um-in { background: var(--metal, var(--ink-2)); }
+html.kerr .um-out { background: var(--ice); }
+html.kerr .um-reason { background: var(--amber); }
+html.kerr .usage-mix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font: 500 11px var(--mono);
+  color: var(--ink-2);
+}
+html.kerr .usage-mix-legend span { display: inline-flex; align-items: center; gap: 5px; }
+html.kerr .usage-mix-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+/* ---------- UI #3: IDE-Grade Files Tree & Breadcrumb Viewer ---------- */
+html.kerr .tree-sub {
+  position: relative;
+}
+html.kerr .tree-sub::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  background: var(--hair);
+  pointer-events: none;
+}
+html.kerr .tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html.kerr .tree-row.on {
+  background: color-mix(in srgb, rgba(var(--accent-rgb), 0.14) 70%, var(--l2));
+  box-shadow: inset 2px 0 0 var(--ice);
+}
+html.kerr .tree-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.kerr .ext-badge {
+  flex: none;
+  padding: 0 4px;
+  border-radius: 4px;
+  font: 700 9.5px/1.4 var(--mono);
+  font-style: normal;
+  letter-spacing: 0.03em;
+  background: var(--l3);
+  color: var(--dim);
+}
+html.kerr .ext-badge.code { background: rgba(116, 199, 255, 0.15); color: #74c7ff; }
+html.kerr .ext-badge.style { background: color-mix(in srgb, var(--metal, var(--ice)) 18%, transparent); color: var(--metal, var(--ice)); }
+html.kerr .ext-badge.data { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); }
+html.kerr .ext-badge.doc { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+html.kerr .ext-badge.script { background: rgba(var(--accent-rgb), 0.16); color: var(--ice); }
+html.kerr .file-crumbs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+html.kerr .file-crumb-dir { color: var(--dim); }
+html.kerr .file-crumb-leaf { color: var(--ink); font-weight: 600; }
+html.kerr .file-crumb-sep { font-style: normal; color: var(--metal, var(--dim)); margin: 0 4px; }
+html.kerr .file-lines-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font: 500 11px var(--mono);
+  color: var(--metal, var(--dim));
+  background: var(--l2);
+  border: 1px solid var(--hair);
+}
+
+/* ---------- UI #4: Pro Studio Terminal Drawer ---------- */
+html.kerr .terminal {
+  border-top: 1px solid var(--hair-strong);
+  background: var(--l0);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.32);
+}
+html.kerr .terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--hair);
+  background: var(--l1);
+}
+html.kerr .terminal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+html.kerr .terminal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dim);
+  flex: none;
+}
+html.kerr .terminal-dot.live {
+  background: var(--ok);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 70%, transparent);
+}
+html.kerr .terminal-cwd {
+  padding: 1px 7px;
+  border-radius: var(--radius-xs);
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  color: var(--metal, var(--dim));
+  font-size: 11px;
+}
+html.kerr .terminal-exited {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+}
+html.kerr .terminal-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+html.kerr .terminal-preview-pill {
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  border-radius: 999px;
+  background: rgba(var(--accent-deep-rgb), 0.18);
+  color: var(--ice);
+  padding: 2px 10px;
+  font: 500 11.5px var(--mono);
+}
+html.kerr .terminal-preview-pill:hover {
+  border-color: rgba(var(--accent-rgb), 0.65);
+  background: rgba(var(--accent-deep-rgb), 0.28);
+}
+html.kerr .terminal > pre {
+  background: var(--l0);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.32);
+}
+html.kerr .terminal-input {
+  background: var(--l1);
+  border-top: 1px solid var(--hair);
+  padding: 6px 12px;
+  gap: 8px;
+}
+html.kerr .terminal-prompt {
+  color: var(--ice);
+  font-weight: 700;
+}
+html.kerr .terminal-hints {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+
+/* ---------- UI #5: Executive Work Panel Drawer ---------- */
+html.kerr .work-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .work-head-title { display: grid; gap: 2px; }
+html.kerr .work-head-title .eyebrow { margin: 0; }
+html.kerr .work-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  scrollbar-width: none;
+}
+html.kerr .work-tabs::-webkit-scrollbar { display: none; }
+html.kerr .work-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+}
+html.kerr .work-tabs button.on {
+  background: color-mix(in srgb, rgba(var(--accent-rgb), 0.16) 75%, var(--l2));
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.34);
+  color: var(--ink);
+}
+html.kerr .work-tab-badge {
+  padding: 0 5px;
+  border-radius: 999px;
+  font: 600 10.5px var(--mono);
+  background: var(--ice-deep);
+  color: var(--accent-ink);
+}
+
+/* ---------- UI #6: Broadcast-Grade Mission Control & Plan Board ---------- */
+html.kerr .mission-tile::before {
+  height: 3px;
+  background: linear-gradient(90deg, var(--sig, var(--ice)), var(--metal, var(--ice)));
+}
+html.kerr .mission-tile.needs-you::before {
+  background: var(--amber);
+}
+html.kerr .mission-tile.failed::before {
+  background: var(--red);
+}
+html.kerr .mt-foot {
+  padding-top: 6px;
+  border-top: 1px solid var(--hair);
+  align-items: center;
+}
+html.kerr .mt-tests.passed {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
+}
+html.kerr .mt-tests.failed {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 32%, transparent);
+}
+html.kerr .plan-lane h4 span {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  color: var(--metal, var(--dim));
+  margin-left: 4px;
+}
+
+/* ---------- UI #7: Categorized Shortcuts Cheat Sheet ---------- */
+html.kerr .shortcuts-sheet {
+  width: min(720px, 94vw);
+}
+html.kerr .shortcuts-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .shortcuts-head .eyebrow { margin: 0 0 2px; }
+html.kerr .shortcuts-filter {
+  margin-left: auto;
+  width: 190px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair-strong);
+  background: var(--l0);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+html.kerr .shortcuts-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 640px) {
+  html.kerr .shortcuts-cols { grid-template-columns: 1fr; }
+}
+html.kerr .shortcuts-group h3 {
+  margin: 0 0 8px;
+  font: 600 10.5px var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--metal, var(--dim));
+}
+html.kerr .shortcuts-group dl {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+html.kerr .shortcuts-group dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .shortcuts-group dd {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+html.kerr .shortcuts-group dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  font-size: 11px;
+  color: var(--dim);
+}
+html.kerr .shortcuts-group kbd {
+  padding: 2px 7px;
+  border-bottom-width: 2.5px;
+}
+html.light-theme .usage-kpi,
+html.light-theme .usage-mix {
+  background: linear-gradient(180deg, #ffffff, var(--l2));
+  box-shadow: 0 4px 12px rgba(24, 22, 18, 0.06);
+}
+html.light-theme .terminal > pre,
+html.light-theme .work-tabs,
+html.light-theme .shortcuts-filter {
+  background: var(--l1);
+  box-shadow: inset 0 1px 2px rgba(24, 22, 18, 0.08);
+}
+
+
+/* ==========================================================================
+   UI PASS ROUND 2 (#1–#7): BRAIN OMNI-BOX, GIT CAPSULE, QUICKASK SPOTLIGHT,
+   ENGINES/BILLING STUDIO, AI-MEMORY VAULT, ROUTINES DECK & DUEL ARENA
+   ========================================================================== */
+
+/* ---------- UI R2 #1: Flagship Brain Omni-Box ---------- */
+html.kerr .ask-box .ask-route,
+html.kerr .ask-route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  color: var(--metal, var(--dim));
+  font: 500 11.5px var(--mono);
+}
+html.kerr .ask-box .ask-mem-chip,
+html.kerr .ask-box .ask-pin-chip {
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--metal, var(--hair-strong)) 34%, var(--hair));
+  background: color-mix(in srgb, var(--metal, var(--l2)) 11%, var(--l1));
+  color: var(--metal, var(--ink-2));
+}
+html.kerr .ask-box .ask-send {
+  border-radius: 999px;
+}
+
+/* ---------- UI R2 #2: Unified Git Capsule & Frosted Popover ---------- */
+html.kerr .git-capsule {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+html.kerr .git-capsule .branch {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--l2);
+  color: var(--metal, var(--ice));
+  font-size: 11.5px;
+}
+html.kerr .git-ahead { color: var(--ok); font-weight: 600; }
+html.kerr .git-behind { color: var(--amber); font-weight: 600; }
+html.kerr .git-pill {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+html.kerr .git-pill:hover { background: var(--hover); color: var(--ink); }
+html.kerr .git-pill.dirty {
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  color: var(--amber);
+}
+html.kerr .git-pill.warn {
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  color: var(--red);
+}
+html.kerr .git-capsule .pr-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+html.kerr .git-pop {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hair-strong);
+  background:
+    radial-gradient(65% 1px at 50% 0%, rgba(255, 255, 255, 0.16), transparent 80%),
+    linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), var(--float);
+}
+html.kerr .git-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .git-pop-head .eyebrow { margin: 0; }
+html.kerr .git-chars { margin-right: auto; font-size: 11px; }
+html.kerr .git-pop-rail {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--red), var(--amber));
+}
+
+/* ---------- UI R2 #3: Windows Global QuickAsk Spotlight ---------- */
+html.quick-ask-page .quick-ask-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(var(--accent-rgb), 0.42);
+  background: linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 56px rgba(0, 0, 0, 0.6);
+}
+html.quick-ask-page .quick-ask-rail {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ice), var(--metal, var(--ice)), transparent);
+}
+html.quick-ask-page .quick-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+html.quick-ask-page .quick-ask-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--hair);
+  background: var(--l0);
+  font-size: 11px;
+  color: var(--dim);
+}
+html.quick-ask-page .quick-ask-tag {
+  color: var(--metal, var(--dim));
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html.quick-ask-page .quick-ask-action {
+  padding: 4px 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--hair);
+  background: var(--l1);
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+  flex: none;
+}
+html.quick-ask-page .quick-ask-action:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--ice);
+}
+html.quick-ask-page .quick-ask-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--hair);
+  background: var(--l1);
+  font-size: 12px;
+  color: var(--ink);
+}
+html.quick-ask-page .quick-ask-tray-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+html.quick-ask-page .quick-ask-tray select {
+  flex: 1;
+  min-width: 180px;
+  background: var(--l0);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-xs);
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 11.5px;
+}
+html.quick-ask-page .quick-ask-thumb {
+  max-height: 112px;
+  max-width: 240px;
+  object-fit: contain;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+}
+html.quick-ask-page .quick-ask-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  color: var(--dim);
+  font-size: 11px;
+}
+
+/* ---------- UI R2 #4: Engines & Billing Studio Cards ---------- */
+html.kerr .engine-studio-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hair);
+  background:
+    radial-gradient(65% 1px at 50% 0%, rgba(255, 255, 255, 0.14), transparent 80%),
+    linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+html.kerr .engine-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+html.kerr .engine-card-head .eyebrow { margin: 0; }
+html.kerr .engine-status-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font: 600 11px var(--mono);
+}
+html.kerr .engine-status-pill.safe {
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ok) 32%, transparent);
+}
+html.kerr .engine-status-pill.warn {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+}
+html.kerr .engine-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+html.kerr .engine-chip {
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--l0);
+  border: 1px solid var(--hair);
+  color: var(--ok);
+  font: 500 11.5px var(--mono);
+}
+
+/* ---------- UI R2 #5: ai-memory Personal Vault Browser ---------- */
+html.kerr .mem-stat {
+  background: linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html.kerr .mem-stat b { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+html.kerr .mem-stat span { color: var(--metal, var(--dim)); text-transform: uppercase; letter-spacing: 0.08em; font-size: 10px; }
+html.kerr .memory-section {
+  background: linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+html.kerr .memory-row {
+  transition: border-color var(--dur-fast), transform var(--dur-fast);
+}
+html.kerr .memory-row:hover {
+  border-color: color-mix(in srgb, var(--metal, var(--hair-strong)) 42%, var(--hair-strong));
+  transform: translateY(-1px);
+}
+
+/* ---------- UI R2 #6: Scheduled Routines Automation Deck ---------- */
+html.kerr .routine-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hair);
+  background:
+    radial-gradient(65% 1px at 50% 0%, rgba(255, 255, 255, 0.14), transparent 80%),
+    linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+html.kerr .routine-card.enabled {
+  border-color: color-mix(in srgb, var(--ok) 32%, var(--hair));
+}
+html.kerr .routine-next,
+html.kerr .routine-cadence {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--metal, var(--dim));
+}
+
+/* ---------- UI R2 #7: Head-to-Head Model Duel Arena ---------- */
+html.kerr .duel-sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+@media (max-width: 680px) {
+  html.kerr .duel-sides { grid-template-columns: 1fr; }
+  html.kerr .duel-vs-badge { margin: 0 auto; }
+}
+html.kerr .duel-vs-badge {
+  align-self: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--metal, var(--ink));
+  background: var(--l2);
+  border: 1px solid color-mix(in srgb, var(--metal, var(--hair-strong)) 45%, var(--hair-strong));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html.kerr .duel-side {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hair-strong);
+  background: linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 24px rgba(0, 0, 0, 0.25);
+  padding: 14px 16px;
+}
+html.kerr .duel-side-rail {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--duel-sig, var(--ice));
+}
+html.light-theme .engine-studio-card,
+html.light-theme .duel-side,
+html.light-theme .routine-card,
+html.light-theme .mem-stat,
+html.light-theme .memory-section {
+  background: linear-gradient(180deg, #ffffff, var(--l2));
+  box-shadow: 0 6px 16px rgba(24, 22, 18, 0.06);
+}
+html.light-theme .git-capsule,
+html.light-theme .engine-chip {
+  background: var(--l1);
+  box-shadow: inset 0 1px 2px rgba(24, 22, 18, 0.08);
+}
+
+/* ==========================================================================
+   SPEED, EFFICIENCY & STABILITY PASS (#3): CSS PAINT & COMPOSITOR ACCEL
+   ========================================================================== */
+html.kerr .transcript > .msg,
+html.kerr .transcript > .tool.group,
+html.kerr .changes > .file,
+html.kerr .chats-body > article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+html.kerr .session-card,
+html.kerr .mission-tile,
+html.kerr .floor-card,
+html.kerr .project {
+  contain: layout style;
+}
+/* Cap extreme compositor blur radii on modals/popovers while keeping identical frosted depth */
+html.kerr .palette,
+html.kerr .palette.glass,
+html.kerr .menu,
+html.kerr .composer-menu,
+html.kerr .git-pop,
+html.kerr .switcher-panel {
+  backdrop-filter: blur(12px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+}
+/* Round 3 #7: keep 5,000+ line files snappy in FileView */
+html.kerr .file-code {
+  contain: layout style;
+}
+html.kerr .file-code .file-line {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20px;
+}
+
+/* ==========================================================================
+   ELASTIC LIQUID-PILL, STAGGERED VIEW CHOREOGRAPHY & SWEEPING TELEMETRY
+   ========================================================================== */
+html.kerr .elastic-host {
+  position: relative;
+}
+html.kerr .elastic-host > button,
+html.kerr .elastic-host > li {
+  position: relative;
+  z-index: 1;
+}
+html.kerr .elastic-host > li > button {
+  position: relative;
+  z-index: 1;
+}
+html.kerr .elastic-pill {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--l3) 82%, rgba(var(--accent-rgb), 0.18));
+  border: 1px solid color-mix(in srgb, var(--hair-strong) 62%, rgba(var(--accent-rgb), 0.42));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 4px 14px rgba(0, 0, 0, 0.26);
+}
+/* Auto-growing composer textareas (Chromium native field-sizing, zero JS reflows) */
+html.kerr .composer-box textarea {
+  field-sizing: content;
+  max-height: 220px;
+  overflow-y: auto;
+}
+/* Scrollable command palette list (up to 60 matches with keyboard scrollIntoView) */
+html.kerr .palette-split ul {
+  max-height: min(56vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Message header copy button: subtle until hovered or keyboard-focused */
+html.kerr .msg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+html.kerr .msg-copy {
+  opacity: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--dim);
+  transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast), background var(--dur-fast);
+}
+html.kerr .msg:hover .msg-copy,
+html.kerr .msg:focus-within .msg-copy,
+html.kerr .msg-copy:focus-visible {
+  opacity: 1;
+}
+html.kerr .msg-copy:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+/* Subtle busy pulse on AskBox send button while routing/dispatching */
+html.kerr .send-btn.is-busy {
+  animation: kerr-send-busy 1.1s ease-in-out infinite;
+}
+@keyframes kerr-send-busy {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.kerr .send-btn.is-busy { animation: none; }
+}
+html.kerr .elastic-host.segmented > button.on,
+html.kerr .elastic-host.projects-status-tabs > button.on,
+html.kerr .elastic-host.mc-filters > button.on,
+html.kerr .elastic-host.tabs > button.on,
+html.kerr .elastic-host.settings-nav > button.on,
+html.kerr .elastic-host.elastic-vertical > li > button.on {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+html.kerr .elastic-host.elastic-vertical > .elastic-pill {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.18), color-mix(in srgb, var(--l2) 86%, transparent));
+  border: 1px solid color-mix(in srgb, var(--hair-strong) 65%, rgba(var(--accent-rgb), 0.36));
+  box-shadow: inset 2.5px 0 0 var(--ice), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+html.light-theme .elastic-pill,
+html.light-theme .tabs-top-pill {
+  background: color-mix(in srgb, #ffffff 88%, rgba(var(--accent-rgb), 0.1));
+  border-color: color-mix(in srgb, var(--hair-strong) 70%, rgba(var(--accent-rgb), 0.34));
+  box-shadow: 0 2px 8px rgba(24, 22, 18, 0.08);
+}
+html.light-theme .elastic-host.elastic-vertical > .elastic-pill {
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.12), #ffffff);
+  box-shadow: inset 2.5px 0 0 var(--ice), 0 2px 8px rgba(24, 22, 18, 0.06);
+}
+
+/* Staggered choreographed view & panel reveals */
+@keyframes kerr-choreo-rise {
+  from { opacity: 0; transform: translateY(8px) scale(0.988); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kerr-bar-sweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+html.kerr .choreo-reveal > * {
+  animation: kerr-choreo-rise 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html.kerr .choreo-reveal > *:nth-child(2) { animation-delay: 32ms; }
+html.kerr .choreo-reveal > *:nth-child(3) { animation-delay: 64ms; }
+html.kerr .choreo-reveal > *:nth-child(4) { animation-delay: 96ms; }
+html.kerr .choreo-reveal > *:nth-child(5) { animation-delay: 128ms; }
+html.kerr .choreo-reveal > *:nth-child(6) { animation-delay: 160ms; }
+html.kerr .choreo-reveal .usage-kpi {
+  animation: kerr-choreo-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html.kerr .choreo-reveal .usage-kpi:nth-child(2) { animation-delay: 36ms; }
+html.kerr .choreo-reveal .usage-kpi:nth-child(3) { animation-delay: 72ms; }
+html.kerr .choreo-reveal .usage-kpi:nth-child(4) { animation-delay: 108ms; }
+
+/* Sweeping telemetry bars & smooth ring gauges */
+html.kerr .usage-mix-bar i,
+html.kerr .plan-bar i,
+html.kerr .mc-track-bar i,
+html.kerr .mt-progress i {
+  transform-origin: left center;
+  animation: kerr-bar-sweep 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html.kerr .usage-mix-bar i:nth-child(2) { animation-delay: 60ms; }
+html.kerr .usage-mix-bar i:nth-child(3) { animation-delay: 120ms; }
+html.kerr .usage-mix-bar i:nth-child(4) { animation-delay: 180ms; }
+html.kerr .hr-fill,
+html.kerr .ctx-ring-fill {
+  transition: stroke-dasharray 520ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.kerr .choreo-reveal > *,
+  html.kerr .choreo-reveal .usage-kpi,
+  html.kerr .usage-mix-bar i,
+  html.kerr .plan-bar i,
+  html.kerr .mc-track-bar i,
+  html.kerr .mt-progress i {
+    animation: none !important;
+  }
+  html.kerr .hr-fill,
+  html.kerr .ctx-ring-fill {
+    transition: none !important;
+  }
+}
+
+/* ---------- Total Speed & RAM Overhaul: Tab Containment & Live Memory Guard ---------- */
+html.kerr .stage > .keep,
+html.kerr .stage > .brain-view {
+  contain: layout style;
+}
+
+html.kerr .kerr-perf-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair-strong);
+  background: linear-gradient(180deg, var(--l2), var(--l1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html.kerr .kerr-perf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+html.kerr .kerr-perf-head strong {
+  display: block;
+  font-size: var(--text-base);
+  color: var(--ink);
+}
+
+html.kerr .kerr-perf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+html.kerr .kerr-perf-grid > span {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+}
+
+html.kerr .kerr-perf-grid small {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+html.kerr .kerr-perf-grid b {
+  font: 600 13px var(--mono);
+  color: var(--ink);
+}
+
+/* ---------- Speed Wave 2: Progressive Transcript Windowing Pill ---------- */
+html.kerr .transcript-more-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 0 12px;
+}
+
+html.kerr .transcript-more-btn {
+  border-radius: var(--radius-pill);
+  padding: 4px 14px;
+  font-size: var(--text-xs);
+}
+
+/* Over the live Brain canvas a backdrop blur is recomputed every frame; a near-solid fill looks the same and costs nothing. */
+html.kerr .brain-view .composer-box,
+html.kerr .brain-view .ask-box .composer-box {
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--l2) 95%, transparent);
+}
+
+/* ---------- Billing Category Pills & Model Group Dividers ---------- */
+html.kerr em.access {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 550;
+  line-height: 1.45;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+html.kerr em.access.subscription {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 36%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+
+html.kerr em.access.pay-per-use {
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 38%, transparent);
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+}
+
+html.kerr em.access.local {
+  color: var(--dim);
+  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+html.kerr .switcher-divider,
+html.kerr .kerr-cat-divider,
+html.kerr .member-menu-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 4px;
+  padding: 8px 2px 3px;
+  border-top: 1px solid var(--hair);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+html.kerr .switcher-section:first-of-type .switcher-divider,
+html.kerr .kerr-cat-divider:first-child,
+html.kerr .member-menu-cat:first-child {
+  margin-top: 4px;
+  border-top: 0;
+  padding-top: 2px;
+}
+
+html.kerr .switcher-divider.subscription,
+html.kerr .kerr-cat-divider.subscription,
+html.kerr .member-menu-cat.subscription {
+  color: var(--ok);
+}
+
+html.kerr .switcher-divider.api,
+html.kerr .kerr-cat-divider.api,
+html.kerr .member-menu-cat.api {
+  color: var(--amber);
+}
+
+html.kerr .member-menu-cat {
+  margin: 6px 0 2px;
+  padding: 6px 8px 2px;
+}
+
+html.kerr .member-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+html.kerr .member-menu button > .chat-badge {
+  flex: 0 0 auto;
+}
+
+html.kerr .member-menu button > span:not(.chat-badge) {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+html.kerr .member-menu button em.access {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+html.kerr .connection-health li strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+html.kerr .switcher-prev-engine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 8px;
+}
+
+html.kerr .models-page .model-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+html.kerr .models-page .model-row .pl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+html.kerr .engines-catalog-groups {
+  display: grid;
+  gap: 12px;
+}
+
+html.kerr .engines-catalog-group {
+  display: grid;
+  gap: 6px;
+}
+
+html.kerr .engines-catalog-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+html.kerr .engines-catalog-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  background: var(--l0);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+html.kerr .engines-catalog-pill small {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+}

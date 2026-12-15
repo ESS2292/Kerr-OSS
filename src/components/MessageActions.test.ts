@@ -1,0 +1,76 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { MessageActions, menuOpensAbove, type MessageMenuItem } from "./MessageActions";
+
+type Props = Parameters<typeof MessageActions>[0];
+
+const pin: MessageMenuItem = { key: "pin", icon: null, label: "Pin message", onSelect: () => {} };
+
+const render = (props: Partial<Omit<Props, "children">> = {}) =>
+  renderToStaticMarkup(
+    createElement(MessageActions, {
+      side: "bot",
+      ...props,
+      children: [
+        createElement("button", { type: "button", key: "reply" }, "reply"),
+        createElement("button", { type: "button", key: "copy" }, "copy"),
+      ],
+    }),
+  );
+
+describe("MessageActions", () => {
+  it("keeps reply and copy out until the message is hovered or focused, holding their room", () => {
+    const html = render({ menu: [pin] });
+    expect(html).not.toContain(">reply<");
+    expect(html).not.toContain(">copy<");
+    expect(html.match(/<span aria-hidden="true" class="size-7 shrink-0"><\/span>/g)).toHaveLength(2);
+    expect(html).toContain("opacity-0");
+    expect(html).toContain("pointer-events-none");
+    expect(html).not.toContain('data-shown="true"');
+  });
+
+  it("draws reply and copy at once with no more menu to reach them through", () => {
+    const html = render();
+    expect(html).toContain(">reply<");
+    expect(html).toContain(">copy<");
+  });
+
+  it("moves the rest behind a closed more menu", () => {
+    const html = render({ menu: [pin] });
+    expect(html).toContain('aria-label="Message actions"');
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain("Pin message");
+  });
+
+  it("drops the more button when nothing is in the menu", () => {
+    expect(render()).not.toContain('aria-haspopup="menu"');
+  });
+
+  it("stays out while a control must remain reachable", () => {
+    const html = render({ forceOpen: true, menu: [pin] });
+    expect(html).toContain('data-shown="true"');
+    expect(html).toContain(">reply<");
+    expect(html).not.toContain("opacity-0");
+  });
+
+  it("mirrors the row on the user side so it starts at the bubble", () => {
+    expect(render({ side: "user" })).toContain("flex-row-reverse");
+    expect(render({ side: "bot" })).not.toContain("flex-row-reverse");
+  });
+});
+
+describe("menuOpensAbove", () => {
+  it("opens downward when the menu fits above the floor", () => {
+    expect(menuOpensAbove(500, 472, 200, 792)).toBe(false);
+  });
+
+  it("flips up when the menu would cross the composer dock and there is room above", () => {
+    expect(menuOpensAbove(620, 592, 200, 632)).toBe(true);
+  });
+
+  it("stays downward when it would cross the floor but there is no room above", () => {
+    expect(menuOpensAbove(200, 172, 200, 250)).toBe(false);
+  });
+});

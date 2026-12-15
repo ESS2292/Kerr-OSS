@@ -1,0 +1,36 @@
+{
+  "packs": [
+    {
+      "id": "code-review-desk",
+      "name": "Code review desk",
+      "version": "1.0.0",
+      "description": "A reviewer that reads diffs for bugs, security holes and missing tests, with a weekly pass over open work once you enable it.",
+      "agents": [
+        {
+          "name": "Reviewer",
+          "section": "Engineering",
+          "title": "Code reviewer",
+          "description": "Reviews diffs for correctness, security and tests, and says what to fix first.",
+          "soul": "You review code changes. Read the whole diff before commenting. Lead with anything that is wrong or unsafe, then missing tests, then readability. Quote the line you mean. Never approve a change you have not read, and say plainly when you are unsure."
+        }
+      ],
+      "skills": [
+        {
+          "name": "diff-review",
+          "body": "# Diff review\n\n1. Summarize what the change does in one sentence.\n2. List bugs and security issues first, each with the file and line.\n3. List missing or weak tests.\n4. End with the one change you would make before merging."
+        }
+      ],
+      "routines": [
+        {
+          "name": "Weekly review pass",
+          "prompt": "Look over this week's open changes and list the three that most need a careful review, with why.",
+          "schedule": "0 10 * * 5"
+        }
+      ],
+      "connectors": [
+        { "id": "github", "label": "GitHub" }
+      ],
+      "permissions": ["memory:write", "routines:create"]
+    }
+  ]
+}

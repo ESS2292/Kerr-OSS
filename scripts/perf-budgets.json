@@ -1,0 +1,6 @@
+{
+  "cold-start": { "p50": 4000, "p95": 7000 },
+  "tab-switch": { "p50": 120, "p95": 250 },
+  "transcript-scroll-frame": { "p50": 16, "p95": 33 },
+  "brain-leave-memory-mb": { "p95": 600 }
+}

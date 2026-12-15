@@ -1,0 +1,22 @@
+.portfolio-sheet { box-sizing: border-box; width: min(980px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; display: grid; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); }
+.portfolio-launch { margin: 0 8px 8px; }
+.portfolio-sheet header, .portfolio-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.portfolio-sheet :is(h2, h3, p) { margin: 0; }
+.portfolio-sheet h2 { font-size: 17px; }
+.portfolio-sheet h3 { font-size: 14px; }
+.portfolio-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(215px, .36fr); align-items: start; gap: 14px; font-size: 13px; }
+.portfolio-results { overflow-x: auto; }
+.portfolio-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 8px; }
+.portfolio-board section, .portfolio-inspector { border: 1px solid var(--line); border-radius: 10px; display: grid; align-content: start; gap: 7px; padding: 10px; min-width: 0; }
+.portfolio-board ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 6px; }
+.portfolio-pick { display: block; text-align: start; max-width: 100%; background: none; border: 1px solid transparent; border-radius: 7px; padding: 3px 5px; color: var(--ink); overflow-wrap: anywhere; }
+.portfolio-pick:hover, .portfolio-sheet button[aria-pressed="true"] { background: var(--tint-2); }
+.portfolio-pick[aria-pressed="true"] { border-color: var(--line); }
+.portfolio-sheet table { border-collapse: collapse; width: 100%; text-align: start; }
+.portfolio-sheet :is(th, td) { text-align: start; padding: 6px; border-bottom: 1px solid var(--line); }
+.portfolio-inspector dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 9px; margin: 0; }
+.portfolio-inspector dt { color: var(--ink-secondary); }
+.portfolio-inspector dd { margin: 0; overflow-wrap: anywhere; }
+.portfolio-inspector label { display: grid; gap: 4px; }
+.portfolio-inspector select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+@media (max-width: 660px) { .portfolio-columns { grid-template-columns: minmax(0, 1fr); } }

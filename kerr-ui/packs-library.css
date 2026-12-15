@@ -1,0 +1,20 @@
+.packs-library { display: grid; gap: 12px; min-width: 0; font-size: 13px; }
+.packs-library-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
+.packs-library h2, .packs-library h3, .packs-library h4, .packs-library h5, .packs-library p { margin: 0; }
+.packs-library h2 { font-size: 17px; }
+.packs-library h4, .packs-library h5 { font-size: 13px; }
+.packs-library label { display: grid; justify-items: start; gap: 4px; }
+.packs-library :is(input, select) { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); padding: 6px 8px; }
+.packs-library-columns { display: grid; grid-template-columns: minmax(130px, .4fr) minmax(0, 1fr); gap: 14px; }
+.packs-library-columns nav, .packs-library-columns nav section { display: grid; gap: 8px; align-content: start; }
+.packs-library-columns :is(nav, .packs-library-detail) ul { margin: 0; padding: 0; list-style: none; }
+.packs-library-columns nav li + li { margin-top: 3px; }
+.packs-library-columns nav button { width: 100%; text-align: start; }
+.packs-library-columns nav button[aria-pressed="true"] { background: var(--tint-2); }
+.packs-library-detail { display: grid; min-width: 0; gap: 10px; justify-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.packs-library-detail section { display: grid; gap: 8px; width: 100%; }
+.packs-library-detail h5 { margin-bottom: 2px; }
+.pack-skill-details { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 580px) {
+  .packs-library-columns { grid-template-columns: minmax(0, 1fr); }
+}

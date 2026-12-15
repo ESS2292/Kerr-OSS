@@ -1,0 +1,360 @@
+/* Kerr polish: the public-launch consistency pass (customer audit items 10 to 28). Loaded last, so each rule here is the
+   final word for what it touches; every block names the audit item it closes. */
+
+/* 11. One focus ring: the rounded box rings on focus, so the field inside it draws none of its own. */
+html.kerr :is(.composer-box, .chats-composer .composer-box, .ask-box .composer-box) :is(textarea, input):focus-visible,
+html.kerr .palette input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 12. Code's composer sits at the bottom of the session, not right under a short conversation. The studio skin's
+   `margin: 0 auto` had dropped the `margin-top: auto` that pins it down. */
+html.kerr .transcript > .composer {
+  margin: auto auto 0;
+}
+
+/* 13. One header on an agent's page: Kerr's bar names the agent, so the reused chat's centered name and model hide.
+   Its own controls (activity, computer, new chat, more) stay where they are. */
+html.kerr .agent-chat [data-chathead-identity] {
+  visibility: hidden;
+}
+
+/* 15. The Inspector's tabs: whole labels, scrolled sideways when they don't fit, never clipped at the top. */
+html.kerr .agents2 .panel-tabs {
+  height: auto;
+  min-height: 30px;
+  align-items: center;
+  padding: 2px 0;
+}
+html.kerr .agents2 .panel-tabs > button {
+  height: 26px;
+  line-height: 26px;
+}
+html.kerr .agents2 .prow .model-select,
+html.kerr .agents2 .prow select {
+  max-width: none;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* 17. Pickers look like the rest of Kerr instead of the system's grey drop-down. */
+html.kerr :is(.agents2, .new-session, .new-agent) select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 30px 7px 10px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 8px;
+  background-color: var(--l1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d98a7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+html.kerr :is(.agents2, .new-session, .new-agent) select:hover { border-color: var(--hair-strong); background-color: var(--l2); }
+html.kerr :is(.agents2, .new-session, .new-agent) select option { background: var(--l1); color: var(--ink); }
+
+/* 18. The team as an org chart when no agent is open. */
+html.kerr .org-chart { display: grid; gap: 14px; margin: 4px 0 18px; }
+html.kerr .org-depts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+html.kerr :is(.org-chief, .org-dept) { display: grid; align-content: start; min-width: 0; gap: 8px; padding: 12px; border: 1px solid var(--hair); border-radius: 12px; background: var(--l1); }
+html.kerr .org-chief > .org-card { border-color: var(--hair-strong); background: var(--l2); }
+html.kerr .org-dept h3 { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 15px; font-weight: 600; }
+html.kerr .org-dept h3 span { font-size: 12px; flex: none; }
+html.kerr .org-card { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 1px solid transparent; border-radius: 9px; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+html.kerr .org-card:hover { background: var(--hover); border-color: var(--hair); }
+html.kerr .org-card-text { display: grid; min-width: 0; }
+html.kerr .org-card-text strong { font-size: 13px; font-weight: 560; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.kerr .org-card-text small { font-size: 12px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.kerr .org-work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+html.kerr .org-work-group { min-width: 0; }
+html.kerr .org-work-group h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+html.kerr .org-work-list { margin: 0; padding: 0; list-style: none; }
+html.kerr .org-idle { margin: 0; font-size: 13px; }
+html.kerr .org-chart summary { width: fit-content; padding-block: 4px; cursor: pointer; font-size: 13px; }
+html.kerr .org-handoff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+html.kerr .org-handoff > span { display: grid; min-width: 0; font-size: 13px; }
+html.kerr .org-handoff small { color: var(--dim); overflow-wrap: anywhere; font-size: 12px; }
+
+/* 20. The Brain on a smaller window: tighter labels so neighbours stop covering each other. */
+@media (max-width: 1280px) {
+  html.kerr .brain-labels .node-label { gap: 6px; padding: 4px 9px 4px 7px; }
+  html.kerr .brain-labels .node-label strong { font-size: 11.5px; }
+  html.kerr .brain-labels .node-label small { font-size: 9.5px; }
+  html.kerr .brain-labels .node-dot { width: 13px; height: 13px; }
+  html.kerr .node-health-word { display: none; }
+}
+
+/* 21. Voice is a title-bar button now; the floating pill is gone. */
+html.kerr .top .voice-btn.on { color: var(--ink); background: var(--l3); }
+
+/* 23. The gear reads as pressed while Settings is open. */
+html.kerr .settings-gear.on,
+html.kerr .top .settings-gear.on { color: var(--ink); background: var(--l3); border-color: var(--hair-strong); }
+
+/* 24. Settings pages in named groups. */
+html.kerr .settings-nav-group { display: flex; flex-direction: column; gap: 1px; margin-top: 12px; }
+html.kerr .settings-nav-group:first-of-type { margin-top: 6px; }
+html.kerr .settings-nav-heading { margin: 0 0 4px; padding: 0 10px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t3, var(--dim)); }
+
+/* 25. The engine import's full record folds under Details. */
+html.kerr .engine-import-details summary { cursor: pointer; width: fit-content; }
+html.kerr .engine-import-details[open] summary { margin-bottom: 4px; }
+
+/* 26. A chat row: the title, then its time apart and quieter. */
+html.kerr .chats-list li button { display: flex; align-items: center; gap: 8px; }
+html.kerr .chats-list .chat-row-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.kerr .chats-list .chat-row-time { flex: none; font-size: 11px; color: var(--t3, var(--dim)); font-variant-numeric: tabular-nums; }
+
+/* 27. Code's sidebar: wider, and a session's title gets up to two lines before it is cut. */
+html.kerr .code-tab { grid-template-columns: 300px minmax(0, 1fr); }
+html.kerr .projects .job { flex-wrap: wrap; row-gap: 2px; }
+html.kerr .projects .job > span {
+  flex: 1 1 calc(100% - 28px);
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.3;
+}
+html.kerr .projects .project-row strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.focus-mode .code-tab { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { html.kerr .code-tab { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Second pass: closing 10, 13, 15, 17, 19, 20, 22 and 24 to the letter ---- */
+
+/* 13. With a conversation open, Kerr's bar shares the chat's header row: name and actions on the left, the chat's own
+   controls on the right. AgentWorkBar measures where those controls start (--chathead-reserve) and their middle. */
+html.kerr .agent-stage.with-chat > .agent-work:has(> .agent-work-body > .chat-with-rail) {
+  grid-template-rows: minmax(0, 1fr);
+  position: relative;
+}
+html.kerr .agent-work:has(> .agent-work-body > .chat-with-rail) > .agent-workbar {
+  position: absolute;
+  top: calc(var(--chathead-mid, 30px) - 22px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding-right: var(--chathead-reserve, 8px);
+  background: transparent;
+  border-bottom: 0;
+  pointer-events: none;
+}
+html.kerr .agent-work:has(> .agent-work-body > .chat-with-rail) > .agent-workbar > * { pointer-events: auto; }
+html.kerr .agent-workbar .lhs { flex: 1 1 auto; }
+html.kerr .agent-workbar .rhs { flex: none; }
+
+/* 15. The Inspector's tabs wrap instead of scrolling off the edge; the model gets the full width of its own line. */
+html.kerr .agents2 .panel-tabs {
+  flex-wrap: wrap;
+  overflow: visible;
+  width: 100%;
+  height: auto;
+  row-gap: 2px;
+}
+html.kerr .agents2 .panel-tabs > button { flex: 1 0 auto; }
+html.kerr .agents2 .pgroup .prow.stack .pv-model { width: 100%; justify-content: stretch; }
+html.kerr .agents2 .pgroup .pv-model > *,
+html.kerr .agents2 .pgroup .pv-model button[aria-haspopup="dialog"] { width: 100%; max-width: 100%; }
+
+/* 17. Kerr's own picker. */
+html.kerr .menu-select { display: inline-flex; min-width: 0; max-width: 100%; }
+html.kerr .menu-select-btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-width: 130px; max-width: 100%; height: 32px; padding: 0 10px;
+  border: 1px solid var(--hair-strong); border-radius: 8px; background: var(--l1); color: var(--ink);
+  font: inherit; font-size: 13px; cursor: pointer; text-align: left;
+}
+html.kerr .menu-select-btn:hover,
+html.kerr .menu-select-btn.on { background: var(--l2); }
+html.kerr .menu-select-btn:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+html.kerr .menu-select-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.kerr .menu-select-caret { flex: none; color: var(--dim); }
+html.kerr .menu-select-list { z-index: 1000; overflow-y: auto; min-width: 160px; }
+html.kerr .menu-select-option {
+  display: flex; flex-direction: column; gap: 1px; padding: 7px 9px; border-radius: 7px;
+  color: var(--ink-2, var(--ink)); font-size: 12.5px; cursor: pointer;
+}
+html.kerr .menu-select-option.active { background: var(--hover); color: var(--ink); }
+html.kerr .menu-select-option.on { color: var(--ink); font-weight: 560; }
+html.kerr .menu-select-option small { color: var(--dim); font-size: 11px; font-weight: 400; }
+html.kerr .new-session label .menu-select,
+html.kerr .new-agent label .menu-select,
+html.kerr .agents2 .pv .menu-select { width: 100%; }
+html.kerr .new-session label .menu-select-btn,
+html.kerr .new-agent label .menu-select-btn { width: 100%; height: 36px; }
+
+/* 19. A plain line under the playful section names. */
+html.kerr .agent-settings .settings-nav button.has-sub { align-items: flex-start; }
+html.kerr .agent-settings .settings-nav .settings-nav-text { display: grid; min-width: 0; text-align: left; }
+html.kerr .agent-settings .settings-nav .settings-nav-text small { font-size: 11px; line-height: 1.3; color: var(--dim); white-space: normal; }
+html.kerr .channel-empty .channel-empty-sub { margin: 2px 0 6px; font-size: 12.5px; }
+
+/* 22. Title-bar buttons carry a word; Activity is pressed while open. */
+html.kerr .top .top-labeled {
+  width: auto; min-width: 32px; padding: 0 10px 0 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+html.kerr .top .top-btn-label { font-size: 12px; font-weight: 520; letter-spacing: 0.005em; }
+html.kerr .top .top-labeled b { position: static; margin-left: 1px; }
+html.kerr .top .activity-btn.on,
+html.kerr .top .mission-btn.on { color: var(--ink); background: var(--l3); }
+html.kerr .top .activity-btn.live { color: var(--ink); }
+@media (max-width: 1180px) {
+  html.kerr .top .top-btn-label { display: none; }
+  html.kerr .top .top-labeled { padding: 0; width: 32px; flex-shrink: 0; }
+  html.kerr .top .top-labeled.inbox-btn { width: auto; padding: 0 7px; gap: 4px; }
+  html.kerr .top .top-labeled b { position: static; margin: 0; }
+}
+@media (max-width: 960px) {
+  html.kerr .top { gap: 8px; padding: 0 8px 0 10px; }
+  html.kerr .top-left, html.kerr .top-right { flex-shrink: 0; gap: 4px; }
+  html.kerr .top .brand { margin-right: 4px; }
+  html.kerr .tabs-top button { padding: 0 7px; flex-shrink: 0; white-space: nowrap; }
+  html.kerr .top .search { flex: 1 1 110px; min-width: 72px; }
+  html.kerr .top .search kbd { display: none; }
+  html.kerr .island:not(.live):not(.needs) .island-text { display: none; }
+  html.kerr .island:not(.live):not(.needs) .island-pill { padding: 0 7px; gap: 0; }
+}
+html.kerr .side .list-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+html.kerr .side .list-filters button {
+  padding: 4px 6px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* 10. One composer shape. Brain's box gets the same footer row as Code and Chats; Chats keeps its seats in the strip
+   above, beside the mode. */
+html.kerr .ask-box .composer-box { flex-direction: column; align-items: stretch; gap: 4px; }
+html.kerr .ask-box .composer-box textarea { width: 100%; }
+html.kerr .ask-box .composer-bar { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+html.kerr .ask-box .composer-bar-note { margin-right: auto; font-size: 11.5px; }
+html.kerr .chats-composer .composer-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+html.kerr .chats-composer .composer-top .seats-toggle { margin-left: auto; }
+html.kerr .chats-composer .composer-bar { justify-content: flex-end; }
+
+/* 10 and 11 on the agent page: the reused chat's composer is one Kerr box, field and footer together, ringed once. */
+html.kerr .agents2 [data-look="composer"] {
+  background: var(--l1);
+  border: 1px solid var(--hair-strong);
+  border-radius: 12px;
+  box-shadow: none;
+}
+html.kerr .agents2 [data-look="composer"]:focus-within {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.10);
+}
+html.kerr .agents2 [data-look="composer"] textarea,
+html.kerr .agents2 [data-look="composer"] textarea:focus,
+html.kerr .agents2 [data-look="composer"] textarea:focus-visible {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+/* Chats: the mode's hint gives way so the seats stay on the same line as the mode. */
+html.kerr .chats-composer .composer-top { flex-wrap: nowrap; }
+html.kerr .chats-composer .composer-top .mode-hint { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.kerr .chats-composer .composer-top .seats-toggle { margin-left: 0; flex: none; }
+
+/* 13. The chat (and its header glass) stacks under Kerr's bar, so the bar's buttons take clicks; the bar itself lets
+   clicks through everywhere but its buttons, and stops short of the chat's own controls. */
+html.kerr .agent-work:has(> .agent-work-body > .chat-with-rail) > .agent-work-body { position: relative; z-index: 0; }
+html.kerr .agent-work:has(> .agent-work-body > .chat-with-rail) > .agent-workbar { z-index: 2; }
+/* Electron takes window-drag areas from layout boxes and ignores z-index, so the chat header's drag strip would swallow
+   clicks on Kerr's bar laid over it. Kerr's window drags from its own title bar; on an agent's page nothing else drags. */
+html.kerr .agents2 .agent-workbar,
+html.kerr .agents2 .agent-workbar *,
+html.kerr .agents2 [data-look="chat-header"],
+html.kerr .agents2 [data-look="chat-header"] * { -webkit-app-region: no-drag !important; }
+
+/* ---- Nice to have ---- */
+
+/* Agent orbs: a glowing sphere in the department's hue (dept-hue.ts) in place of initials. The ring keeps showing what
+   the agent is doing; the Brain's node dots are the same orb. */
+html.kerr .crest {
+  background: transparent;
+  box-shadow: none;
+}
+html.kerr .crest-orb,
+html.kerr .brain-labels .node-label .node-dot.orb-dot {
+  background:
+    radial-gradient(circle at var(--orb-x, 32%) var(--orb-y, 28%),
+      hsl(var(--orb-h, 356) calc(95% * var(--orb-s, 1)) 84%) 0%,
+      hsl(var(--orb-h, 356) calc(86% * var(--orb-s, 1)) 60%) 20%,
+      hsl(var(--orb-h, 356) calc(78% * var(--orb-s, 1)) 34%) 56%,
+      hsl(var(--orb-h, 356) calc(72% * var(--orb-s, 1)) 12%) 100%);
+}
+html.kerr .crest-orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px hsl(var(--orb-h, 356) calc(85% * var(--orb-s, 1)) 50% / 0.32),
+    inset 0 0 0 1px hsl(var(--orb-h, 356) calc(90% * var(--orb-s, 1)) 72% / 0.22);
+}
+html.kerr .crest.running .crest-orb,
+html.kerr .crest.thinking .crest-orb,
+html.kerr .crest.writing .crest-orb { box-shadow: 0 0 16px hsl(var(--orb-h, 356) calc(90% * var(--orb-s, 1)) 55% / 0.55); }
+html.kerr .brain-labels .node-label .node-dot.orb-dot {
+  border: 0;
+  box-shadow: 0 0 10px hsl(var(--orb-h, 356) calc(85% * var(--orb-s, 1)) 50% / 0.45);
+}
+html.kerr .brain-labels .node-label.live .node-dot.orb-dot { box-shadow: 0 0 0 2px var(--ground), 0 0 0 3.5px var(--ok), 0 0 12px color-mix(in srgb, var(--ok) 55%, transparent); }
+html.kerr .brain-labels .node-label.alert .node-dot.orb-dot { box-shadow: 0 0 0 2px var(--ground), 0 0 0 3.5px var(--amber), 0 0 12px color-mix(in srgb, var(--amber) 55%, transparent); }
+
+/* The org chart's department card shares a class name with an older layout; keep it in the app's own type. */
+html.kerr .org-chart .org-dept { margin: 0; font: inherit; letter-spacing: normal; text-transform: none; color: inherit; }
+
+/* Mono only for code, paths and keys (API keys, codes). Counters, pills, tags, times and shortcuts use the app's type,
+   with figures kept even. */
+html.kerr :is(kbd, .node-label small, .side h2 span, .session-card em, .mode-tag, .mode-badge, .mode-chip, .mode-pop-head strong,
+  .mode-cat-label, .node-pin-tag, .drawer-state, .compare-pin-tag, .radar-badge, .menu-label, .chief-hero small, .dept-count,
+  .agent-tag, .dept-card h3 small, .dept-head-line small, .divider, .org-level, .org-threads, .projects-head, .switcher-list h5,
+  .switcher-row em, .switcher-preview .eyebrow, .chain-kind, .part-score, .replay-count, .context-meter, .context-meter b,
+  .context-meter .ctx-used, .composer-model, .model-note, .job-log time, .approval-log time, .chain-feed time, .forecast-head strong,
+  .mission-role, .pr-dot, .projects .pr-dot, .artifact-thumb, .mem-stat b, .look-display .scale-read, .diff-counter,
+  .session-bar .diff-counter, .web-source-chip b, .verdict-seal, .palette-foot-count, .floor-dept .fd-count, .ask-status,
+  .direct-ok, .inbox-risk-pill, .projects-status-tabs button, .list-filters button, .usage-kpi b, .usage-mix-legend, .ext-badge,
+  .file-lines-pill, .terminal-preview-pill, .work-tab-badge, .ask-box .ask-route, .ask-route-pill, .engine-status-pill,
+  .engine-chip, .routine-next, .routine-cadence, .duel-vs-badge, .kerr-perf-grid b, .island-pill b, .inbox-btn b, .direct-model strong) {
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One status indicator: while connected, the separate connection dot folds into the pill's own dot. */
+html.kerr .status-cluster .link-state.on { display: none; }
+html.kerr .status-cluster:has(.link-state.on) .island:not(.live):not(.needs):not(.failed) .island-dot {
+  background: var(--ok);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ok) 55%, transparent);
+}
+
+/* Keyboard hints under Code's composer: readable, and only while you are typing in it. */
+html.kerr .composer .composer-keys {
+  font-size: 12px;
+  color: var(--ink-2, var(--ink));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur, 0.15s) var(--ease-out, ease);
+}
+html.kerr .composer:focus-within .composer-keys { opacity: 1; visibility: visible; }
+
+/* The Brain's agent and memory cards in the side panel. */
+html.kerr .side .brain-drawer {
+  position: static;
+  width: auto;
+  max-height: none;
+  margin: 0 0 16px;
+}
+
+/* The Chief of Staff's roster line and the model switcher read in normal case and the app's type, like every other row. */
+html.kerr .chief-hero small { text-transform: none; letter-spacing: normal; color: var(--dim); font-family: var(--sans); }
+html.kerr .switcher-current { font-family: var(--sans); }

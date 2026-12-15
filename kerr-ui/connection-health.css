@@ -1,0 +1,9 @@
+.connection-health-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.connection-health :is(h3, h4, p) { margin: 0; }
+.connection-health section { display: grid; gap: 6px; }
+.connection-health ul { list-style: none; padding: 0; margin: 0; }
+.connection-health li { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--hair); }
+.connection-health li > div { display: grid; min-width: 14ch; flex: 1 1 14ch; gap: 3px; overflow-wrap: anywhere; }
+.connection-health small, .connection-health-status { color: var(--dim); }
+.connection-health-status[data-status="ready"] { color: var(--ok); }
+.connection-health-status[data-status="needs-attention"], .connection-health-status[data-status="stale"] { color: var(--amber); }

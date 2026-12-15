@@ -1,0 +1,14 @@
+.signal-radar-panel { display: grid; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.signal-radar-panel :is(h3, h4, p, dl, dd) { margin: 0; }
+.signal-radar-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.signal-radar-header h3, .signal-radar-detail h4 { font-size: 15px; font-weight: 600; }
+.signal-radar-chart { width: 100%; max-height: 300px; display: block; }
+.signal-radar-point { cursor: pointer; }
+.signal-radar-results, .signal-radar-detail { display: grid; gap: 10px; min-width: 0; }
+.signal-radar-sources { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.signal-radar-sources > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.signal-radar-source { font-size: 13px; overflow-wrap: anywhere; text-align: start; }
+.signal-radar-detail { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); overflow-wrap: anywhere; }
+.signal-radar-detail dl { display: grid; gap: 4px; }
+.signal-radar-detail dl > div { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 6px; font-size: 12px; }
+.signal-radar-detail dt { color: var(--dim); }

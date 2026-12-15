@@ -1,0 +1,11 @@
+# Kerr maintainer review. Branch protection / rulesets must be configured separately.
+*                              @ESS2292
+/LICENSE                       @ESS2292
+/LICENSING.md                  @ESS2292
+/NOTICE                        @ESS2292
+/SECURITY.md                   @ESS2292
+/.github/                      @ESS2292
+/server/enterprise.ts          @ESS2292
+/server/enterprise.test.ts     @ESS2292
+/server/brand.ts               @ESS2292
+/server/tunnel.ts              @ESS2292

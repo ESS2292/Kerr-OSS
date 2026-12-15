@@ -1,0 +1,51 @@
+.routine-details {
+  display: grid;
+  gap: 16px;
+  margin-block: 8px;
+  padding-block: 12px;
+  border-block: 1px solid var(--hair);
+}
+.routine-details section { min-width: 0; display: grid; gap: 8px; }
+.routine-details h3, .routine-details h4, .routine-details p { margin: 0; }
+.routine-details h3 { font-size: 14px; font-weight: 600; }
+.routine-details h4 { font-size: 13px; font-weight: 600; }
+.routine-detail-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.routine-detail-title [role="group"] { display: flex; gap: 4px; }
+.routine-steps, .routine-history { list-style: none; margin: 0; padding: 0; }
+.routine-steps { display: grid; gap: 5px; }
+.routine-steps.map { grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); }
+.routine-steps button {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  min-height: 40px;
+  padding: 7px 9px;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  background: var(--l1);
+  color: var(--ink);
+  font: inherit;
+}
+.routine-steps.list button { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.routine-steps button:hover { background: var(--l2); }
+.routine-steps button[aria-pressed="true"], .routine-detail-title button[aria-pressed="true"] { border-color: var(--ice); }
+.routine-details small { color: var(--dim); }
+.routine-steps button small, .routine-details dd, .routine-history li { overflow-wrap: anywhere; }
+.routine-details dl { margin: 0; }
+.routine-selected-step { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.routine-selected-step div { min-width: 82px; }
+.routine-details dt { color: var(--dim); font-size: 12px; }
+.routine-details dd { margin: 0 0 4px; font-size: 13px; }
+.routine-comparison { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); }
+.routine-definition { background: var(--l2); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+.routine-definition dl { margin-top: 6px; }
+.routine-version-prompt { white-space: pre-wrap; max-height: 12rem; overflow-y: auto; }
+.routine-revision-draft { display: grid; gap: 8px; }
+.routine-revision-draft label { display: grid; gap: 4px; }
+.routine-revision-draft textarea { width: 100%; resize: vertical; }
+.routine-history li { border-bottom: 1px solid var(--hair); display: flex; justify-content: space-between; align-items: start; gap: 8px; padding: 6px 0; }
+.routine-history strong, .routine-history small { display: block; }
+.routine-history button { flex-shrink: 0; }

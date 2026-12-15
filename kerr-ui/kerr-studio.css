@@ -1,0 +1,2063 @@
+/* ==========================================================================
+   Kerr Studio Layer — Antigravity-Inspired Architectural Restraint
+   Loaded last in main.tsx so it unifies every theme (Slate, Noir, Ice,
+   Graphite, Obsidian, Alabaster) with calm matte surfaces, a quiet 40px top
+   bar, a single-row 44px Code header, a centered Brain home + bottom dock,
+   borderless-until-hovered controls, and an editorial ~780px reading measure.
+   ========================================================================== */
+
+/* ---------- 1. Matte surfaces & visual restraint across all themes ---------- */
+html.kerr body::after {
+  opacity: 0.012;
+}
+
+html.kerr .stage,
+html.kerr .side {
+  background-image: none !important;
+}
+
+/* Strip noisy specular top-rim gradients and heavy drop-shadows from resting cards */
+html.kerr .mission-tile,
+html.kerr .answer-card,
+html.kerr .answer-card.pinned,
+html.kerr .council-review-box,
+html.kerr .briefing-card,
+html.kerr .review-card,
+html.kerr .setup-card,
+html.kerr .away-card,
+html.kerr .session-card,
+html.kerr .starter,
+html.kerr .phone-card {
+  background-image: none;
+  box-shadow: none;
+}
+
+html.kerr .palette,
+html.kerr .sheet,
+html.kerr .work-panel,
+html.kerr .tour-card,
+html.kerr .toast {
+  background-image: none;
+  background: var(--l2);
+  border: 1px solid var(--hair-strong);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+}
+
+html.light-theme .palette,
+html.light-theme .sheet,
+html.light-theme .work-panel,
+html.light-theme .tour-card,
+html.light-theme .toast {
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+}
+
+/* Calm matte primary CTA (zero neon bloom) */
+html.kerr[data-theme] .primary {
+  background: var(--ice-deep);
+  background-image: none;
+  color: var(--accent-ink);
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-weight: 560;
+  transition: background var(--dur-fast), opacity var(--dur-fast), transform 60ms;
+}
+html.kerr[data-theme] .primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: none;
+}
+
+/* Borderless-until-hovered ghost controls */
+html.kerr .ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+html.kerr .ghost:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+  border-color: transparent;
+}
+html.kerr .ghost.on {
+  background: var(--l3);
+  color: var(--ink);
+  border-color: var(--hair);
+}
+
+/* ---------- 2. Quiet 40px Antigravity top bar (3 clean zones) ---------- */
+html.kerr .kerr {
+  grid-template: 42px minmax(0, 1fr) / minmax(0, 1fr) auto;
+}
+
+html.kerr .top {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 10px 0 14px;
+  gap: 12px;
+  background: var(--l1);
+  border-bottom: 1px solid var(--hair);
+  justify-content: space-between;
+}
+html.kerr .top.has-caption {
+  padding-right: 0;
+}
+
+html.kerr .top-left,
+html.kerr .top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  -webkit-app-region: no-drag;
+}
+
+html.kerr .top .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-right: 8px;
+}
+html.kerr .top .brand-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: none;
+}
+
+html.kerr .tabs-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: transparent;
+  border: 0;
+}
+html.kerr .tabs-top button {
+  position: relative;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+html.kerr .tabs-top button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+html.kerr .tabs-top button.on,
+html.kerr .tabs-top [aria-selected="true"] {
+  color: var(--ink);
+  background: var(--l3);
+}
+html.kerr .tabs-top.elastic-host button.on,
+html.kerr .tabs-top.elastic-host [aria-selected="true"] {
+  background: transparent;
+}
+html.kerr .tabs-top button.on::after,
+html.kerr .tabs-top [aria-selected="true"]::after {
+  display: none;
+}
+html.kerr .tabs-top .tabs-top-pill {
+  background: var(--l3);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+html.kerr .top .search {
+  flex: 0 1 290px;
+  height: 28px;
+  margin: 0 auto;
+  padding: 0 9px;
+  border-radius: 7px;
+  background: var(--l0);
+  border: 1px solid var(--hair);
+  color: var(--dim);
+  font-size: 12px;
+  box-shadow: none;
+}
+html.kerr .top .search:hover {
+  border-color: var(--hair-strong);
+  color: var(--ink-2);
+}
+html.kerr .top .search kbd {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--l2);
+  border-color: var(--hair);
+  box-shadow: none;
+}
+
+/* Quiet status dot: show only the dot when connected, full label when reconnecting */
+html.kerr .top .status-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+html.kerr .top .link-state.on {
+  font-size: 0;
+  width: 16px;
+  height: 16px;
+  display: inline-grid;
+  place-items: center;
+}
+html.kerr .top .link-state.on::before {
+  margin-right: 0;
+  width: 7px;
+  height: 7px;
+  box-shadow: none;
+}
+
+html.kerr .top .inbox-btn,
+html.kerr .top .mission-btn,
+html.kerr .top .settings-gear {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dim);
+  display: inline-grid;
+  place-items: center;
+  box-shadow: none;
+}
+html.kerr .top .inbox-btn:hover,
+html.kerr .top .mission-btn:hover,
+html.kerr .top .settings-gear:hover {
+  background: var(--hover);
+  color: var(--ink);
+  border-color: transparent;
+}
+html.kerr .top .inbox-btn.on,
+html.kerr .top .mission-btn.on,
+html.kerr .top .settings-gear.on {
+  background: var(--l3);
+  color: var(--ink);
+  border-color: var(--hair);
+}
+html.kerr .top .mission-btn.live::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ice);
+}
+
+/* Shared Antigravity popover menu */
+.top-menu-host,
+.ws-more-host {
+  position: relative;
+}
+
+.ag-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 420;
+  min-width: 224px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--l2);
+  border: 1px solid var(--hair-strong);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html.light-theme .ag-popover {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+.ag-popover [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.ag-popover [role="menuitem"]:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.ag-popover [role="menuitem"].on {
+  color: var(--ice);
+}
+.ag-popover [role="menuitem"] span {
+  flex: 1;
+}
+.ag-popover [role="menuitem"] kbd {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.ag-popover-sep {
+  margin: 4px 2px;
+  border: 0;
+  border-top: 1px solid var(--hair-strong);
+}
+.ag-popover [role="menuitem"].ag-popover-quit:hover {
+  color: var(--red, #ff6b72);
+}
+
+/* ---------- 3. Single-row 44px Code Workspace header ---------- */
+html.kerr .ws-head {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--l1);
+  border-bottom: 1px solid var(--hair);
+}
+
+html.kerr .ws-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+html.kerr .ws-head-left .session-title,
+html.kerr .ws-head-left h1 {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.kerr .ws-head-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+html.kerr .ws-status-pill {
+  font-size: 11.5px;
+  color: var(--dim);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  white-space: nowrap;
+}
+html.kerr .ws-status-pill.running {
+  color: var(--ice);
+  border-color: rgba(var(--accent-rgb), 0.25);
+}
+html.kerr .ws-status-pill.needs-you,
+html.kerr .ws-status-pill.paused {
+  color: var(--amber);
+}
+html.kerr .ws-status-pill.failed {
+  color: var(--red);
+}
+
+html.kerr .ws-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+html.kerr .ws-more-btn {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 7px;
+}
+
+html.kerr .ws-head .switcher {
+  margin: 0;
+}
+html.kerr .ws-head .switcher-current {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 12px;
+  color: var(--ink-2);
+  box-shadow: none;
+}
+html.kerr .ws-head .switcher-current:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+html.kerr .ws-head .git-bar {
+  margin: 0;
+}
+html.kerr .ws-head .git-capsule {
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-size: 11.5px;
+  box-shadow: none;
+}
+
+html.kerr .ws-head .diff-counter {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 12px;
+}
+html.kerr .ws-head .diff-counter:hover {
+  background: var(--hover);
+}
+
+.ws-more-menu {
+  min-width: 278px;
+  padding: 8px;
+  gap: 4px;
+}
+.ws-more-path {
+  font-size: 11px;
+  color: var(--dim);
+  padding: 4px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ws-more-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 8px 4px;
+  font-size: 12px;
+}
+.ws-more-divider {
+  height: 1px;
+  background: var(--hair);
+  margin: 4px 2px;
+}
+.ws-more-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+}
+.ws-more-label {
+  font-size: 11.5px;
+  color: var(--dim);
+}
+.ws-more-tools {
+  padding: 2px 6px 4px;
+}
+.ws-more-tools .session-tools {
+  margin-top: 4px;
+}
+
+/* ---------- 4. Calm Brain Home + Quiet Bottom Utility Dock ---------- */
+html.kerr .brain-view {
+  padding: 20px 28px 12px;
+  gap: 10px;
+}
+
+html.kerr .brain-head {
+  justify-content: center;
+  align-items: center;
+}
+
+html.kerr .brain-greet {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+html.kerr .brain-greet p.brain-eyebrow {
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+html.kerr .brain-greet h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 560;
+  letter-spacing: -0.028em;
+  margin: 0 0 14px;
+}
+html.kerr .brain-greet h1 em {
+  font-style: normal;
+  font-weight: 420;
+  color: var(--ink-2);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+html.kerr .brain-greet .ask-box {
+  width: 100%;
+  text-align: left;
+}
+.brain-view-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 10px; }
+.brain-view-controls .recap-btn { margin: 0; align-self: auto; }
+.signal-radar-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.code-scope { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 0 10px 4px; font-size: 12px; overflow-wrap: anywhere; }
+html.kerr .brain-greet .ask-box .composer-box {
+  background: var(--l1);
+  border: 1px solid var(--hair-strong);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+html.light-theme .brain-greet .ask-box .composer-box {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+html.kerr .brain-greet .brain-cards {
+  width: 100%;
+  max-width: 620px;
+  text-align: left;
+  margin-top: 10px;
+}
+
+html.kerr .brain-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--l1);
+  border: 1px solid var(--hair);
+}
+html.kerr .brain-dock-left,
+html.kerr .brain-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+html.kerr .brain-dock .plan-gauges {
+  margin: 0;
+}
+html.kerr .brain-dock .segmented {
+  border-color: var(--hair);
+  background: var(--l0);
+  padding: 2px;
+  border-radius: 7px;
+}
+html.kerr .brain-dock .segmented button {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  border-radius: 5px;
+}
+
+/* ---------- 5. Editorial Transcript, Composer & Chats Reading Measure ---------- */
+html.kerr .transcript {
+  padding: 26px 32px 16px;
+  gap: 20px;
+}
+html.kerr .transcript > * {
+  max-width: 780px;
+}
+
+html.kerr .msg.user {
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+html.kerr .msg.agent {
+  padding: 4px 2px;
+}
+html.kerr .msg h3 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+html.kerr .msg.user h3 {
+  color: var(--ink-2);
+}
+
+html.kerr .composer {
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+}
+html.kerr .composer .composer-box {
+  background: var(--l1);
+  border: 1px solid var(--hair-strong);
+  border-radius: 12px;
+  box-shadow: none;
+}
+html.kerr .composer .composer-box:focus-within {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.10);
+}
+
+/* Side inspector tabs: calm hairline bar */
+html.kerr .context {
+  background: var(--l1);
+  border-left: 1px solid var(--hair);
+}
+html.kerr .context .tabs {
+  border-bottom: 1px solid var(--hair);
+  background: var(--l1);
+  padding: 4px 8px;
+}
+
+/* Chats reading column: calm centered measure */
+html.kerr .chats-main .chats-thread,
+html.kerr .chats-main .chats-ask-wrap {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* ==========================================================================
+   PASS 2 — Agents, Chats Council, Code Sidebar & Inspector, Settings,
+   Brain Side Rail & Overlays, and Unified Input/Control Grammar
+   ========================================================================== */
+
+/* ---------- 6. Agents Tab: calm matte roster, compact Chief & crisp stage ---------- */
+html.kerr .agents2 {
+  grid-template-columns: 272px minmax(0, 1fr);
+}
+
+html.kerr .roster {
+  background: var(--l1);
+  border-right: 1px solid var(--hair);
+  padding: 10px 8px 20px;
+  gap: 2px;
+}
+
+html.kerr .roster-top {
+  gap: 6px;
+  padding: 2px 2px 8px;
+}
+html.kerr .roster-search {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: var(--l0);
+  border: 1px solid var(--hair);
+  font-size: 12.5px;
+}
+html.kerr .roster-search:focus {
+  border-color: rgba(var(--accent-rgb), 0.45);
+}
+html.kerr .roster-plus {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dim);
+  font-size: 16px;
+  display: inline-grid;
+  place-items: center;
+}
+html.kerr .roster-plus:hover {
+  background: var(--hover);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+/* Compact horizontal Chief of Staff row (saves ~85px of vertical sidebar height) */
+html.kerr .chief-hero {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 8px 10px;
+  margin: 2px 0 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+html.kerr .chief-hero:hover {
+  background: var(--hover);
+}
+html.kerr .chief-hero.on {
+  background: var(--l3);
+  border-color: var(--hair);
+}
+html.kerr .chief-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+html.kerr .chief-hero strong {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--ink);
+}
+html.kerr .chief-hero small {
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--dim);
+}
+
+/* Quiet department lanes: subtle dot instead of thick colored stripe */
+html.kerr .roster .dept.lane {
+  border-left: 0;
+  padding-left: 0;
+}
+html.kerr .roster .dept-head {
+  padding: 10px 6px 4px 8px;
+}
+html.kerr .roster .dept-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+html.kerr .roster .agent-row {
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+html.kerr .roster .agent-row:hover {
+  background: var(--hover);
+}
+html.kerr .roster .agent-row.on {
+  background: var(--l3);
+  border-color: var(--hair);
+}
+html.kerr .roster .agent-row .agent-main {
+  padding: 3px 8px;
+  gap: 8px;
+}
+html.kerr .roster .inbox-row {
+  border-radius: 7px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+}
+html.kerr .roster .inbox-row:hover {
+  background: var(--hover);
+}
+html.kerr .roster .inbox-row.on {
+  background: var(--l3);
+  border-color: var(--hair);
+}
+
+/* Calm Agent stage, TeamHome & Details inspector */
+html.kerr .agent-stage {
+  background: var(--l0);
+}
+html.kerr .team-home {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px 28px 28px;
+}
+html.kerr .agent-panel {
+  background: var(--l1);
+  border-left: 1px solid var(--hair);
+  padding: 20px 22px 32px;
+}
+html.kerr .agents2 .dept-card,
+html.kerr .agents2 .working-card,
+html.kerr .agents2 .template-card,
+html.kerr .agents2 .agent-banner,
+html.kerr .agents2 .agent-stats > * {
+  background: var(--l2);
+  background-image: none;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html.kerr .menu,
+html.kerr .agent-menu,
+html.kerr .plus-menu,
+html.kerr .submenu-list,
+html.kerr .member-menu {
+  background: var(--l2);
+  border: 1px solid var(--hair-strong);
+  border-radius: 10px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  padding: 5px;
+}
+html.light-theme .menu,
+html.light-theme .agent-menu,
+html.light-theme .plus-menu,
+html.light-theme .submenu-list,
+html.light-theme .member-menu {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+/* Agents pass: 44px bars, matte floor, 300px inspector, editorial chat */
+html.kerr .team-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+html.kerr .team-bar-title { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+html.kerr .team-bar h1 { margin: 0; font: 500 15px var(--display, var(--sans)); }
+html.kerr .team-bar .quiet { margin: 0; white-space: nowrap; }
+html.kerr .ask-team { max-width: 760px; margin: 12px auto 18px; }
+html.kerr .floor-dept { background: var(--l1); background-image: none; box-shadow: none; }
+html.kerr .floor-dept::before { content: none; }
+html.kerr .floor-depts { border-top: 0; padding-top: 0; }
+html.kerr .floor-card {
+  grid-template-columns: auto minmax(0, 1fr);
+  background: var(--l1);
+  box-shadow: none;
+}
+html.kerr .floor-card:hover { transform: none; box-shadow: none; border-color: var(--hair-strong); }
+html.kerr .chain-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: 600 11px var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+html.kerr .chain-toggle .quiet { letter-spacing: 0; text-transform: none; font-weight: 450; }
+html.kerr .agent-stage.with-chat > .agent-work {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 44px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+html.kerr .agent-work-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+html.kerr .agent-work-body:not(:has(.agent-panel)),
+html.kerr .agent-work-body:has(.agent-chat.with-computer) { grid-template-columns: minmax(0, 1fr); }
+html.kerr .agent-work-body:has(.agent-chat.with-computer) > .agent-panel { display: none; }
+html.kerr .agent-workbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--hair);
+  background: var(--l0);
+}
+html.kerr .agent-workbar .lhs,
+html.kerr .agent-workbar .rhs { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html.kerr .workbar-name {
+  border: 0; background: transparent; color: var(--ink); padding: 0;
+  font: 560 14px var(--sans); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html.kerr .workbar-badge { color: var(--dim); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.kerr .workbar-rename { height: 28px; width: 180px; border: 1px solid var(--hair-strong); border-radius: 7px; background: var(--l1); color: var(--ink); padding: 0 8px; }
+html.kerr .agent-stage.with-chat .agent-panel { padding: 12px 14px 24px; }
+html.kerr .agent-banner {
+  display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start;
+  gap: 8px 10px; margin: 0 0 8px; padding: 2px 28px 8px 0; text-align: left;
+  background: transparent; background-image: none; border: 0; box-shadow: none; overflow: visible;
+}
+html.kerr .agent-banner .ident-copy { display: grid; min-width: 0; flex: 1; }
+html.kerr .agent-banner .ident-copy strong { font-size: 13.5px; }
+html.kerr .agent-banner .ident-copy small { color: var(--dim); font-size: 11.5px; }
+html.kerr .agent-banner .chain-path,
+html.kerr .agent-banner .pnote { flex-basis: 100%; margin: 0; }
+html.kerr .agents2 .agent-stats,
+html.kerr .agents2 .agent-stats > * {
+  background: transparent; background-image: none; border: 0; box-shadow: none; border-radius: 0;
+}
+html.kerr .agents2 .agent-stats {
+  display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 8px;
+  border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+}
+html.kerr .agents2 .as-tile { flex: 1; min-height: 0; padding: 7px 4px; }
+html.kerr .agents2 .as-last { flex: none; width: 100%; text-align: left; }
+html.kerr .agents2 .panel-tabs { flex-wrap: nowrap; height: 28px; overflow-x: auto; margin: 0 0 8px; }
+html.kerr .agents2 .panel-tabs > button { height: 28px; padding-block: 0; }
+html.kerr[data-theme] .agent-stage { --color-bubble-user: var(--l2) !important; }
+html.kerr[data-theme] .agent-stage .user-bubble-colored,
+html.kerr[data-theme] .agent-stage [style*="--color-bubble-user"][style*="background-color"] {
+  background: var(--l2) !important;
+  background-color: var(--l2) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--hair);
+}
+html.kerr[data-theme] .agent-stage [data-chat-bubble]:not(.user-bubble-colored) { box-shadow: none !important; }
+html.kerr .agent-stage .chat-column { max-width: 780px; width: 100%; margin-left: auto; margin-right: auto; }
+html.kerr .agent-stage .chat-rail { opacity: 0; transition: opacity 120ms linear; }
+html.kerr .agent-stage .chat-with-rail:hover .chat-rail,
+html.kerr .agent-stage .chat-with-rail:focus-within .chat-rail { opacity: 1; }
+html.kerr .sheet.templates,
+html.kerr .sheet.compare,
+html.kerr .sheet.new-agent { background: var(--l1); box-shadow: none; }
+html.light-theme .sheet.templates,
+html.light-theme .sheet.compare,
+html.light-theme .sheet.new-agent { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12); }
+
+/* ---------- 7. Chats Council: 44px unified header & matte editorial spread ---------- */
+html.kerr .chats {
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+html.kerr .chats-list {
+  background: var(--l1);
+  border-right: 1px solid var(--hair);
+  padding: 10px 8px 16px;
+  gap: 8px;
+}
+html.kerr .chats-new {
+  height: 32px;
+  border-radius: 8px;
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 520;
+  box-shadow: none;
+}
+html.kerr .chats-new:hover {
+  background: var(--hover);
+  border-color: var(--hair-strong);
+}
+html.kerr .chats-list li button {
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+}
+html.kerr .chats-list li button:hover {
+  background: var(--hover);
+}
+html.kerr .chats-list li button.on {
+  background: var(--l3);
+  color: var(--ink);
+}
+
+html.kerr .chats-head {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--l1);
+  border-bottom: 1px solid var(--hair);
+  justify-content: space-between;
+}
+html.kerr .chats-head h1 {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  max-width: 60%;
+}
+html.kerr .chats-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+html.kerr .chats-head .seats-summary {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+html.kerr .chats-head .seats-summary:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+html.kerr .chats-main .channel {
+  padding: 24px 28px;
+}
+html.kerr .chats-main .channel > * {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+html.kerr .chats-main .composer-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 24px 14px;
+}
+/* Preserve Kerr's signature colored left-edge seat hairline with crisp matte card body */
+html.kerr .chats .answer-card,
+html.kerr .chats .answer-card.seat-signed,
+html.kerr .chats .answer-card.pinned {
+  background: var(--l2);
+  background-image: none;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html.kerr .chats .answer-card.seat-signed {
+  border-left: 3px solid var(--seat-color, var(--ice));
+}
+html.kerr .chats .answer-card.pinned {
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+html.kerr .seats-pop,
+html.kerr .mode-pop {
+  background: var(--l2);
+  background-image: none;
+  border: 1px solid var(--hair-strong);
+  border-radius: 11px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+}
+html.light-theme .seats-pop,
+html.light-theme .mode-pop {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+html.kerr .mode-card {
+  background: var(--l1);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  box-shadow: none;
+}
+html.kerr .mode-card:hover {
+  background: var(--hover);
+}
+html.kerr .mode-card.on {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: var(--l3);
+}
+
+/* ---------- 8. Code Sidebar & Right Inspector Panels ---------- */
+html.kerr .projects {
+  background: var(--l1);
+  border-right: 1px solid var(--hair);
+  padding: 10px 8px 18px;
+}
+html.kerr .side-new {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 520;
+  box-shadow: none;
+}
+html.kerr .side-new:hover {
+  background: var(--hover);
+  border-color: var(--hair-strong);
+}
+html.kerr .projects-filter-box input {
+  height: 30px;
+  border-radius: 7px;
+  background: var(--l0);
+  border: 1px solid var(--hair);
+  font-size: 12.5px;
+}
+html.kerr .projects .job {
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+html.kerr .projects .job:hover {
+  background: var(--hover);
+}
+html.kerr .projects .job.on {
+  background: var(--l3);
+  border-color: var(--hair);
+}
+
+/* Inspector panels: recessed matte code/diff/usage surfaces */
+html.kerr .context .tabs {
+  gap: 2px;
+}
+html.kerr .context .tabs button {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--dim);
+  border: 0;
+  background: transparent;
+}
+html.kerr .context .tabs button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+html.kerr .context .tabs button.on {
+  color: var(--ink);
+  background: var(--l3);
+}
+html.kerr .usage-kpi,
+html.kerr .diff-file {
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+/* ---------- 9. Settings: Linear/Antigravity matte preference sheets ---------- */
+html.kerr .app-settings {
+  background: var(--l0);
+}
+html.kerr .app-settings .settings-nav {
+  background: var(--l1);
+  border-right: 1px solid var(--hair);
+  padding: 12px 8px;
+}
+html.kerr .app-settings .settings-nav button {
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+html.kerr .app-settings .settings-nav button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+html.kerr .app-settings .settings-nav button.on {
+  background: var(--l3);
+  color: var(--ink);
+}
+html.kerr .app-settings .settings-page {
+  /* Auto margins stop a grid item stretching; without a width a page of short rows shrinks to its content. */
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 32px 48px;
+}
+html.kerr .kerr-perf-card,
+html.kerr .direct-card,
+html.kerr .settings-tile {
+  background: var(--l1);
+  background-image: none;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html.kerr .settings-tile:hover,
+html.kerr .direct-card:hover {
+  background: var(--l2);
+  border-color: var(--hair-strong);
+}
+html.kerr .theme-pick {
+  background: var(--l1);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html.kerr .theme-pick.on {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.12);
+}
+html.kerr .theme-swatch i {
+  box-shadow: none;
+}
+
+/* ---------- 10. Brain Right Rail & Unified Overlays ---------- */
+html.kerr .side {
+  width: 288px;
+  background: var(--l1);
+  border-left: 1px solid var(--hair);
+  padding: 18px 14px;
+}
+html.kerr .side h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 12px 4px 8px;
+}
+html.kerr .side .session-card {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--hair);
+  padding: 10px;
+}
+html.kerr .side .session-card:hover {
+  background: var(--hover);
+}
+html.kerr .side .needs {
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  border-left: 2.5px solid var(--amber);
+  border-radius: 9px;
+  padding: 10px 12px;
+  box-shadow: none;
+}
+html.kerr .side .needs:hover {
+  background: var(--hover);
+}
+
+html.kerr .mission-tile {
+  background: var(--l2);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+}
+html.kerr .mission-tile:hover {
+  border-color: var(--hair-strong);
+}
+html.kerr .inbox-panel,
+html.kerr .work-panel {
+  border-radius: 12px;
+}
+
+/* ---------- 11. Unified Input, Select & Segmented Control Grammar ---------- */
+html.kerr .segmented {
+  background: var(--l0);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+html.kerr .segmented button {
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  color: var(--dim);
+}
+html.kerr .segmented button.on {
+  background: var(--l3);
+  color: var(--ink);
+}
+html.kerr .segmented.elastic-host button.on {
+  background: transparent;
+}
+html.kerr .segmented .elastic-pill {
+  background: var(--l3);
+  border-radius: 6px;
+  box-shadow: none;
+}
+html.kerr .sheet input:not([type="checkbox"]):not([type="radio"]),
+html.kerr .sheet textarea,
+html.kerr .sheet select {
+  background: var(--l0);
+  border: 1px solid var(--hair-strong);
+  border-radius: 8px;
+  color: var(--ink);
+}
+html.kerr .sheet input:focus-visible,
+html.kerr .sheet textarea:focus-visible,
+html.kerr .sheet select:focus-visible {
+  outline: none;
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.12);
+}
+
+/* ---------- 12. Visual finish: readable type, usable targets ---------- */
+html.kerr kbd,
+html.kerr small,
+html.kerr .side-new kbd,
+html.kerr .projects .side-new kbd,
+html.kerr .top .search kbd,
+html.kerr .ag-popover kbd,
+html.kerr .node-label small,
+html.kerr .brain-eyebrow span,
+html.kerr .side h2 span,
+html.kerr .list-filters button,
+html.kerr .project-row .branch,
+html.kerr .projects .project-row .branch,
+html.kerr .context-meter .ctx-used,
+html.kerr .plan-ledger-card span,
+html.kerr .plan-ledger-card a,
+html.kerr .plan-gauge-pair p,
+html.kerr .brain-dock-right .segmented button,
+html.kerr .ghost.small,
+html.kerr .hint-btn,
+html.kerr .session-card em,
+html.kerr .chief-meta small,
+html.kerr .dept-count,
+html.kerr .job small,
+html.kerr .fd-name,
+html.kerr .fd-count,
+html.kerr .crest-face,
+html.kerr .chat-badge.you,
+html.kerr .mode-chip,
+html.kerr .mem-recall-pill,
+html.kerr .verdict-seal,
+html.kerr .mode-caret,
+html.kerr .inbox-btn b,
+html.kerr .projects-status-tabs button,
+html.kerr .projects-head .link,
+html.kerr .branch,
+html.kerr .new-job,
+html.kerr .context-meter b,
+html.kerr .ctx-used,
+html.kerr .switcher-caret,
+html.kerr .msg-tools .link,
+html.kerr .tool summary span {
+  font-size: 12px;
+}
+
+html.kerr button:not(.map-tick):not(.job-act):not(.queued-del):not(.link):not(.msg-copy):not(.member-x):not(.chat-pin):not(.toast-x):not(.chip-x),
+html.kerr [role="tab"],
+html.kerr [role="radio"],
+html.kerr input:not([type="checkbox"]):not([type="radio"]),
+html.kerr select {
+  min-height: 28px;
+}
+html.kerr button:not(.map-tick):not(.job-act):not(.queued-del):not(.link):not(.msg-copy):not(.member-x):not(.chat-pin):not(.toast-x):not(.chip-x) {
+  min-width: 28px;
+}
+html.kerr .chip > button,
+html.kerr .ask-chip > button {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Timeline ticks stay visually small; their hit area does not. */
+html.kerr .map-tick {
+  position: relative;
+}
+html.kerr .map-tick::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+html.kerr .panel-tabs {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+html.kerr .panel-tabs button {
+  flex: 0 0 auto;
+}
+
+html.kerr .answer-card,
+html.kerr .mission-tile,
+html.kerr .briefing-card,
+html.kerr .review-card,
+html.kerr .session-card,
+html.kerr .setup-card {
+  background-image: none;
+  box-shadow: none;
+}
+
+html.kerr .settings-recovery {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+/* Offscreen agent cards keep their place without painting until needed. */
+html.kerr .floor-card,
+html.kerr .agent-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+/* ---------- 13. Accessibility pass ---------- */
+html.kerr :is(button, a, input, select, textarea, [role="button"], [role="tab"], [role="radio"], [tabindex]):focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+
+html.kerr .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html.kerr input[type="checkbox"],
+html.kerr input[type="radio"] {
+  inline-size: 20px;
+  block-size: 20px;
+}
+html.kerr .check,
+html.kerr .rule-check {
+  min-height: 32px;
+}
+
+@media (pointer: coarse) {
+  html.kerr button,
+  html.kerr [role="tab"],
+  html.kerr [role="radio"],
+  html.kerr input:not([type="checkbox"]):not([type="radio"]),
+  html.kerr select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  html.kerr input[type="checkbox"],
+  html.kerr input[type="radio"] {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+  html.kerr .map-tick::after {
+    inset: -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.kerr *,
+  html.kerr *::before,
+  html.kerr *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.kerr .settings-search {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: var(--l0);
+  color: var(--ink);
+}
+
+/* ---------- Proof of work ---------- */
+html.kerr .work-receipt {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: var(--l1);
+}
+html.kerr .work-receipt header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+html.kerr .work-receipt-actions {
+  display: flex;
+  gap: 8px;
+}
+html.kerr .work-receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+html.kerr .work-receipt-grid div {
+  min-width: 0;
+}
+html.kerr .work-receipt-grid dt {
+  color: var(--dim);
+  font-size: 12px;
+}
+html.kerr .work-receipt-grid dd {
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+html.kerr .work-receipt-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--dim);
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  html.kerr .work-receipt-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* ---------- Background inbox, team memory, handoff and migration ---------- */
+html.kerr .queue-inbox,
+html.kerr .queue-section,
+html.kerr .memory-group {
+  display: grid;
+  gap: 8px;
+}
+html.kerr .queue-inbox {
+  gap: 14px;
+}
+html.kerr .queue-inbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html.kerr .queue-summary {
+  margin: 0;
+  color: var(--dim);
+  font-size: 12px;
+}
+html.kerr .queue-section h3 {
+  margin: 0;
+}
+html.kerr .queue-empty {
+  margin: 0;
+  font-size: 12px;
+}
+html.kerr .queue-list li > .link,
+html.kerr .queue-list li > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+html.kerr .team-memory {
+  gap: 10px;
+}
+html.kerr .team-memory-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+html.kerr .team-memory-form input {
+  min-width: 0;
+}
+html.kerr .memory-group h5 {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+html.kerr .team-memory-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html.kerr .team-memory-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .team-memory-list li:last-child {
+  border-bottom: 0;
+}
+html.kerr .team-memory-copy {
+  min-width: 0;
+}
+html.kerr .team-memory-copy strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+html.kerr .team-memory-copy p {
+  margin: 3px 0 0;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+html.kerr .team-memory-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+html.kerr .memory-state {
+  flex: none;
+  color: var(--dim);
+  font-size: 12px;
+}
+html.kerr .memory-state.saved {
+  color: var(--ok);
+}
+html.kerr .switcher-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html.kerr .switcher-checklist li {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--dim);
+  font-size: 12px;
+}
+html.kerr .migration-card {
+  display: grid;
+  gap: 10px;
+}
+html.kerr .migration-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html.kerr .migration-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hair);
+}
+html.kerr .migration-list li:last-child {
+  border-bottom: 0;
+}
+html.kerr .migration-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+html.kerr .migration-list input {
+  flex: none;
+  margin-top: 2px;
+}
+html.kerr .migration-list span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+html.kerr .migration-list strong,
+html.kerr .migration-list small {
+  overflow-wrap: anywhere;
+}
+html.kerr .migration-list small {
+  font-size: 12px;
+}
+html.kerr .migration-list li.config {
+  opacity: 0.65;
+}
+html.kerr .migration-card > .primary {
+  justify-self: start;
+}
+@media (max-width: 560px) {
+  html.kerr .team-memory-form {
+    grid-template-columns: 1fr;
+  }
+  html.kerr .team-memory-list li {
+    flex-direction: column;
+  }
+}
+/* ---------- Adoption: voice, goals, learning, workers, office, councils ---------- */
+html.kerr .voice-launcher {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: var(--l2);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+html.kerr .voice-dock-root {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 45;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 36px));
+  max-height: min(620px, calc(100vh - 100px));
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 14px;
+  background: var(--l1);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+}
+html.kerr .voice-dock-header,
+html.kerr .voice-dock-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html.kerr .voice-dock-title {
+  font-size: 14px;
+}
+html.kerr .voice-dock-close,
+html.kerr .voice-dock-controls button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 9px;
+  background: var(--l2);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+html.kerr .voice-dock-controls .voice-dock-send-button {
+  background: var(--ice-deep);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+html.kerr .voice-dock-context,
+html.kerr .voice-dock-task,
+html.kerr .voice-dock-status,
+html.kerr .voice-dock-response,
+html.kerr .voice-dock-error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+html.kerr .voice-dock-context,
+html.kerr .voice-dock-task,
+html.kerr .voice-dock-status {
+  color: var(--dim);
+}
+html.kerr .voice-dock-error {
+  color: var(--red);
+}
+html.kerr .voice-dock-transcript {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: var(--l0);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+html.kerr .voice-dock-response {
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+html.kerr .goal-contracts,
+html.kerr .learning-review,
+html.kerr .goal-contract-list,
+html.kerr .skill-suggestion-list {
+  display: grid;
+  gap: 10px;
+}
+html.kerr .goal-contract-list,
+html.kerr .skill-suggestion-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html.kerr .goal-contract-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: var(--l1);
+}
+html.kerr .goal-contract-card header,
+html.kerr .goal-contract-card .row-fields,
+html.kerr .skill-suggestion-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+html.kerr .goal-contract-card h3 {
+  margin: 0;
+  font-size: 14px;
+}
+html.kerr .goal-contract-card p {
+  margin: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+html.kerr .goal-check-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html.kerr .goal-check-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+html.kerr .goal-check-list li span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.kerr .skill-suggestion-list li {
+  padding: 10px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: var(--l1);
+}
+html.kerr .skill-suggestion-list li > div {
+  min-width: 0;
+}
+html.kerr .skill-suggestion-list strong,
+html.kerr .skill-suggestion-list p {
+  overflow-wrap: anywhere;
+}
+html.kerr .skill-suggestion-list p {
+  margin: 3px 0 0;
+  font-size: 12px;
+}
+html.kerr .skill-draft {
+  max-height: 48vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+html.kerr .worker-xray {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  gap: 12px;
+}
+html.kerr .worker-tree,
+html.kerr .worker-tree ul,
+html.kerr .worker-files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html.kerr .worker-tree ul {
+  padding-left: 18px;
+}
+html.kerr .worker-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 0;
+}
+html.kerr .worker-toggle,
+html.kerr .worker-toggle-spacer {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+html.kerr .worker-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+}
+html.kerr .worker-node {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  background: var(--l1);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+html.kerr .worker-node-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.kerr .worker-node-meta {
+  color: var(--dim);
+  font-size: 12px;
+  white-space: nowrap;
+}
+html.kerr .worker-detail {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: var(--l1);
+}
+html.kerr .worker-detail h3,
+html.kerr .worker-detail p {
+  margin: 0;
+}
+html.kerr .worker-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+html.kerr .worker-facts dt {
+  color: var(--dim);
+}
+html.kerr .worker-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+html.kerr .worker-files {
+  display: grid;
+  gap: 4px;
+  color: var(--dim);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+html.kerr .worker-actions {
+  display: flex;
+  gap: 8px;
+}
+html.kerr .agent-office {
+  display: grid;
+  gap: 16px;
+}
+html.kerr .office-room h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+html.kerr .office-desks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+html.kerr .office-desk {
+  display: grid;
+  gap: 4px;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: var(--l1);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+html.kerr .office-desk:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+html.kerr .office-desk.running {
+  border-color: var(--ice);
+}
+html.kerr .office-desk.needs-you {
+  border-color: var(--amber);
+}
+html.kerr .office-desk.failed {
+  border-color: var(--red);
+}
+html.kerr .office-desk-agent {
+  font-weight: 600;
+  font-size: 13px;
+}
+html.kerr .office-desk-status,
+html.kerr .office-desk-title {
+  color: var(--dim);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.kerr .council-section {
+  display: grid;
+  gap: 6px;
+  padding: 4px;
+}
+html.kerr .council-picker {
+  display: grid;
+  gap: 6px;
+}
+html.kerr .council-option {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--l1);
+  color: var(--ink);
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+html.kerr .council-option.picked {
+  border-color: var(--ice);
+  background: var(--tint-2);
+}
+html.kerr .council-cost {
+  color: var(--dim);
+  font-size: 12px;
+}
+html.kerr .signal-radar-panel {
+  display: grid;
+  gap: 10px;
+}
+html.kerr .learning-review-section {
+  display: grid;
+  gap: 12px;
+}
+html.kerr .mc-filters {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  html.kerr .worker-xray {
+    grid-template-columns: 1fr;
+  }
+  html.kerr .voice-dock-root {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+}

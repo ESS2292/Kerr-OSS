@@ -1,0 +1,11 @@
+.experiment-body textarea { width: 100%; resize: vertical; }
+.experiment-source { padding: 8px; background: var(--l2); border-radius: 6px; }
+.experiment-source blockquote { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; }
+.experiment-history, .experiment-ledger-list { list-style: none; margin: 0; padding: 0; }
+.experiment-history li, .experiment-ledger-list li { display: grid; gap: 3px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
+.experiment-history dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.experiment-ledger { display: grid; gap: 8px; overflow: auto; padding: 12px 16px; border-bottom: 1px solid var(--hair); max-height: 40vh; }
+.experiment-ledger-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.experiment-ledger :is(h2, h3, p) { margin: 0; }
+.experiment-ledger .link { justify-self: start; text-align: left; overflow-wrap: anywhere; }
+.experiment-source, .experiment-ledger, .experiment-history { min-width: 0; }

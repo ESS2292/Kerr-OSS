@@ -1,0 +1,50 @@
+name: Kerr OSS release validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kerr-oss-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reject restricted and private runtime paths
+        shell: bash
+        run: |
+          git ls-files | awk '
+            /^enterprise\// || /^\.kerr\// || /^\.skillfoundry\// || /(^|\/)credentials\.bin$/ || /(^|\/)mcp-oauth\.json$/ {print "Prohibited path: " $0; bad=1}
+            END {exit bad}'
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build
+      - name: Unit and integration tests
+        run: pnpm exec vitest run
+      - name: Offline behavior evaluations
+        run: pnpm eval
+      - name: Electron unit tests
+        run: pnpm test:electron
+      - name: Packaged server smoke test
+        run: pnpm test:packaged-server
