@@ -3,7 +3,7 @@ import { Hint } from "./UxPanels";
 import { HealthDots } from "./FeatureViews";
 import { SessionHealth } from "./boot-widgets";
 import { openSession, type Profile, type Session } from "./client";
-import { addProject, hideProject, loadProjects, type Project } from "./org-client";
+import { addProject, createScratchProject, hideProject, loadProjects, type Project } from "./org-client";
 import { PR_LABEL, type PrSummary } from "./GitBar";
 import { isSideTitle } from "./side-chat";
 import { hasSavedDraft, SAVED_DRAFT_EVENT } from "./drafts";
@@ -199,6 +199,19 @@ export function CodeTab({ sessions: allSessions, profiles, active, activeJob, vi
           <button className="link" onClick={() => setAdding((a) => !a)}>{adding ? "Cancel" : "Add"}</button>
         </div>
         <button type="button" className="ghost small portfolio-launch" onClick={() => setPortfolioOpen(true)}>Project portfolio</button>
+        <button
+          type="button"
+          className="ghost small portfolio-launch"
+          title="Start a session in an isolated temporary scratch workspace without picking a Git repo"
+          onClick={() => {
+            void createScratchProject().then((created) => {
+              void reload();
+              onNew(created.path);
+            }, (failure: unknown) => setError(failure instanceof Error ? failure.message : String(failure)));
+          }}
+        >
+          No project (scratch)
+        </button>
         {adding && (
           <form className="add-project" onSubmit={async (e) => {
             e.preventDefault();

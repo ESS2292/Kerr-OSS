@@ -3,6 +3,7 @@
 import { isAbsolute } from "node:path";
 import { githubToken } from "../github/token.ts";
 import { commitAll, diffStat, gitStatus, mergeIntoMain, openPr, prFor, pushBranch, type GithubDeps, type GitStatus, type PrSummary } from "../kerr/git-actions.ts";
+import { createCheckpoint, listCheckpoints, restoreCheckpoint } from "../kerr/git-checkpoints.ts";
 import { PASS, type RouteHandler } from "./pass.ts";
 
 const PR_TTL_MS = 60_000;
@@ -58,12 +59,39 @@ export function createKerrGitRoutes(deps: GithubDeps, now: () => number = Date.n
       const entries = await Promise.all(cwds.map(async (c) => [c, await diffStat(c)] as const));
       return json(res, 200, { stats: Object.fromEntries(entries.filter(([, s]) => s)) });
     }
+    if (method === "GET" && path === "/api/kerr/git/checkpoints") {
+      const cwd = url.searchParams.get("cwd") ?? "";
+      if (!isAbsolute(cwd)) return json(res, 400, { error: "cwd must be a full folder path" });
+      const sessionId = url.searchParams.get("sessionId") ?? undefined;
+      return json(res, 200, { checkpoints: await listCheckpoints(cwd, sessionId || undefined) });
+    }
     if (method !== "POST") return PASS;
-    const body = (await readBody(req)) as { cwd?: unknown; message?: unknown; allowDefault?: unknown; title?: unknown; body?: unknown } | null;
+    const body = (await readBody(req)) as {
+      cwd?: unknown;
+      message?: unknown;
+      allowDefault?: unknown;
+      title?: unknown;
+      body?: unknown;
+      sessionId?: unknown;
+      turnId?: unknown;
+      ref?: unknown;
+      saveSafetySnapshot?: unknown;
+    } | null;
     const cwd = typeof body?.cwd === "string" ? body.cwd : "";
     if (!isAbsolute(cwd)) return json(res, 400, { error: "cwd must be a full folder path" });
     const answer = (out: { ok: boolean }) => json(res, out.ok ? 200 : 409, out);
 
+    if (path === "/api/kerr/git/checkpoints") {
+      const sessionId = typeof body?.sessionId === "string" && body.sessionId.trim() ? body.sessionId : "manual";
+      const turnId = typeof body?.turnId === "string" && body.turnId.trim() ? body.turnId : `t-${Date.now()}`;
+      const message = typeof body?.message === "string" && body.message.trim() ? body.message : "Kerr checkpoint";
+      return answer(await createCheckpoint(cwd, sessionId, turnId, message));
+    }
+    if (path === "/api/kerr/git/checkpoints/restore") {
+      const ref = typeof body?.ref === "string" ? body.ref : "";
+      if (!ref) return json(res, 400, { error: "ref is required" });
+      return answer(await restoreCheckpoint(cwd, ref, { saveSafetySnapshot: body?.saveSafetySnapshot !== false }));
+    }
     if (path === "/api/kerr/git/commit") return answer(await commitAll(cwd, typeof body?.message === "string" ? body.message : ""));
     if (path === "/api/kerr/git/merge") return answer(await mergeIntoMain(cwd));
     if (path === "/api/kerr/git/push") return answer(await pushBranch(cwd, { allowDefault: body?.allowDefault === true }));

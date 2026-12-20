@@ -3,7 +3,9 @@ import { Select } from "@/components/Select";
 import { clearPendingDraft, EDIT_DRAFT_EVENT, loadSavedDraft, peekPendingDraft, saveSavedDraft } from "./drafts";
 import { ErrorWithFix } from "./UxPanels";
 import { CHOOSE_PROJECT_EVENT, NON_GIT_MESSAGE } from "./changes-copy";
-import { loadProjects } from "./org-client";
+import { createGitCheckpoint, listGitCheckpoints, loadProjectConfig, loadProjects, restoreGitCheckpoint, type GitCheckpoint, type KerrProjectScript } from "./org-client";
+import { addLocalNote, loadLocalNotes, loadStash, popStash, pushStash, removeLocalNote, removeStash, type LocalThreadNote, type StashedPrompt } from "./prompt-stash";
+import { isModelPinned, loadPinnedModels, pinnedModelAtSlot, togglePinModel, type PinnedModel } from "./pinned-models";
 import { expandCommand } from "./ops";
 import { budgetBlock, opsState, takeHandoff, userSent } from "./ops-driver";
 import { compact, interrupt, loadModels, projectFiles, reportThreadPresence, rowsOf, runInFolder, send, setSessionApproval, switchModel, type Profile, type Session } from "./client";
@@ -115,6 +117,13 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
   const [shellOpen, setShellOpen] = useState<number | null>(null);
   const [shellBusy, setShellBusy] = useState(false);
   const [catalog, setCatalog] = useState<CatalogModel[]>([]);
+  const [stash, setStash] = useState<StashedPrompt[]>(() => loadStash(session.threadId));
+  const [localNotes, setLocalNotes] = useState<LocalThreadNote[]>(() => loadLocalNotes(session.threadId));
+  const [noteOnlyMode, setNoteOnlyMode] = useState(false);
+  const [pinnedModels, setPinnedModels] = useState<PinnedModel[]>(() => loadPinnedModels());
+  const [projectScripts, setProjectScripts] = useState<KerrProjectScript[]>([]);
+  const [checkpoints, setCheckpoints] = useState<GitCheckpoint[]>([]);
+  const [checkpointBusy, setCheckpointBusy] = useState(false);
   const running = session.state === "running";
 
   const prevThreadRef = useRef(session.threadId);
@@ -133,6 +142,9 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
     setShell([]);
     setOptimizer(null);
     setOptimizing(false);
+    setStash(loadStash(session.threadId));
+    setLocalNotes(loadLocalNotes(session.threadId));
+    setNoteOnlyMode(false);
     let alive = true;
     fetch(`/api/kerr/tools/overrides?threadId=${encodeURIComponent(session.threadId)}`)
       .then((r) => (r.ok ? r.json() : null))
@@ -229,6 +241,60 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
     }
   };
   useEffect(() => { if (session.cwd) projectFiles(session.cwd).then(setFiles, () => setFiles([])); else setFiles([]); }, [session.cwd]);
+  useEffect(() => {
+    let alive = true;
+    if (!session.cwd) { setProjectScripts([]); setCheckpoints([]); return () => { alive = false; }; }
+    loadProjectConfig(session.cwd).then((res) => { if (alive) setProjectScripts(res.found && res.config ? res.config.scripts : []); }, () => { if (alive) setProjectScripts([]); });
+    listGitCheckpoints(session.cwd, session.threadId).then((list) => { if (alive) setCheckpoints(list); }, () => { if (alive) setCheckpoints([]); });
+    return () => { alive = false; };
+  }, [session.cwd, session.threadId]);
+
+  const takeCheckpoint = async () => {
+    if (!session.cwd || checkpointBusy) return;
+    setCheckpointBusy(true);
+    setNote(null);
+    try {
+      const res = await createGitCheckpoint(session.cwd, session.threadId, `Manual checkpoint (${session.title})`);
+      setCheckpoints((prev) => [res.checkpoint, ...prev]);
+      setNote(`Checkpoint saved (${res.checkpoint.commit.slice(0, 7)})`);
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : String(e));
+    } finally {
+      setCheckpointBusy(false);
+    }
+  };
+
+  const restoreLatestCheckpoint = async () => {
+    if (!session.cwd || checkpointBusy || checkpoints.length === 0) return;
+    const latest = checkpoints[0]!;
+    setCheckpointBusy(true);
+    setNote(null);
+    try {
+      const res = await restoreGitCheckpoint(session.cwd, latest.ref);
+      const refreshed = await listGitCheckpoints(session.cwd, session.threadId).catch(() => checkpoints);
+      setCheckpoints(refreshed);
+      setNote(res.safetyRef ? "Restored checkpoint (pre-restore safety snapshot saved)" : "Restored checkpoint");
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : String(e));
+    } finally {
+      setCheckpointBusy(false);
+    }
+  };
+
+  const switchToPinnedSlot = async (slot: number) => {
+    const target = pinnedModelAtSlot(slot, pinnedModels);
+    if (!target || !profile) return;
+    try {
+      await switchModel(profile.id, session.threadId, {
+        instanceId: target.instanceId,
+        model: target.model,
+        ...(target.effort ? { effort: target.effort } : {}),
+      });
+      setNote(`Switched to favorite #${slot}: ${target.label}`);
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : String(e));
+    }
+  };
 
   // Attachments and `!command` results go out with the message they are sent with.
   const deliver = async (text: string, extras: { files: Attachment[]; shell: ShellResult[] } = { files: [], shell: [] }) => {
@@ -280,6 +346,13 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
 
   const submit = async () => {
     const text = draft.trim();
+    if (noteOnlyMode) {
+      if (!text) return;
+      setLocalNotes(addLocalNote(session.threadId, text));
+      setDraft("");
+      setNote("Saved local note (0 tokens — not sent to AI)");
+      return;
+    }
     if ((!text && !attachments.length && !shell.length) || !profile || uploading || changingPermission.current) return;
     setNote(null);
     const bang = parseBang(text);
@@ -339,12 +412,73 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
   const contextPct = session.contextTokens && session.contextWindow ? Math.min(100, Math.round((session.contextTokens / session.contextWindow) * 100)) : null;
 
   const modelLabel = prettyModel(session.model?.model ?? profile?.model ?? "");
+  const activePinned = session.model ? isModelPinned(session.model, pinnedModels) : false;
   return (
     <form className="composer" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
       <div className="code-scope quiet" aria-label="Session scope">
         <span title={session.cwd ?? undefined}>{session.cwd ? folderName(session.cwd) : "Agent workspace"}{projectBranch ? ` · ${projectBranch}` : ""}</span>
+        {session.cwd && projectScripts.length > 0 && (
+          <span className="composer-script-chips" aria-label="kerr.json project actions">
+            {projectScripts.slice(0, 4).map((sc) => (
+              <button
+                key={sc.id}
+                type="button"
+                className="ghost small"
+                disabled={shellBusy}
+                title={`Run kerr.json action: ${sc.command}`}
+                onClick={() => void runBang(sc.command)}
+              >
+                {sc.name}
+              </button>
+            ))}
+          </span>
+        )}
+        {session.cwd && git === true && (
+          <span className="composer-ckpt-actions">
+            <button type="button" className="ghost small" disabled={checkpointBusy} title="Snapshot workspace into a hidden Git ref without modifying HEAD" onClick={() => void takeCheckpoint()}>
+              {checkpointBusy ? "Saving…" : "Checkpoint"}
+            </button>
+            {checkpoints.length > 0 && (
+              <button type="button" className="ghost small" disabled={checkpointBusy} title={`Restore latest hidden checkpoint (${checkpoints[0]!.commit.slice(0, 7)})`} onClick={() => void restoreLatestCheckpoint()}>
+                Restore ({checkpoints.length})
+              </button>
+            )}
+          </span>
+        )}
         <span>{PAYER_LABEL[session.model ? catalogPayer(catalog, session.model) : "unknown"]}</span>
       </div>
+      {localNotes.length > 0 && (
+        <div className="queued-box" aria-label="Local zero-token notes">
+          <div className="queued-head">
+            <span>Notes (0 tokens · not sent) · {localNotes.length}</span>
+          </div>
+          {localNotes.map((item) => (
+            <div key={item.id} className="queued-pill">
+              <span className="queued-text">{item.text.length > 120 ? `${item.text.slice(0, 120)}…` : item.text}</span>
+              <button type="button" className="ghost small queued-edit" onClick={() => { setDraft((d) => (d.trim() ? `${d}\n${item.text}` : item.text)); input.current?.focus(); }}>Insert</button>
+              <button type="button" className="queued-del" aria-label="Remove local note" onClick={() => setLocalNotes(removeLocalNote(session.threadId, item.id))}>×</button>
+            </div>
+          ))}
+        </div>
+      )}
+      {stash.length > 0 && (
+        <div className="queued-box" aria-label="Stashed prompt drafts">
+          <div className="queued-head">
+            <span>Prompt stash · {stash.length}</span>
+          </div>
+          {stash.map((item) => (
+            <div key={item.id} className="queued-pill">
+              <span className="queued-text">{item.text.length > 100 ? `${item.text.slice(0, 100)}…` : item.text}</span>
+              <button type="button" className="ghost small queued-edit" onClick={() => {
+                const { popped, remaining } = popStash(session.threadId, item.id);
+                setStash(remaining);
+                if (popped) { setDraft(popped.text); input.current?.focus(); }
+              }}>Use</button>
+              <button type="button" className="queued-del" aria-label="Remove stashed draft" onClick={() => setStash(removeStash(session.threadId, item.id))}>×</button>
+            </div>
+          ))}
+        </div>
+      )}
       {empty && !running && session.cwd && git === false && (
         <div className="no-git-note" role="note">
           <span>{NON_GIT_MESSAGE}</span>
@@ -489,6 +623,14 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
         onSelect={(event) => setCaret(event.currentTarget.selectionStart)}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+          if (event.altKey && !event.ctrlKey && !event.metaKey && /^[1-5]$/.test(event.key)) {
+            const slot = Number(event.key);
+            if (pinnedModelAtSlot(slot, pinnedModels)) {
+              event.preventDefault();
+              void switchToPinnedSlot(slot);
+              return;
+            }
+          }
           const visibleMenu = menuDismissed ? [] : menu;
           if (visibleMenu.length && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
             event.preventDefault();
@@ -514,7 +656,7 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
             else void submit();
           }
         }}
-        placeholder={running ? "Working. Type to queue the next message, Esc to stop" : "Ask, @ a file, / for commands, ! to run a command"}
+        placeholder={noteOnlyMode ? "Local note (0 tokens · Enter saves locally without calling AI)" : running ? "Working. Type to queue the next message, Esc to stop" : "Ask, @ a file, / for commands, ! to run a command"}
         rows={2}
       />
       <div className="composer-bar">
@@ -524,9 +666,53 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
         <button type="button" className="ghost small" disabled={!draft.trim() || optimizing || !profile} onClick={() => void optimize()} title="Rewrite this draft for clarity; nothing is sent">
           {optimizing ? "Optimizing…" : "Optimize"}
         </button>
+        <button
+          type="button"
+          className="ghost small"
+          disabled={!draft.trim()}
+          title="Stash this draft for later without sending or interrupting a running turn"
+          onClick={() => {
+            if (!draft.trim()) return;
+            setStash(pushStash(session.threadId, draft));
+            setDraft("");
+            setNote("Draft stashed");
+          }}
+        >
+          Stash
+        </button>
+        <button
+          type="button"
+          className={`ghost small${noteOnlyMode ? " on" : ""}`}
+          aria-pressed={noteOnlyMode}
+          title="Save a zero-token local note in this thread without invoking AI"
+          onClick={() => setNoteOnlyMode((v) => !v)}
+        >
+          {noteOnlyMode ? "Note · 0 tok" : "Note"}
+        </button>
         <button type="button" className="composer-model" aria-label={modelLabel ? `Switch model, ${modelLabel}` : "Pick a model"} title="Switch model (/model)" onClick={actions.openModel}>
           {modelLabel || "Pick a model"}
         </button>
+        {session.model && (
+          <button
+            type="button"
+            className="ghost small"
+            aria-pressed={activePinned}
+            title={activePinned ? "Unpin favorite model (Alt+1..5)" : "Pin model to Alt+1..5 favorites"}
+            onClick={() => {
+              if (!session.model) return;
+              const res = togglePinModel({
+                instanceId: session.model.instanceId,
+                model: session.model.model,
+                label: modelLabel || session.model.model,
+                ...(session.model.effort ? { effort: session.model.effort } : {}),
+              });
+              setPinnedModels(res.list);
+              setNote(res.pinned ? `Pinned ${modelLabel || session.model.model} (Alt+1..5)` : "Removed from pinned models");
+            }}
+          >
+            {activePinned ? "★" : "☆"}
+          </button>
+        )}
         {efforts.length > 0 && (
           <Select variant="ghost" className="effort-select" aria-label="Reasoning effort" value={session.model?.effort ?? ""} onChange={(e) => void setEffort(e.target.value)}>
             <option value="">Default effort</option>
@@ -551,6 +737,22 @@ export function Composer({ session, profile, actions, costHint, projectBranch, e
         </button>
       </div>
       </div>
+      {pinnedModels.length > 0 && (
+        <div className="composer-tools-bar" aria-label="Pinned favorite models">
+          <span className="quiet">Favorites:</span>
+          {pinnedModels.map((fav, idx) => (
+            <button
+              key={`${fav.instanceId}:${fav.model}`}
+              type="button"
+              className={`tool-chip${session.model?.instanceId === fav.instanceId && session.model?.model === fav.model ? " enabled" : ""}`}
+              title={`Switch to ${fav.label} (Alt+${idx + 1})`}
+              onClick={() => void switchToPinnedSlot(idx + 1)}
+            >
+              {idx + 1} · {fav.label}
+            </button>
+          ))}
+        </div>
+      )}
       {visibleToolChips.length > 0 && (
         <div className="composer-tools-bar" data-testid="composer-tools-bar" aria-label="Inferred tools for this turn">
           <span className="quiet">Tools:</span>

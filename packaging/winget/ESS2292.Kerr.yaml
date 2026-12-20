@@ -1,0 +1,18 @@
+PackageIdentifier: ESS2292.Kerr
+PackageVersion: 0.1.202-audit.1
+PackageLocale: en-US
+Publisher: Emilio Stephan Straubel
+PublisherUrl: https://github.com/ESS2292/Kerr-OSS
+PackageName: Kerr
+PackageUrl: https://github.com/ESS2292/Kerr-OSS
+License: Apache-2.0
+LicenseUrl: https://github.com/ESS2292/Kerr-OSS/blob/main/LICENSE
+ShortDescription: Local-first, multi-model AI desktop cockpit and coding-agent control plane.
+Installers:
+  - Architecture: x64
+    InstallerType: nullsoft
+    Scope: user
+    InstallerUrl: https://github.com/ESS2292/Kerr-OSS/releases/download/v0.1.202-audit.1-preview/Kerr-0.1.202-audit.1-setup.exe
+    InstallerSha256: D45DBFF208B35E1F687D04FB258408E2FB8D49A8DD25A7D94EE794803AE47E6E
+ManifestType: singleton
+ManifestVersion: 1.6.0

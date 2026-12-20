@@ -6,7 +6,7 @@ import { listSessionWorktrees } from "./worktrees.ts";
 import { DATA_DIR } from "../config.ts";
 
 /** `worktrees`: session copies Kerr made of this repo; sessions running in them belong to this project. */
-export type Project = { path: string; name: string; branch: string | null; dirty: boolean | null; git: boolean; worktrees?: { path: string; branch: string }[] };
+export type Project = { path: string; name: string; branch: string | null; dirty: boolean | null; git: boolean; scratch?: boolean; worktrees?: { path: string; branch: string }[] };
 type Saved = { saved: string[]; hidden: string[] };
 
 const file = (dataDir: string) => join(dataDir, "kerr", "projects.json");
@@ -76,12 +76,26 @@ const stateCache = new Map<string, { at: number; value: Project }>();
 /** For tests: pretend the git program is (not) installed. */
 export function setGitMissingForTests(missing: boolean): void { gitMissing = missing; pendingState.clear(); stateCache.clear(); }
 
+export function scratchWorkspaceRoot(dataDir: string = DATA_DIR): string {
+  return join(dataDir, "kerr", "scratch");
+}
+
+export function isScratchWorkspace(path: string, dataDir: string = DATA_DIR): boolean {
+  const own = normalize(path).toLowerCase();
+  const root = normalize(scratchWorkspaceRoot(dataDir)).toLowerCase();
+  return own.startsWith(root + "\\") || own.startsWith(root + "/");
+}
+
 /** An agent's private folder lives under Kerr's data folder and is named by an id nobody should have to read. */
 export function projectDisplayName(path: string, dataDir: string = DATA_DIR): string {
   const own = normalize(path).toLowerCase();
   for (const kind of ["workspaces", "task-workspaces"]) {
     const root = normalize(join(dataDir, kind)).toLowerCase();
     if (own.startsWith(root + "\\") || own.startsWith(root + "/")) return "Agent's own folder";
+  }
+  if (isScratchWorkspace(path, dataDir)) {
+    const base = basename(key(path));
+    return base ? `Scratch · ${base}` : "Scratch";
   }
   return basename(key(path)) || path;
 }
@@ -140,8 +154,13 @@ export async function listProjects(dataDir: string, taskCwds: string[]): Promise
   }
   const projects = await Promise.all([...seen.values()].map(async (path) => {
     const state = await projectState(path);
+    const scratch = isScratchWorkspace(path, dataDir);
     const copies = Object.entries(worktrees).filter(([, e]) => key(e.repo) === key(path) && isDir(e.repo)).map(([wt, e]) => ({ path: wt, branch: e.branch })).filter((w) => isDir(w.path));
-    return copies.length ? { ...state, worktrees: copies } : state;
+    return {
+      ...state,
+      ...(scratch ? { name: projectDisplayName(path, dataDir), scratch: true } : {}),
+      ...(copies.length ? { worktrees: copies } : {}),
+    };
   }));
   return projects.sort((a, b) => a.name.localeCompare(b.name) || a.path.localeCompare(b.path));
 }
@@ -156,6 +175,23 @@ export function addProject(dataDir: string, path: string): { ok: true } | { ok: 
     hidden: current.hidden.filter((p) => key(p) !== k),
   });
   return { ok: true };
+}
+
+/** Creates an isolated zero-repo ("No project") scratch workspace inside Kerr's data directory and registers it. */
+export function createScratchWorkspace(dataDir: string, label?: string): { ok: true; path: string; name: string } {
+  const slug = (label ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 32);
+  const stamp = new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
+  const suffix = Math.random().toString(36).slice(2, 6);
+  const dirName = slug ? `${slug}-${stamp}-${suffix}` : `scratch-${stamp}-${suffix}`;
+  const dir = join(scratchWorkspaceRoot(dataDir), dirName);
+  mkdirSync(dir, { recursive: true });
+  addProject(dataDir, dir);
+  return { ok: true, path: dir, name: projectDisplayName(dir, dataDir) };
 }
 
 /** Hides a project from the sidebar. Nothing on disk is touched. */

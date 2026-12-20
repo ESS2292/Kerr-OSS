@@ -50,7 +50,38 @@ export const patchOrg = (patch: OrgPatch) => api<{ org: OrgState }>("/api/kerr/o
   return r.org;
 });
 
-export type Project = { path: string; name: string; branch: string | null; dirty: boolean | null; git: boolean; worktrees?: { path: string; branch: string }[] };
+export type Project = { path: string; name: string; branch: string | null; dirty: boolean | null; git: boolean; scratch?: boolean; worktrees?: { path: string; branch: string }[] };
+export type KerrProjectScript = {
+  id: string;
+  name: string;
+  command: string;
+  icon: "play" | "test" | "lint" | "configure" | "build" | "debug";
+  runOnWorktreeCreate: boolean;
+  async: boolean;
+  stopOnSettle: boolean;
+  runOnSettle: boolean;
+  previewUrl?: string;
+  autoOpenPreview: boolean;
+};
+export type KerrProjectConfig = {
+  iconPath?: string;
+  defaultWorktreeMode: "worktree" | "local";
+  worktreeSubmodules: "recursive" | "top-level" | "none";
+  ignoreRepositories: string[];
+  scripts: KerrProjectScript[];
+};
+export type KerrProjectConfigReply =
+  | { found: false; path: string; config: null }
+  | { found: true; path: string; config: KerrProjectConfig; error?: undefined }
+  | { found: true; path: string; config: null; error: string };
+export type GitCheckpoint = {
+  ref: string;
+  sessionId: string;
+  turnId: string;
+  commit: string;
+  createdAt: string;
+  message: string;
+};
 export function loadProjects(cwds: string[]): Promise<Project[]> {
   const query = [...new Set(cwds)].map((c) => `cwd=${encodeURIComponent(c)}`).join("&");
   return api<{ projects: Project[] }>(`/api/kerr/projects${query ? `?${query}` : ""}`).then((r) => r.projects);
@@ -67,6 +98,28 @@ export const seedCodeThreads = (seed: { threadId: string; cwd: string }[]) =>
   api<CodeThreadsReply>("/api/kerr/code-threads", { method: "POST", body: JSON.stringify({ seed }) }).then(announce);
 export const addProject = (path: string) => api("/api/kerr/projects", { method: "POST", body: JSON.stringify({ path }) });
 export const hideProject = (path: string) => api("/api/kerr/projects", { method: "DELETE", body: JSON.stringify({ path }) });
+export const createScratchProject = (label?: string) =>
+  api<{ ok: true; path: string; name: string }>("/api/kerr/projects/scratch", {
+    method: "POST",
+    body: JSON.stringify(label ? { label } : {}),
+  });
+export const loadProjectConfig = (cwd: string) =>
+  api<KerrProjectConfigReply>(`/api/kerr/projects/config?cwd=${encodeURIComponent(cwd)}`);
+export const listGitCheckpoints = (cwd: string, sessionId?: string) => {
+  const qs = new URLSearchParams({ cwd });
+  if (sessionId) qs.set("sessionId", sessionId);
+  return api<{ checkpoints: GitCheckpoint[] }>(`/api/kerr/git/checkpoints?${qs.toString()}`).then((r) => r.checkpoints);
+};
+export const createGitCheckpoint = (cwd: string, sessionId: string, message?: string) =>
+  api<{ ok: true; checkpoint: GitCheckpoint }>("/api/kerr/git/checkpoints", {
+    method: "POST",
+    body: JSON.stringify({ cwd, sessionId, ...(message ? { message } : {}) }),
+  });
+export const restoreGitCheckpoint = (cwd: string, ref: string) =>
+  api<{ ok: true; restoredRef: string; safetyRef?: string }>("/api/kerr/git/checkpoints/restore", {
+    method: "POST",
+    body: JSON.stringify({ cwd, ref }),
+  });
 
 export type ImportReport = { ran: boolean; at: string; copied: string[]; settings: string[]; skipped: { what: string; why: string }[] };
 export const lastImport = () => api<{ report: ImportReport | null }>("/api/kerr/import-engines").then((r) => r.report);
