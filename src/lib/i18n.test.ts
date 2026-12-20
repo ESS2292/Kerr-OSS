@@ -241,6 +241,7 @@ describe("loading a language", () => {
     let offline = true;
     vi.doMock("@/locales", async (original) => {
       const real = await original<typeof import("@/locales")>();
+      await real.loadLocalePack("en");
       return { ...real, loadLocalePack: (tag: string) => offline ? Promise.reject(new Error("offline")) : real.loadLocalePack(tag) };
     });
     const page = await import("./i18n");

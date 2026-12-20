@@ -1,6 +1,6 @@
 import { productName } from "@/lib/brand";
 import { agentWording, agentWordingOn, KERR_TEXT } from "@/lib/agent-words";
-import { en, loadLocalePack, localeChoices, localePacks, locales, type LocaleKey, type LocalePack } from "@/locales";
+import { en, isEnglishLoaded, loadLocalePack, localeChoices, localePacks, locales, type LocaleKey, type LocalePack } from "@/locales";
 
 export function resolveLocale(tag: string | undefined, available: ReadonlySet<string>): string {
   if (!tag) return "en";
@@ -31,12 +31,14 @@ export function setLocale(tag: string | undefined): string {
  * language it shows. Resolves to the locale shown. */
 export async function loadLocale(tag: string | undefined): Promise<string> {
   const asked = ++switches;
+  const hadEn = isEnglishLoaded();
   await loadLocalePack(resolveLocale(tag, knownLocales())).catch(() => undefined);
-  return asked === switches ? show(resolveLocale(tag, new Set(Object.keys(locales)))) : active;
+  const hydratedNow = !hadEn && isEnglishLoaded();
+  return asked === switches ? show(resolveLocale(tag, new Set(Object.keys(locales))), hydratedNow) : active;
 }
 
-function show(resolved: string): string {
-  const changed = resolved !== active || (locales[resolved] ?? en) !== activePack;
+function show(resolved: string, forceNotify = false): string {
+  const changed = forceNotify || resolved !== active || (locales[resolved] ?? en) !== activePack;
   activePack = locales[resolved] ?? en;
   active = resolved;
   if (changed) for (const listener of localeListeners) listener();

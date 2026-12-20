@@ -8,10 +8,13 @@ import { settingsRequest, type KerrSettingsPage } from "./app-settings-pages";
 let mausStylesPromise: Promise<void> | null = null;
 let mausStoreMounted = false;
 
-/** Loads MausBot's classic stylesheet lazily and keeps it BEFORE Kerr's own stylesheets so Kerr always wins the cascade. */
+/** Loads MausBot's classic stylesheet and active locale pack lazily, keeping styles BEFORE Kerr's own stylesheets. */
 export function ensureMausStyles(): Promise<void> {
   if (mausStylesPromise) return mausStylesPromise;
-  mausStylesPromise = import("@/styles.css").then(() => {
+  mausStylesPromise = Promise.all([
+    import("@/styles.css"),
+    import("@/lib/language-preference").then((m) => m.loadPageLanguage()).catch(() => undefined),
+  ]).then(() => {
     if (typeof document === "undefined") return;
     const head = document.head;
     const kerrLink = head.querySelector('link[rel="stylesheet"][href*="kerr"]');

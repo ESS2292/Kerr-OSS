@@ -90,6 +90,7 @@ jobs:
     env:
       CI: 'true'
       NODE_OPTIONS: --max-old-space-size=8192
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -117,10 +118,21 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist-release-upload
-          for f in release/*.exe release/*.dmg release/*.AppImage release/*.deb release/*-x64.zip release/*-arm64.zip; do
+          shopt -s nullglob
+          for f in release/*.exe release/*.dmg release/*.AppImage release/*.deb release/*.zip; do
+            case "$f" in
+              *.blockmap|*__uninstaller*) continue ;;
+            esac
             [ -f "$f" ] && cp "$f" dist-release-upload/
           done
-          (cd dist-release-upload && sha256sum * > "SHA256SUMS-${{ matrix.platform }}.txt")
+          (
+            cd dist-release-upload
+            if command -v sha256sum >/dev/null 2>&1; then
+              sha256sum * > "SHA256SUMS-${{ matrix.platform }}.txt"
+            else
+              shasum -a 256 * > "SHA256SUMS-${{ matrix.platform }}.txt"
+            fi
+          )
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: kerr-release-${{ matrix.platform }}

@@ -1,10 +1,13 @@
-import en from "./en.json";
+import type enCatalog from "./en.json";
 
-export { en };
-export type LocaleKey = keyof typeof en;
+export type LocaleKey = keyof typeof enCatalog;
 export type LocalePack = Partial<Record<LocaleKey, string>>;
 
+/** Mutable English catalog populated on demand by `loadLocalePack` (and synchronously in tests). */
+export const en: Record<LocaleKey, string> = {} as Record<LocaleKey, string>;
+
 const packLoaders = {
+  en: () => import("./en.json"),
   de: () => import("./de.json"),
   es: () => import("./es.json"),
   fr: () => import("./fr.json"),
@@ -25,7 +28,7 @@ const packLoaders = {
   fa: () => import("./fa.json"),
 } satisfies Record<string, () => Promise<{ default: LocalePack }>>;
 
-export type PackName = "en" | keyof typeof packLoaders;
+export type PackName = keyof typeof packLoaders;
 
 /** Every language tag the app answers to, and the pack it shows. */
 export const localePacks: Readonly<Record<string, PackName>> = {
@@ -57,10 +60,45 @@ export const localePacks: Readonly<Record<string, PackName>> = {
 /** The packs this page has loaded, under every tag that shows them: English, and each one loadLocalePack fetched. */
 export const locales: Record<string, LocalePack> = { en };
 
+let enLoaded = false;
+let enPending: Promise<LocalePack> | null = null;
+
+export function isEnglishLoaded(): boolean {
+  return enLoaded;
+}
+
+export function hydrateEnglishPack(pack: LocalePack): void {
+  Object.assign(en, pack);
+  locales.en = en;
+  enLoaded = true;
+}
+
+function ensureEnglishPack(): Promise<LocalePack> {
+  if (enLoaded) return Promise.resolve(en);
+  enPending ??= packLoaders.en().then((mod) => {
+    hydrateEnglishPack(mod.default);
+    return en;
+  }).catch((err) => {
+    enPending = null;
+    throw err;
+  });
+  return enPending;
+}
+
 export async function loadLocalePack(tag: string): Promise<LocalePack | undefined> {
   const name = localePacks[tag];
-  if (locales[tag] || !name || name === "en") return locales[tag];
-  const pack: LocalePack = (await packLoaders[name]()).default;
+  if (!name || name === "en") return ensureEnglishPack();
+  if (locales[tag]) {
+    await ensureEnglishPack();
+    return locales[tag];
+  }
+  // Start both fetches in parallel, but always settle English first so fallback strings are ready even if `name` fails.
+  const enReady = ensureEnglishPack();
+  const targetReady = packLoaders[name]();
+  targetReady.catch(() => undefined);
+  await enReady;
+  const loaded = await targetReady;
+  const pack: LocalePack = loaded.default;
   for (const [alias, shown] of Object.entries(localePacks)) if (shown === name) locales[alias] ??= pack;
   return pack;
 }
