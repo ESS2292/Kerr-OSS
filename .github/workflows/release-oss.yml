@@ -123,7 +123,12 @@ jobs:
             case "$f" in
               *.blockmap|*__uninstaller*) continue ;;
             esac
-            [ -f "$f" ] && cp "$f" dist-release-upload/
+            [ -f "$f" ] || continue
+            base="$(basename "$f")"
+            if [ "${{ matrix.platform }}" = "mac" ] && [[ "$base" == *-x64.zip ]]; then
+              base="${base%-x64.zip}-mac-x64.zip"
+            fi
+            cp "$f" "dist-release-upload/$base"
           done
           (
             cd dist-release-upload
