@@ -39,6 +39,7 @@ export default function OrbCanvas({ root, active }: { root: RefObject<HTMLElemen
     if (renderer.getContext().isContextLost()) { renderer.dispose(); return; }
     layer.appendChild(canvas);
     let retry = 0;
+    let frame = 0;
     const onLost = (event: Event) => {
       event.preventDefault();
       canvas.style.display = "none";
@@ -79,10 +80,7 @@ export default function OrbCanvas({ root, active }: { root: RefObject<HTMLElemen
       pointerPos.clientX = e.clientX;
       pointerPos.clientY = e.clientY;
     };
-    const watch = new MutationObserver(scan);
-    watch.observe(host, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-orb", "data-orb-mood", "data-orb-variant"] });
 
-    let frame = 0;
     const pace = framePacer(30, 2);
     const idlePace = framePacer(16, 2);
     let view = host.getBoundingClientRect();
@@ -154,6 +152,8 @@ export default function OrbCanvas({ root, active }: { root: RefObject<HTMLElemen
       });
     };
     const kick = () => { if (!frame) { pace.reset(); idlePace.reset(); frame = requestAnimationFrame(draw); } };
+    const watch = new MutationObserver(scan);
+    watch.observe(host, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-orb", "data-orb-mood", "data-orb-variant"] });
     const onVisibility = () => { if (!document.hidden) kick(); };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", remeasure);
