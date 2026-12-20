@@ -129,3 +129,10 @@ Kerr does not sell, proxy, or share provider subscriptions. Use your own credent
 ## License & Attribution
 
 Licensed under the **Apache License, Version 2.0** ([`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE)). Kerr originated as a hard fork of [OpenMausBot](https://github.com/milind-soni/OpenMausBot) (Apache-2.0) and preserves all upstream and third-party copyright notices. See [`TRADEMARK.md`](./TRADEMARK.md) for branding terms.
+
+---
+
+## Works well with
+- [SkillFoundry](https://github.com/ESS2292/skillfoundry) — Python MCP server for progressive `SKILL.md` discovery, validation, evolution, and outcome tracking.
+- [Kerr-OSS](https://github.com/ESS2292/Kerr-OSS) — Local-first multi-model AI agent workspace (Apache-2.0).
+- [skyfall](https://github.com/ESS2292/skyfall) — Zero-token Windows desktop & browser automation for Google Antigravity.
