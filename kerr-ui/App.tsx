@@ -56,7 +56,7 @@ import type { Job } from "./crew-engine";
 import { AgentsTab, AppSettings, Brain, ChatsTab, LazyCodeShell, LazyDayRecap, LazyMissionControl, LazyOperatingBrief, LazyPracticeWorkspace, LazyUsageEvidence, LazyVoiceDock, LazyWelcome, LazyWorkPanel, preloadTab } from "./lazy-tabs";
 import { agentSpeedsNow } from "./agent-speeds";
 import { connect, createSession, interrupt, latestTodos, loadModels, onAsk, onTurnDone, openSession, refresh, refreshThread, respond, rowsOf, send, setActiveThread, switchModel, takeAskAhead, useKerr, warmAskAhead, type Profile, type Session } from "./client";
-import { CODE_THREADS_EVENT, importEnginesOnFirstRun, isolatedCodeFolder, loadCodeThreads, loadOrg, markCodeThreads, seedCodeThreads, type CodeThreadsReply } from "./org-client";
+import { CODE_THREADS_EVENT, createScratchProject, importEnginesOnFirstRun, isolatedCodeFolder, loadCodeThreads, loadOrg, markCodeThreads, seedCodeThreads, type CodeThreadsReply } from "./org-client";
 import type { OrgState } from "./org-view";
 import { isCodeSession, seedList, type CodeThreadState } from "./code-sessions";
 import * as Icon from "./Icons";
@@ -1621,6 +1621,14 @@ export function App() {
           { key: "", label: "Practice workspace", aliases: "sample demo onboarding tour", run: () => { setPaletteOpen(false); setFounderDialog("practice"); } },
           { key: "", label: "Skills and packs", aliases: "templates catalog install", run: () => { setPaletteOpen(false); setWorkOpen("packs"); } },
           { key: "", label: "Signals", aliases: "radar research freshness scan", run: () => { setPaletteOpen(false); setWorkOpen("radar"); } },
+          { key: "", label: "New scratch workspace (No project)", aliases: "no project scratch empty sandbox temporary folder", run: () => {
+            setPaletteOpen(false);
+            void createScratchProject().then((created) => {
+              setView("code");
+              setNewOpen({ cwd: created.path });
+              toast(`Created ${created.name}`);
+            }, (err: unknown) => toast(err instanceof Error ? err.message : String(err), { tone: "error" }));
+          } },
           { key: "", label: "Project portfolio", aliases: "code projects pipeline stages", run: () => { setPaletteOpen(false); setView("code"); requestProjectPortfolio(); } },
           { key: "", label: "Decision experiments", aliases: "chats hypothesis compare evidence test ledger", run: () => { setPaletteOpen(false); setView("chats"); setExperimentsRequest(n => n + 1); } },
           { key: "", label: "Linked work and evidence", aliases: "memory neighborhood handoffs project sources", run: () => { setPaletteOpen(false); setView("brain"); setInspectMemory(null); setGraphLinks(true); setInspectProfileId(inspectProfileId ?? chief ?? profiles[0]?.id ?? null); } },
@@ -1903,6 +1911,15 @@ function NewSession({ profiles, sessions, initialCwd, starter: initialStarter, o
           <span className="folder-field">
             <input value={cwd} onChange={(event) => setCwd(event.target.value)} placeholder="C:\Users\you\repos\project" className="mono" />
             {pickFolder && <button type="button" onClick={async () => { const picked = await pickFolder(cwd.trim() || undefined).catch(() => null); if (picked) setCwd(picked); }}>Browse…</button>}
+            <button type="button" title="Create an isolated zero-repo scratch folder" onClick={async () => {
+              try {
+                const created = await createScratchProject(title.trim() || undefined);
+                setCwd(created.path);
+                setCopy(false);
+              } catch (err) {
+                setError(err instanceof Error ? err.message : String(err));
+              }
+            }}>No project</button>
           </span>
         </label>
         {recent.length > 0 && (

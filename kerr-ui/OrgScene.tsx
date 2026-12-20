@@ -103,6 +103,7 @@ export default function OrgScene({ mode, chief, groups, hops, active, onPick, on
     el.prepend(renderer.domElement);
 
     let retry = 0;
+    let frame = 0;
     const onLost = (event: Event) => {
       event.preventDefault();
       renderer.domElement.style.display = "none";
@@ -596,69 +597,9 @@ export default function OrgScene({ mode, chief, groups, hops, active, onPick, on
     let width = 0;
     let height = 0;
 
-    const requestRedraw = () => {
-      if (!document.hidden && !frame) frame = requestAnimationFrame(tick);
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      if ((e.target as HTMLElement)?.closest("button")) return;
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      el.classList.add("orbiting");
-    };
-    const onPointerMove = (e: PointerEvent) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      targetTheta -= dx * 0.0065;
-      targetPhi = Math.max(0.45, Math.min(1.38, targetPhi - dy * 0.0055));
-      requestRedraw();
-    };
-    const onPointerUp = () => {
-      dragging = false;
-      el.classList.remove("orbiting");
-    };
-    const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
-      // Only zoom when user holds Ctrl or explicitly scrolls on the 3D canvas while hovered
-      e.preventDefault();
-      targetZoom = Math.max(0.72, Math.min(1.45, targetZoom + e.deltaY * 0.0008));
-      requestRedraw();
-    };
-    const onDoubleClick = () => {
-      targetTheta = baseTheta;
-      targetPhi = basePhi;
-      targetZoom = 1;
-      requestRedraw();
-    };
-
-    el.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerup", onPointerUp);
-    el.addEventListener("wheel", onWheel, { passive: false });
-    el.addEventListener("dblclick", onDoubleClick);
-
-    const resize = () => {
-      width = el.clientWidth;
-      height = el.clientHeight;
-      if (!width || !height) return;
-      renderer.setSize(width, height, false);
-      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      requestRedraw();
-    };
-    const sizer = new ResizeObserver(resize);
-    sizer.observe(el);
-    resize();
-
     const projected = new THREE.Vector3();
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now();
-    let frame = 0;
     const pace = framePacer(30, 3);
 
     const tick = (now: number) => {
@@ -738,9 +679,68 @@ export default function OrgScene({ mode, chief, groups, hops, active, onPick, on
       }
     };
 
+    const requestRedraw = () => {
+      if (!document.hidden && !frame) frame = requestAnimationFrame(tick);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if ((e.target as HTMLElement)?.closest("button")) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      el.classList.add("orbiting");
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      targetTheta -= dx * 0.0065;
+      targetPhi = Math.max(0.45, Math.min(1.38, targetPhi - dy * 0.0055));
+      requestRedraw();
+    };
+    const onPointerUp = () => {
+      dragging = false;
+      el.classList.remove("orbiting");
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
+      // Only zoom when user holds Ctrl or explicitly scrolls on the 3D canvas while hovered
+      e.preventDefault();
+      targetZoom = Math.max(0.72, Math.min(1.45, targetZoom + e.deltaY * 0.0008));
+      requestRedraw();
+    };
+    const onDoubleClick = () => {
+      targetTheta = baseTheta;
+      targetPhi = basePhi;
+      targetZoom = 1;
+      requestRedraw();
+    };
+
+    el.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("dblclick", onDoubleClick);
+
+    const resize = () => {
+      width = el.clientWidth;
+      height = el.clientHeight;
+      if (!width || !height) return;
+      renderer.setSize(width, height, false);
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      requestRedraw();
+    };
+    const sizer = new ResizeObserver(resize);
+    sizer.observe(el);
+    resize();
+
     const onVisibility = () => { if (!document.hidden && !frame) frame = requestAnimationFrame(tick); };
     document.addEventListener("visibilitychange", onVisibility);
-    frame = requestAnimationFrame(tick);
+    if (!frame) frame = requestAnimationFrame(tick);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);

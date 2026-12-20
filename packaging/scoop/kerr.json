@@ -1,0 +1,23 @@
+{
+  "version": "0.1.202-audit.1",
+  "description": "Kerr — local-first multi-model AI cockpit & coding-agent control plane",
+  "homepage": "https://github.com/ESS2292/Kerr-OSS",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/ESS2292/Kerr-OSS/releases/download/v0.1.202-audit.1-preview/Kerr-0.1.202-audit.1-x64.zip",
+      "hash": "ed0d3eb7b6b3f63ff6b94e23bb150ed6bf5c86662f83a949f7abdd32a7f60619"
+    }
+  },
+  "shortcuts": [
+    ["Kerr.exe", "Kerr"]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/ESS2292/Kerr-OSS/releases/download/v$version/Kerr-$version-x64.zip"
+      }
+    }
+  }
+}

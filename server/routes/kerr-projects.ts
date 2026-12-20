@@ -2,7 +2,8 @@
 // which it already sees; Kerr adds its saved list, reads branch and dirty state, and returns them sorted.
 import { DATA_DIR } from "../config.ts";
 import { isAbsolute } from "node:path";
-import { addProject, listProjectFiles, listProjects, removeProject } from "../kerr/projects.ts";
+import { addProject, createScratchWorkspace, listProjectFiles, listProjects, removeProject } from "../kerr/projects.ts";
+import { readKerrProjectConfig } from "../kerr/kerr-json.ts";
 import { markCodeThreads, readCodeThreads, seedCodeThreads, worktreeRoot } from "../kerr/code-threads.ts";
 import { createSessionWorktree, describeWorktrees, removeSessionWorktree } from "../kerr/worktrees.ts";
 import { readRules, writeRules } from "../kerr/project-rules.ts";
@@ -10,7 +11,15 @@ import { PASS, type RouteHandler } from "./pass.ts";
 
 export function createKerrProjectRoutes(dataDir: string): RouteHandler {
   return async ({ req, res, url, path, method, auth, json, readBody }) => {
-    if (path !== "/api/kerr/projects" && path !== "/api/kerr/projects/files" && path !== "/api/kerr/worktrees" && path !== "/api/kerr/rules" && path !== "/api/kerr/code-threads") return PASS;
+    if (
+      path !== "/api/kerr/projects" &&
+      path !== "/api/kerr/projects/files" &&
+      path !== "/api/kerr/projects/config" &&
+      path !== "/api/kerr/projects/scratch" &&
+      path !== "/api/kerr/worktrees" &&
+      path !== "/api/kerr/rules" &&
+      path !== "/api/kerr/code-threads"
+    ) return PASS;
     if (!auth.scopes.includes("admin")) return json(res, 403, { error: "Projects require the admin scope" });
     // Which sessions the Code tab lists: started there or promoted from Agents. Agent chats never become projects alone.
     if (path === "/api/kerr/code-threads") {
@@ -58,6 +67,18 @@ export function createKerrProjectRoutes(dataDir: string): RouteHandler {
       if (typeof body?.path !== "string") return json(res, 400, { error: "path is required" });
       const removed = await removeSessionWorktree(dataDir, body.path, { force: body.force === true });
       return json(res, removed.ok ? 200 : 409, removed);
+    }
+    if (path === "/api/kerr/projects/config") {
+      if (method !== "GET") return PASS;
+      const cwd = url.searchParams.get("cwd") ?? "";
+      if (!isAbsolute(cwd)) return json(res, 400, { error: "cwd must be a full folder path" });
+      return json(res, 200, readKerrProjectConfig(cwd));
+    }
+    if (path === "/api/kerr/projects/scratch") {
+      if (method !== "POST") return PASS;
+      const body = (await readBody(req)) as { label?: unknown } | null;
+      const label = typeof body?.label === "string" ? body.label : undefined;
+      return json(res, 200, createScratchWorkspace(dataDir, label));
     }
     if (path === "/api/kerr/projects/files") {
       const folder = url.searchParams.get("path") ?? "";

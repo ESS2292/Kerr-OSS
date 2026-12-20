@@ -1,108 +1,131 @@
-# Kerr
+<h1 align="center">Kerr</h1>
 
-Local-first AI agent orchestration in one workspace. Connect supported models, keep control of approvals, and inspect the work.
+<p align="center">
+  <strong>Local-first, multi-model AI cockpit & coding-agent control plane.</strong><br/>
+  Brain · Persistent Agents · 10-Mode Council Chats · Code Crews & Worktrees · Zero Telemetry by Default
+</p>
+
+<p align="center">
+  <a href="https://github.com/ESS2292/Kerr-OSS/actions/workflows/kerr-oss-validation.yml">
+    <img src="https://github.com/ESS2292/Kerr-OSS/actions/workflows/kerr-oss-validation.yml/badge.svg" alt="Kerr OSS Validation" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="Apache-2.0 License" />
+  </a>
+  <a href="https://github.com/ESS2292/Kerr-OSS/releases">
+    <img src="https://img.shields.io/github/v/release/ESS2292/Kerr-OSS?include_prereleases" alt="Releases" />
+  </a>
+</p>
 
 ![Kerr's Brain: every agent at a glance, with what needs you on the right](docs/media/kerr-brain.png)
 
 ![A short tour: Brain, Agents, starter teams and Activity](docs/media/kerr-tour.gif)
 
-## Release status
+---
 
-Kerr-OSS is a public Apache-2.0 source preview, with the original development repository kept private. Linux and macOS passed the [release validation workflow](https://github.com/ESS2292/Kerr-OSS/actions/runs/49529173502) at commit `20c81cb08`. This verifies the listed CI checks, not every feature or native installer.
+## Release Status & What You Get
 
-## Try Kerr
+Kerr-OSS is a public Apache-2.0 source preview, with the original development repository kept private. Review release notes, provenance, and `SHA256SUMS.txt` before running any preview installer; do not bypass OS security warnings solely to install an unsigned preview.
 
-- Check [public releases](https://github.com/ESS2292/Kerr-OSS/releases) for available downloads. The first Windows preview is unsigned and remains a draft until the release review is complete. Linux and macOS native installers are not yet offered.
-- Review the release notes, provenance and SHA-256 checksums before running any installer. Do not bypass OS security warnings solely to install a preview.
-- For source evaluation, use the development instructions below. Work in an isolated test profile with non-production data and restrict agent permissions.
-- Configure a supported model in **Settings > AI**. Ollama can run local models without a cloud API fee; provider-plan eligibility and charges depend on the provider and integration.
-
-| Agents | Starter teams | Chats |
-| --- | --- | --- |
-| ![Agents: the team as an org chart](docs/media/kerr-agents.png) | ![Starter teams on a free local model](docs/media/kerr-teams.png) | ![Chats: several models answer, with the cost shown before Send](docs/media/kerr-chats.png) |
+- **Local-first & private by default.** All state lives in `~/.kerr`. Zero cloud lock-in, zero upstream brokers, and zero telemetry unless you explicitly enable it.
+- **Every model & coding agent in one place.** Start free with local **Ollama / LM Studio**, or connect supported API keys and first-party CLIs (**OpenAI / Codex**, **Claude**, **Gemini / Antigravity**, **OpenCode**, **OpenRouter**, **Hermes**, and more) with **budgeted portable handoffs** when switching providers mid-thread.
+- **Verified autonomous execution.** Server-owned durable `Jobs` & `WorkLedger`, bound single-use approvals, host-only verification receipts, isolated Git worktrees, and **hidden Git ref checkpoints** for atomic 1-click undo that never pollutes your branch history.
+- **Project-aware out of the box (`kerr.json`).** Check a `kerr.json` into any repo to declare default worktree mode, setup scripts, dev preview URLs, and settle cleanup—or open a **`No project` scratch workspace** in one click for non-Git tasks, research, or video editing.
+- **Fast, keyboard-first daily ergonomics.** Global `Ctrl/Cmd+K` Command Palette, `Alt+1–5` pinned favorite models in the composer, Prompt Stash above the composer, zero-AI `Note` entries into shared context, and ring-buffered live stdout streaming (`CommandOutputHub`).
+- **Open source (Apache-2.0).** Full upstream and third-party attributions preserved in [`NOTICE`](./NOTICE); see [`TRADEMARK.md`](./TRADEMARK.md) for fork branding guidelines.
 
 ---
 
-**Kerr** is a local-first, multi-model AI desktop cockpit for Windows, macOS, and Linux. Connect supported provider accounts, API keys, and local models (Claude, OpenAI / Codex, Gemini, Grok, GitHub Copilot, OpenRouter, Ollama, Z.ai, Amazon, Meta, Nvidia, and more) into one unified workspace with zero cloud lock-in and zero telemetry by default.
+## Install
+
+### Desktop App & CLI
+
+| Platform | Command / Download |
+| --- | --- |
+| **Windows (Installer / ZIP)** | Download from [GitHub Releases](https://github.com/ESS2292/Kerr-OSS/releases) *(unsigned preview—verify `SHA256SUMS.txt`)* |
+| **Windows (PowerShell CLI)** | `irm https://raw.githubusercontent.com/ESS2292/Kerr-OSS/main/scripts/install.ps1 \| iex` |
+| **macOS / Linux (Shell CLI)** | `curl -fsSL https://raw.githubusercontent.com/ESS2292/Kerr-OSS/main/scripts/install.sh \| sh` |
+| **Package Manager Manifests** | Ready templates in [`packaging/`](./packaging/) (`winget`, `scoop`, `homebrew`) |
+| **From Source (Node 24+ / pnpm)** | `git clone https://github.com/ESS2292/Kerr-OSS && cd Kerr-OSS && pnpm install --frozen-lockfile && pnpm dev:desktop` |
+
+> **Preview signing note:** Windows and macOS code-signing certificates are not yet attached to preview builds. Verify artifact digests against `SHA256SUMS.txt` on every release.
+
+### The `kerr` Command
+
+```bash
+kerr                     # Start Kerr server and open the web cockpit
+kerr ./my-project        # Open a project folder directly in Kerr
+kerr serve               # Start headless server (no browser auto-open)
+kerr pair                # Print pairing link / QR metadata for phone & remote devices
+kerr doctor              # Check Node, Git, provider CLIs, local Ollama, and ~/.kerr health
+kerr status              # Inspect running local server & multi-route connectivity
+```
 
 ---
 
 ## Core Workspaces
 
-### 1. Brain — Situational Awareness & Smart Router
-- **3D / 2D Live Constellation** showing every agent, live tool-firing synapses, handoff arcs, and an interactive `ai-memory` Cortex ring.
-- **Smart AskBox** with role-card routing, subscription plan-rate quota shift suggestions, **Pin-to-Target** (up to 4 agents), **1-Prompt Mission Split** (parallel tracks), live `ai-memory` recall, and **Hands-Free Voice Command** (native dictation + optional auto-send).
-- **Quick-Inspect Drawer** (live step, 1-click Approve/Deny, inline ModelSwitcher, Stop), **Proactive Brain Radar**, **Day Scrubber Replay**, **Morning Briefing** (with Read Aloud), **Away Digest**, and global **Quick Ask** (`Ctrl+Alt+Space`).
-- **Activity (`Ctrl+Shift+M`)**: what needs you, missions, coding crews, the work queue and live sessions in one view, with today's finished and failed counts, a link to Day recap, and an **Access log** of what each agent edited, ran and read.
+| Agents | Starter teams | Chats |
+| --- | --- | --- |
+| ![Agents: the team as an org chart](docs/media/kerr-agents.png) | ![Starter teams on a free local model](docs/media/kerr-teams.png) | ![Chats: several models answer, with the cost shown before Send](docs/media/kerr-chats.png) |
 
-### 2. Agents — Persistent AI Organization
-- Group specialist agents by department with a **Chief of Staff**, department heads, role cards, delegated approval levels (`Off` / `Routine` / `Most` / `Everything`), and a live chain-of-command **Handoffs** graph.
-- Full per-agent configuration (Soul, Skills, Memory, Library, Routines, Permissions, Voice, Computer & Browser tools) rendered with Kerr Orbs and Kerr's Noir / Ice / Graphite themes.
-
-### 3. Chats — 10-Mode Multi-Model Council
-- Dynamically mirrors your General department specialists (up to 12 distinct seats with 1-click **Sync from General**) plus instant **Seat Presets** (`Fast 4`, `Frontier 6`, `Full 12`, `Custom`).
-- **Live token streaming** per seat, quorum-aware straggler grace, and **10 structured protocols** via a grouped Mode Switcher:
-  - **Decide & Verify:** `Consensus`, `Evidence`, `Debate`, `Web Research` (live public web sources `[W1]–[W6]` + cited Research Brief)
-  - **Explore & Create:** `Quick Compare` (`1 Round · Fast` with Pin Winner & 1-click Escalate), `Brainstorm` (`Top 5 Ranked`), `Workshop` (`Draft → Critique → Polish`)
-  - **Strategize & Stress-Test:** `Boardroom` (12 distinct executive lenses → Decision Brief), `Premortem` (failure-mode audit & fixes), `Forecast` (2-round Delphi panel with median/range gauge)
-- A **cost preview** before Send: model calls, tokens, time, which plan or key pays, and a cheaper way to ask.
-- 1-click **Save to `ai-memory`**, **Copy or download the whole chat as Markdown** (every seat's reasoning included), **Speak aloud**, **Do this in Code**, or **Add to the queue**.
-
-### 4. Code — Multi-Agent Software Engineering
-- Runs on bundled **OpenCode** (`2.3.2`) with Kerr-wide project tracking, isolated **git worktrees** per session, diff review with Keep / Reject per file and per hunk plus one-click **Undo this session**, integrated PTY terminal, built-in Git commit / push / PR + CI auto-fix loop, Plan board, Rules (`AGENTS.md` / `CLAUDE.md`), Files tree + Quick Open, Preview pane, Branch Map, Repo Atlas, Day Recap, Side Chat, and `!command` execution.
-- **Coding Crews:** Lead splits a request → parallel Writers work in isolated worktrees → independent Reviewer scores & iterates → automated diff/test verification → clean merge.
-
-### 5. Work Drawer & Local Spine
-- **Queue:** Overnight/background task runner with crash recovery.
-- **Routines Hub:** Unified schedule & trigger dashboard across all Kerr agents (Daily, Weekdays, Interval, Cron, Run now, Pause/Enable, Cancel, 7-day pass rates, and optional `ai-memory` logging).
-- **Local `ai-memory`:** Zero-secret local MCP bridge for Kerr's agents, Code auto-briefings, Brain Cortex recall, and Chats wiki exports.
-- **Kerr Bench & Model Duel:** Reproducible task benchmarking and head-to-head model comparison.
-- **Plan gauges & Budget Guard:** Subscription plan-rate gauges and `subscriptions-only` vs `allow-metered` protection.
-- **Skill packs (Tools > Skill packs):** agents, skills and routines in one install, including community packs from [`community/packs`](community/packs/README.md).
+1. **Brain — Situational Awareness & Smart Router:** Live 3D/2D agent constellation, smart `AskBox` with role-card routing, Pin-to-Target, 1-Prompt Mission Split, `SignalRadar`, `DayScrubber`, `OperatingBrief`, global Quick Ask (`Ctrl+Alt+Space`), and unified Activity & Access Log (`Ctrl+Shift+M`).
+2. **Agents — Persistent AI Organization:** Specialist agents grouped by department under a Chief of Staff with delegated approval levels (`Off` / `Routine` / `Most` / `Everything`), live Handoffs graph, and per-agent Soul, Skills, Memory, Routines, Voice, Computer, and Browser tools.
+3. **Chats — 10-Mode Multi-Model Council:** Up to 12 live-streaming specialist seats (`Fast 4`, `Frontier 6`, `Full 12`, `Custom`) with pre-send cost preview across 10 structured protocols (`Consensus`, `Evidence`, `Debate`, `Web Research`, `Quick Compare`, `Brainstorm`, `Workshop`, `Boardroom`, `Premortem`, `Forecast`).
+4. **Code — Multi-Agent Software Engineering:** Isolated Git worktrees, `kerr.json` project actions, hidden Git ref checkpoints, Keep/Reject per file and hunk + 1-click Undo, integrated PTY terminal, Git commit/push/PR + CI auto-fix, `No project` scratch workspaces, and parallel **Coding Crews** (Lead → Writers → Reviewer → Verify → Merge).
+5. **Work Drawer & Local Spine:** Crash-recoverable overnight Queue, Routines Hub, zero-secret local `ai-memory` MCP bridge, Kerr Bench & Model Duel, Plan Gauges & Budget Guard, and installable Skill Packs ([`community/packs`](./community/packs/README.md)).
 
 ---
 
-## Local-First Architecture & Privacy
+## Project Configuration (`kerr.json`)
 
-- All data lives locally in `~/.kerr` (never shared with upstream apps).
-- Zero hosted cloud accounts, zero upstream brokers, and zero analytics unless explicitly configured via build/runtime env vars.
-- Deep links use the `kerr://` protocol (`kerr://thread/...`, `kerr://bot/...`, `kerr://app/...`, `kerr://settings/...`, `kerr://install?url=...`).
+Drop a `kerr.json` in your repository root (schema at [`docs/schemas/kerr.json`](./docs/schemas/kerr.json)) to share worktree defaults and project actions:
 
----
-
-## Development
-
-Requires **Node.js 24+** and **pnpm**.
-
-```bash
-pnpm install
-
-# Run full Kerr quality gate (oxlint --deny-warnings, tsc app+server, Noir/Ice/Graphite contrast, kerr-ui vitest)
-pnpm check:kerr
-
-# Run desktop app in development
-pnpm dev:desktop
-
-# Build production UI, server bundle, and Windows installer
-pnpm build
-pnpm build:server
-pnpm exec electron-builder --win --publish never
+```json
+{
+  "$schema": "./docs/schemas/kerr.json",
+  "defaultWorktreeMode": "worktree",
+  "scripts": [
+    { "name": "Setup", "command": "pnpm install --frozen-lockfile", "icon": "configure", "runOnWorktreeCreate": true, "async": false },
+    { "name": "Dev", "command": "pnpm dev", "icon": "play", "previewUrl": "http://localhost:5173", "autoOpenPreview": true, "stopOnSettle": true },
+    { "name": "Test", "command": "pnpm test", "icon": "test" }
+  ]
+}
 ```
 
-See [KERR.md](KERR.md) for fork notes, OpenCode pin details, and architecture conventions. What's shipped and what's next is in [ROADMAP.md](ROADMAP.md); how to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).
+---
+
+## Development & Verification
+
+Requires **Node.js 24+** and **pnpm 10.33.0**.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck            # TypeScript check (web + server + phone-protocol)
+pnpm lint                 # oxlint --deny-warnings (0 warnings)
+pnpm check:contrast       # WCAG >= 4.5:1 contrast across all 6 Kerr themes
+pnpm check:kerr           # Kerr UI & theme test suite
+pnpm build && pnpm verify:chunks  # Production build + startup bundle budget check
+pnpm test:electron        # Electron main/preload/updater suite
+pnpm test:packaged-server # Packaged server bundle smoke suite
+pnpm eval                 # Offline behavioral evaluations
+```
+
+See [`AGENTS.md`](./AGENTS.md), [`KERR.md`](./KERR.md), [`ROADMAP.md`](./ROADMAP.md), and [`CONTRIBUTING.md`](./CONTRIBUTING.md) for engineering rules and contribution guidelines.
 
 ---
 
-## Provider authentication
+## Provider Authentication & Compliance
 
-Kerr does not sell or share provider subscriptions. Use your own credentials and only the authentication mechanisms authorized for the specific provider and integration. Local model availability does not imply zero cost for cloud providers.
+Kerr does not sell, proxy, or share provider subscriptions. Use your own credentials and only authentication mechanisms authorized for each provider:
 
-- Claude: Anthropic distinguishes running its unmodified native CLI under the end user's own sign-in from third-party Agent SDK products. The SDK-based integration requires verification of API-key or supported cloud-provider authentication; Kerr's default SDK policy rejects unsupported consumer OAuth routing; use an approved API key or supported cloud provider. This is not a provider endorsement. See [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance).
-- OpenAI: the official [Codex app-server Sign in with ChatGPT integration](https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server) provides a supported pathway for eligible open-source apps, subject to its registration, user-consent, security and preview requirements. Kerr's implementation is pending end-to-end verification.
-- Other providers: support and billing vary; do not assume all subscriptions authorize third-party automation.
+- **Claude:** Anthropic distinguishes running its unmodified native CLI under the end user's own sign-in from third-party Agent SDK products. Kerr's default SDK policy (`server/drivers/claude-sdk-policy.ts`) rejects unsupported consumer OAuth routing and requires `ANTHROPIC_API_KEY`, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, a configured custom/local gateway, or an `apiKeyHelper` while stripping `CLAUDE_CODE_OAUTH_*` env vars. Native unmodified `claude` CLI status/sign-in is inspected read-only without reading or forwarding consumer OAuth tokens. This is not a provider endorsement. See [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance).
+- **OpenAI:** Supports API keys and the official [Codex app-server Sign in with ChatGPT integration](https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server) pathway (`wire_api="responses"`, PKCE `S256`, JWKS validation, file-locked token rotation, remote revocation), subject to its registration, user-consent, security, and preview requirements (pending end-to-end verification).
+- **Grok Build (`@cursor/sdk`):** Proprietary `@cursor/sdk` runtime binaries are excluded from Kerr OSS desktop distributions by default and fail closed unless supplied independently.
+- **Other providers:** Support and billing vary; do not assume all subscriptions authorize third-party automation.
+
+---
 
 ## License & Attribution
 
-Kerr is licensed under the **Apache License, Version 2.0** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
-
-Kerr originated as a hard fork of [OpenMausBot](https://github.com/milind-soni/OpenMausBot) (Apache-2.0) and includes substantial independent additions and modifications. All upstream and third-party copyright notices are preserved in [NOTICE](NOTICE).
+Licensed under the **Apache License, Version 2.0** ([`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE)). Kerr originated as a hard fork of [OpenMausBot](https://github.com/milind-soni/OpenMausBot) (Apache-2.0) and preserves all upstream and third-party copyright notices. See [`TRADEMARK.md`](./TRADEMARK.md) for branding terms.

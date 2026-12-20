@@ -1,7 +1,10 @@
 {
-  "name": "openmausbot",
+  "name": "kerr",
   "private": true,
   "version": "0.1.202-audit.1",
+  "bin": {
+    "kerr": "./scripts/kerr-cli.mjs"
+  },
   "description": "Kerr — local-first multi-model AI cockpit: Brain, Agents, 10-mode Chats council, Code crews, and Routines.",
   "homepage": "https://github.com/ESS2292/Kerr-OSS",
   "repository": {
@@ -24,6 +27,10 @@
     "prepare": "node scripts/install-git-hooks.mjs",
     "lint": "oxlint --deny-warnings .",
     "check:kerr": "node scripts/check-kerr.mjs",
+    "check:changed": "node scripts/check-changed.mjs",
+    "verify:chunks": "node scripts/verify-eager-chunks.mjs",
+    "verify:hygiene": "node scripts/verify-oss-hygiene.mjs",
+    "kerr": "node scripts/kerr-cli.mjs",
     "check:contrast": "node scripts/check-skin-contrast.mjs",
     "check:layers": "node scripts/check-layer-imports.mjs",
     "dev:doctor": "node scripts/doctor.mjs",

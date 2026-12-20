@@ -6,6 +6,7 @@ import type {
 import { keySafeUrl } from "../provider-key-check.ts";
 
 export const JEV_DEFAULT_BASE_URL = "https://api.typesafe.ai";
+export const JEV_LOCAL_DEFAULT_URL = "http://127.0.0.1:8123";
 export const JEV_MODEL = "jev-latest";
 export const JEV_MAX_OPTIONS = 255;
 export const JEV_MIN_LEVELS = 2;
@@ -14,7 +15,16 @@ export const JEV_MAX_LEVELS = 10;
 export const RELAY_SEAM_HEADER = "x-omb-seam";
 
 /** Null when the key must not be sent there: https anywhere, plain http only to this machine. */
-export const jevEndpoint = (baseUrl?: string | null): URL | null => keySafeUrl(baseUrl?.trim() || JEV_DEFAULT_BASE_URL, "v1/systemone");
+export const jevEndpoint = (baseUrl?: string | null): URL | null => {
+  const configured = baseUrl?.trim() || process.env.KERR_LOCAL_JEV_URL?.trim() || JEV_DEFAULT_BASE_URL;
+  return keySafeUrl(configured, "v1/systemone");
+};
+
+/** True when an endpoint points strictly to loopback (e.g. a local AgentJev-0.6B server requiring no API key). */
+export function isLoopbackJevUrl(endpoint: URL): boolean {
+  const host = endpoint.hostname.toLowerCase();
+  return host === "127.0.0.1" || host === "localhost" || host === "::1" || host === "[::1]";
+}
 
 /** Questions within the API's limits: 2–255 options, 2–10 levels. */
 export function questionsFit(questions: Record<string, DeciderQuestion>): boolean {
@@ -138,12 +148,17 @@ export function refusal(status: number): BackendResult {
 async function decide(request: BackendRequest): Promise<BackendResult> {
   const endpoint = jevEndpoint(request.baseUrl);
   if (!endpoint || !questionsFit(request.questions)) return { ok: false, reason: "misconfigured" };
+  const hasKey = Boolean(request.key?.trim());
+  const localLoopback = isLoopbackJevUrl(endpoint);
+  if (!hasKey && !localLoopback) return { ok: false, reason: "misconfigured" };
   let response: Response;
   try {
     response = await request.fetch(endpoint, {
       method: "POST",
       headers: {
-        authorization: `Bearer ${request.key}`, "content-type": "application/json", accept: "application/json",
+        ...(hasKey ? { authorization: `Bearer ${request.key}` } : {}),
+        "content-type": "application/json",
+        accept: "application/json",
         // The relay checks the request against this seam's shape (server/decider/relay.ts); Jev itself never sees it.
         ...(request.relaySeam ? { [RELAY_SEAM_HEADER]: request.relaySeam } : {}),
       },

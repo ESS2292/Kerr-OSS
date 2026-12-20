@@ -1,0 +1,173 @@
+name: Kerr OSS Multi-OS Release Train
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Release channel (preview = draft without auto-update feed, nightly = prerelease, stable = promoted release)
+        required: true
+        default: preview
+        type: choice
+        options:
+          - preview
+          - nightly
+          - stable
+      tag:
+        description: Explicit tag name (e.g. v0.2.0-preview.1). Defaults to package.json version + channel.
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kerr-oss-release-${{ inputs.channel }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      is_draft: ${{ steps.meta.outputs.is_draft }}
+      is_prerelease: ${{ steps.meta.outputs.is_prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify clean OSS boundaries
+        shell: bash
+        run: |
+          git ls-files | awk '
+            /^enterprise\// || /^\.kerr\// || /(^|\/)credentials\.bin$/ || /(^|\/)mcp-oauth\.json$/ {print "Prohibited path: " $0; bad=1}
+            END {exit bad}'
+      - id: meta
+        shell: bash
+        env:
+          INPUT_CHANNEL: ${{ inputs.channel }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          VER="$(node -p 'require("./package.json").version')"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ "$INPUT_CHANNEL" = "stable" ]; then
+            TAG="v${VER}"
+          else
+            TAG="v${VER}-${INPUT_CHANNEL}.${GITHUB_RUN_NUMBER}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if [ "$INPUT_CHANNEL" = "preview" ]; then
+            echo "is_draft=true" >> "$GITHUB_OUTPUT"
+            echo "is_prerelease=true" >> "$GITHUB_OUTPUT"
+          elif [ "$INPUT_CHANNEL" = "nightly" ]; then
+            echo "is_draft=false" >> "$GITHUB_OUTPUT"
+            echo "is_prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_draft=false" >> "$GITHUB_OUTPUT"
+            echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-desktop:
+    needs: preflight
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win
+            pkg_cmd: pnpm package:win
+          - os: macos-latest
+            platform: mac
+            pkg_cmd: pnpm package:mac
+          - os: ubuntu-latest
+            platform: linux
+            pkg_cmd: pnpm package:linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      CI: 'true'
+      NODE_OPTIONS: --max-old-space-size=8192
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm verify:chunks
+      - name: Package desktop artifact (--publish never)
+        run: ${{ matrix.pkg_cmd }}
+      - name: Verify zero proprietary @cursor/sdk binaries in bundle
+        shell: bash
+        run: |
+          if find release -iname "*@cursor*" -print -quit | grep -q .; then
+            echo "Proprietary @cursor files detected in release output" >&2
+            exit 1
+          fi
+      - name: Generate SHA-256 checksums
+        shell: bash
+        run: |
+          mkdir -p dist-release-upload
+          shopt -s nullglob
+          for f in release/*.exe release/*.dmg release/*.AppImage release/*.deb release/*.zip; do
+            case "$f" in
+              *.blockmap|*__uninstaller*) continue ;;
+            esac
+            [ -f "$f" ] && cp "$f" dist-release-upload/
+          done
+          (
+            cd dist-release-upload
+            if command -v sha256sum >/dev/null 2>&1; then
+              sha256sum * > "SHA256SUMS-${{ matrix.platform }}.txt"
+            else
+              shasum -a 256 * > "SHA256SUMS-${{ matrix.platform }}.txt"
+            fi
+          )
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kerr-release-${{ matrix.platform }}
+          path: dist-release-upload/*
+          retention-days: 14
+
+  stage-release:
+    needs: [preflight, build-desktop]
+    if: github.repository == 'ESS2292/Kerr-OSS'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: all-artifacts
+          merge-multiple: true
+      - name: Combine SHA256SUMS.txt
+        shell: bash
+        run: |
+          cat all-artifacts/SHA256SUMS-*.txt | sort -k2 > all-artifacts/SHA256SUMS.txt
+          rm -f all-artifacts/SHA256SUMS-*.txt
+      - name: Create GitHub Release (draft for preview)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          IS_DRAFT: ${{ needs.preflight.outputs.is_draft }}
+          IS_PRERELEASE: ${{ needs.preflight.outputs.is_prerelease }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          FLAGS=""
+          [ "$IS_DRAFT" = "true" ] && FLAGS="$FLAGS --draft"
+          [ "$IS_PRERELEASE" = "true" ] && FLAGS="$FLAGS --prerelease"
+          gh release create "$TAG" all-artifacts/* \
+            --title "Kerr ${TAG} (${CHANNEL})" \
+            --notes "Automated multi-OS Kerr OSS build (channel: ${CHANNEL}). Verify digests against SHA256SUMS.txt. Signing certificates are not configured unless explicitly noted." \
+            $FLAGS

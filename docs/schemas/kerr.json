@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ESS2292/Kerr-OSS/main/docs/schemas/kerr.json",
+  "title": "Kerr Project Configuration (kerr.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "iconPath": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "defaultWorktreeMode": { "enum": ["worktree", "local"] },
+    "worktreeSubmodules": { "enum": ["recursive", "top-level", "none"] },
+    "ignoreRepositories": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+    },
+    "scripts": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "command"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,64}$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "command": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "icon": { "enum": ["play", "test", "lint", "configure", "build", "debug"] },
+          "runOnWorktreeCreate": { "type": "boolean" },
+          "async": { "type": "boolean" },
+          "stopOnSettle": { "type": "boolean" },
+          "runOnSettle": { "type": "boolean" },
+          "previewUrl": { "type": "string", "format": "uri", "maxLength": 512 },
+          "autoOpenPreview": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

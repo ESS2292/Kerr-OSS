@@ -41,11 +41,17 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm verify:hygiene
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm check:contrast
       - run: pnpm check:kerr
+      - name: Kerr 9.5+ server and CLI unit tests
+        run: |
+          pnpm exec vitest run server/kerr/kerr-json.test.ts server/kerr/git-checkpoints.test.ts server/kerr/command-output-hub.test.ts server/kerr/portable-handoff.test.ts server/kerr/remote-routes.test.ts server/decider/jev-local.test.ts server/drivers/claude-native-cli.test.ts
+          node --test scripts/kerr-cli.test.mjs
       - run: pnpm build
+      - run: pnpm verify:chunks
       - name: Authorization and provider authentication regression tests
         run: pnpm exec vitest run server/request-auth.test.ts server/drivers/claude-sdk-policy.test.ts server/drivers/chatgpt-plan-auth.test.ts server/drivers/chatgpt-plan-token-bridge.test.ts server/drivers/codex-plan-token.test.ts
       - name: Offline behavior evaluations
